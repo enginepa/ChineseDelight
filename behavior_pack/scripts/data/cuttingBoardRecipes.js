@@ -1,18 +1,37 @@
 /**
- * 砧板配方列表（通过 scriptevent farmersdelight:cutting_board_recipe 注册）
- *
- * 注意：
- * - `is_block_type: false` 时，须在 resource_pack/particles/ 提供同 ID 的展示粒子 `<ns>:<item>`
- * - `is_block_type: true` 时由主包实体主手渲染方块，无需物品粒子
- *
- * 示例：
- * {
- *   ingredients: { item: "chinesedelight:example_ingredient" },
- *   tool: { tag: "farmersdelight:is_knife" },
- *   result: [{ item: "chinesedelight:example_slice", count: 2, chance: 1.0 }],
- *   is_block_type: false,
- *   sound: "use.wood",
- *   exp: 0
- * }
+ * 中式乐事砧板配方表（纯数据模块，不依赖运行时 API）。
  */
-export const cuttingBoardRecipes = [];
+export const cuttingBoardRecipes = [
+    {
+        ingredients: [{ item: "chinesedelight:tofu" }],
+        tool: { tag: "farmersdelight:is_knife" },
+        result: [{ item: "chinesedelight:tofu_cube", count: 2, chance: 1.0 }],
+        is_block_type: false,
+        sound: "use.wood",
+        exp: 0
+    },
+    {
+        ingredients: [{ item: "minecraft:mutton" }],
+        tool: { tag: "farmersdelight:is_knife" },
+        result: [{ item: "chinesedelight:raw_mutton_slice", count: 2, chance: 1.0 }],
+        is_block_type: false,
+        sound: "use.wood",
+        exp: 0
+    },
+    {
+        ingredients: [{ item: "minecraft:beef" }],
+        tool: { tag: "farmersdelight:is_knife" },
+        result: [{ item: "chinesedelight:raw_beef_slice", count: 2, chance: 1.0 }],
+        is_block_type: false,
+        sound: "use.wood",
+        exp: 0
+    },
+    {
+        ingredients: [{ item: "minecraft:cod" }, { item: "minecraft:salmon" }],
+        tool: { tag: "farmersdelight:is_knife" },
+        result: [{ item: "chinesedelight:raw_fish_slice", count: 2, chance: 1.0 }],
+        is_block_type: false,
+        sound: "use.wood",
+        exp: 0
+    }
+];
