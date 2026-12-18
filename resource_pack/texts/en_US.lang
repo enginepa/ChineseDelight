@@ -1,2 +1,32 @@
 pack.name=Chinese Delight
 pack.description=For 1.26.0+. Load above Farmer's Delight main pack. Adds Chinese cuisine and recipes.
+
+item.chinesedelight:chili_pepper=Chili Pepper
+item.chinesedelight:chili_seeds=Chili Seeds
+item.chinesedelight:soybean=Soybean
+item.chinesedelight:scallion=Scallion
+item.chinesedelight:red_bean=Red Bean
+item.chinesedelight:peanut=Peanut
+item.chinesedelight:tofu=Tofu
+item.chinesedelight:tofu_cube=Tofu Cubes
+item.chinesedelight:soy_milk=Soy Milk
+item.chinesedelight:soy_sauce=Soy Sauce
+item.chinesedelight:chili_oil_sauce=Chili Oil Sauce
+item.chinesedelight:red_sour_soup_base=Red Sour Soup Base
+item.chinesedelight:clay_pot=Clay Pot
+item.chinesedelight:raw_mutton_slice=Raw Mutton Slice
+item.chinesedelight:raw_beef_slice=Raw Beef Slice
+item.chinesedelight:raw_fish_slice=Raw Fish Slice
+item.chinesedelight:white_porridge=White Congee
+item.chinesedelight:century_egg_pork_porridge=Century Egg & Pork Congee
+item.chinesedelight:tingzai_porridge=Tingzai Congee
+item.chinesedelight:chaoshan_seafood_porridge=Chaoshan Seafood Congee
+item.chinesedelight:laba_porridge=Laba Porridge
+item.chinesedelight:osmanthus_red_bean_porridge=Osmanthus Red Bean Porridge
+item.chinesedelight:meiling_porridge=Meiling Porridge
+
+tile.chinesedelight:chili_crop.name=Chili Crop
+tile.chinesedelight:soybean_crop.name=Soybean Crop
+tile.chinesedelight:scallion_crop.name=Scallion Crop
+tile.chinesedelight:red_bean_crop.name=Red Bean Crop
+tile.chinesedelight:chaoshan_seafood_porridge_block.name=Chaoshan Seafood Congee Pot

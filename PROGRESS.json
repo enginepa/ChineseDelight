@@ -2,7 +2,7 @@
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
   "version": "0.1.0",
-  "active_milestone": "M1",
+  "active_milestone": "M2",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -22,7 +22,7 @@
     {
       "id": "M1",
       "title": "基础作物、中间节点、双轨增益与 7 款粥品闭环",
-      "status": "pending",
+      "status": "completed",
       "tasks": [
         "实现 4 种增量作物（辣椒、大豆、大葱、红豆）与花生掉落/物品",
         "实现中间节点（豆腐、豆浆、酱油、红油辣酱、红酸汤底、粗陶砂锅）",

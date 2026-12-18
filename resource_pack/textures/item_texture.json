@@ -1,5 +1,75 @@
 {
   "resource_pack_name": "Chinese Delight",
   "texture_name": "atlas.items",
-  "texture_data": {}
+  "texture_data": {
+    "chinesedelight:chili_pepper": {
+      "textures": "textures/items/chinesedelight/chili_pepper"
+    },
+    "chinesedelight:chili_seeds": {
+      "textures": "textures/items/chinesedelight/chili_seeds"
+    },
+    "chinesedelight:soybean": {
+      "textures": "textures/items/chinesedelight/soybean"
+    },
+    "chinesedelight:scallion": {
+      "textures": "textures/items/chinesedelight/scallion"
+    },
+    "chinesedelight:red_bean": {
+      "textures": "textures/items/chinesedelight/red_bean"
+    },
+    "chinesedelight:peanut": {
+      "textures": "textures/items/chinesedelight/peanut"
+    },
+    "chinesedelight:tofu": {
+      "textures": "textures/items/chinesedelight/tofu"
+    },
+    "chinesedelight:tofu_cube": {
+      "textures": "textures/items/chinesedelight/tofu_cube"
+    },
+    "chinesedelight:soy_milk": {
+      "textures": "textures/items/chinesedelight/soy_milk"
+    },
+    "chinesedelight:soy_sauce": {
+      "textures": "textures/items/chinesedelight/soy_sauce"
+    },
+    "chinesedelight:chili_oil_sauce": {
+      "textures": "textures/items/chinesedelight/chili_oil_sauce"
+    },
+    "chinesedelight:red_sour_soup_base": {
+      "textures": "textures/items/chinesedelight/red_sour_soup_base"
+    },
+    "chinesedelight:clay_pot": {
+      "textures": "textures/items/chinesedelight/clay_pot"
+    },
+    "chinesedelight:raw_mutton_slice": {
+      "textures": "textures/items/chinesedelight/raw_mutton_slice"
+    },
+    "chinesedelight:raw_beef_slice": {
+      "textures": "textures/items/chinesedelight/raw_beef_slice"
+    },
+    "chinesedelight:raw_fish_slice": {
+      "textures": "textures/items/chinesedelight/raw_fish_slice"
+    },
+    "chinesedelight:white_porridge": {
+      "textures": "textures/items/chinesedelight/white_porridge"
+    },
+    "chinesedelight:century_egg_pork_porridge": {
+      "textures": "textures/items/chinesedelight/century_egg_pork_porridge"
+    },
+    "chinesedelight:tingzai_porridge": {
+      "textures": "textures/items/chinesedelight/tingzai_porridge"
+    },
+    "chinesedelight:chaoshan_seafood_porridge": {
+      "textures": "textures/items/chinesedelight/chaoshan_seafood_porridge"
+    },
+    "chinesedelight:laba_porridge": {
+      "textures": "textures/items/chinesedelight/laba_porridge"
+    },
+    "chinesedelight:osmanthus_red_bean_porridge": {
+      "textures": "textures/items/chinesedelight/osmanthus_red_bean_porridge"
+    },
+    "chinesedelight:meiling_porridge": {
+      "textures": "textures/items/chinesedelight/meiling_porridge"
+    }
+  }
 }
