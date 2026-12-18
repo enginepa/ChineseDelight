@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:soy_sauce",
+      "menu_category": {
+        "category": "items",
+        "group": "farmersdelight:itemGroup.name.miscItem"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:soy_sauce"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

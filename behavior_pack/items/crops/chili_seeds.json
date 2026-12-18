@@ -1,0 +1,30 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:chili_seeds",
+      "menu_category": {
+        "category": "nature",
+        "group": "farmersdelight:itemGroup.name.seed"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:chili_crop",
+        "use_on": [
+          "minecraft:farmland",
+          "farmersdelight:rich_soil_farmland"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      },
+      "farmersdelight:seed": "chinesedelight:chili_crop",
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:chili_seeds"
+        }
+      }
+    }
+  }
+}

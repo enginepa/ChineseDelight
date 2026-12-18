@@ -1,0 +1,40 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:red_bean",
+      "menu_category": {
+        "category": "nature",
+        "group": "farmersdelight:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:red_bean_crop",
+        "use_on": [
+          "minecraft:farmland",
+          "farmersdelight:rich_soil_farmland"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      },
+      "farmersdelight:seed": "chinesedelight:red_bean_crop",
+      "minecraft:food": {
+        "can_always_eat": false,
+        "nutrition": 1,
+        "saturation_modifier": 0.2
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:red_bean"
+        }
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "movement_modifier": 0.4,
+        "use_duration": 1.6
+      }
+    }
+  }
+}
