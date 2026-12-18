@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -z "$staged" ]; then
+  exit 0
+fi
+
+# 1. 禁止提交 .local/ 内部过程文档
+if echo "$staged" | grep -qE '^\.local/'; then
+  echo "[pre-commit] Blocked: .local/ files must not be committed."
+  exit 1
+fi
+
+# 2. 禁止提交本机盘符绝对路径或疑似密钥
+for f in $staged; do
+  case "$f" in
+    *.png|*.jpg|*.jpeg|*.ogg|*.wav|*.mcpack|*.mcaddon) continue ;;
+  esac
+  if git show ":$f" | grep -qE '([A-Za-z]:\\(Users|Project|AppSuite|Temp|Docs)\\|-----BEGIN [A-Z ]+ PRIVATE KEY-----|sk-[A-Za-z0-9]{20,})'; then
+    echo "[pre-commit] Blocked: sensitive path or secret pattern detected in $f"
+    exit 1
+  fi
+done
+
+# 3. 执行项目自动化校验
+node tests/validate.mjs

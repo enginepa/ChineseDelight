@@ -1,0 +1,26 @@
+# 内部设计文档、计划与合规基线（严禁入库）
+.local/
+
+# 构建、打包与测试产物
+dist/
+build/
+out/
+node_modules/
+.cache/
+*.mcpack
+*.mcaddon
+*.mcworld
+
+# 日志与环境配置
+*.log
+logs/
+.env
+.env.*
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

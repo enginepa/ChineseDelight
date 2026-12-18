@@ -1,0 +1,255 @@
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const bpDir = path.join(rootDir, "behavior_pack");
+const rpDir = path.join(rootDir, "resource_pack");
+
+const NAMESPACE = "chinesedelight";
+const errors = [];
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+function walk(dir, filter) {
+    const out = [];
+    if (!fs.existsSync(dir)) return out;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walk(full, filter));
+        else if (filter(full)) out.push(full);
+    }
+    return out;
+}
+
+function readUtf8NoBom(filePath) {
+    const buf = fs.readFileSync(filePath);
+    if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+        errors.push(`UTF-8 BOM detected: ${path.relative(rootDir, filePath)}`);
+    }
+    return buf.toString("utf8");
+}
+
+// 1. Validate all JSON files (UTF-8 no BOM + JSON.parse)
+const jsonFiles = [
+    ...walk(bpDir, (f) => f.endsWith(".json")),
+    ...walk(rpDir, (f) => f.endsWith(".json")),
+];
+const parsedJson = new Map();
+for (const file of jsonFiles) {
+    try {
+        const text = readUtf8NoBom(file);
+        parsedJson.set(file, JSON.parse(text));
+    } catch (err) {
+        errors.push(`Invalid JSON (${path.relative(rootDir, file)}): ${err.message}`);
+    }
+}
+
+// 2. Validate manifests, UUID uniqueness, and BP <-> RP mutual dependency
+const bpManifest = parsedJson.get(path.join(bpDir, "manifest.json"));
+const rpManifest = parsedJson.get(path.join(rpDir, "manifest.json"));
+
+if (!bpManifest || !rpManifest) {
+    errors.push("Missing behavior_pack/manifest.json or resource_pack/manifest.json");
+} else {
+    const uuids = new Map();
+    const recordUuid = (value, label) => {
+        if (typeof value !== "string" || !uuidPattern.test(value)) {
+            errors.push(`Invalid lowercase UUID at ${label}: ${value}`);
+            return;
+        }
+        if (uuids.has(value)) {
+            errors.push(`Duplicate UUID ${value}: ${uuids.get(value)} and ${label}`);
+        } else {
+            uuids.set(value, label);
+        }
+    };
+
+    recordUuid(bpManifest.header?.uuid, "BP.header.uuid");
+    for (const [i, m] of (bpManifest.modules ?? []).entries()) {
+        recordUuid(m.uuid, `BP.modules[${i}].uuid`);
+    }
+    recordUuid(rpManifest.header?.uuid, "RP.header.uuid");
+    for (const [i, m] of (rpManifest.modules ?? []).entries()) {
+        recordUuid(m.uuid, `RP.modules[${i}].uuid`);
+    }
+
+    if (bpManifest.format_version !== 2) errors.push("BP manifest format_version must be 2");
+    if (rpManifest.format_version !== 2) errors.push("RP manifest format_version must be 2");
+    if (rpManifest.header?.pack_scope !== "world") {
+        errors.push("RP manifest header.pack_scope must be 'world'");
+    }
+
+    const bpDependsOnRp = (bpManifest.dependencies ?? []).some((d) => d.uuid === rpManifest.header?.uuid);
+    const rpDependsOnBp = (rpManifest.dependencies ?? []).some((d) => d.uuid === bpManifest.header?.uuid);
+    if (!bpDependsOnRp) errors.push("BP manifest dependencies missing RP header.uuid");
+    if (!rpDependsOnBp) errors.push("RP manifest dependencies missing BP header.uuid");
+}
+
+// 3. Index all local item, block, and particle identifiers
+const definedIds = new Set();
+for (const file of walk(path.join(bpDir, "items"), (f) => f.endsWith(".json"))) {
+    const id = parsedJson.get(file)?.["minecraft:item"]?.description?.identifier;
+    if (typeof id === "string") definedIds.add(id);
+}
+for (const file of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json"))) {
+    const id = parsedJson.get(file)?.["minecraft:block"]?.description?.identifier;
+    if (typeof id === "string") definedIds.add(id);
+}
+
+const definedParticles = new Set();
+for (const file of walk(path.join(rpDir, "particles"), (f) => f.endsWith(".json"))) {
+    const id = parsedJson.get(file)?.particle_effect?.description?.identifier;
+    if (typeof id === "string") definedParticles.add(id);
+}
+
+function assertLocalIdExists(id, context) {
+    if (typeof id !== "string" || !id.startsWith(`${NAMESPACE}:`)) return;
+    if (!definedIds.has(id)) {
+        errors.push(`${context} references undefined local ID '${id}' (missing in behavior_pack/items or blocks)`);
+    }
+}
+
+// 4. Validate texture atlas references point to real files
+function checkTextureAtlas(atlasRelPath) {
+    const fullPath = path.join(rpDir, atlasRelPath);
+    const data = parsedJson.get(fullPath)?.texture_data;
+    if (!data || typeof data !== "object") return;
+    for (const [key, entry] of Object.entries(data)) {
+        const raw = entry?.textures;
+        const list = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : [];
+        for (const item of list) {
+            const rel = typeof item === "string" ? item : item?.path;
+            if (typeof rel !== "string") continue;
+            const png = path.join(rpDir, `${rel}.png`);
+            const tga = path.join(rpDir, `${rel}.tga`);
+            if (!fs.existsSync(png) && !fs.existsSync(tga)) {
+                errors.push(`${atlasRelPath}[${key}] references missing texture '${rel}.png'`);
+            }
+        }
+    }
+}
+checkTextureAtlas("textures/item_texture.json");
+checkTextureAtlas("textures/terrain_texture.json");
+
+// 5. Syntax-check all JS scripts
+const jsFiles = walk(path.join(bpDir, "scripts"), (f) => f.endsWith(".js"));
+for (const file of jsFiles) {
+    readUtf8NoBom(file);
+    try {
+        execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+    } catch (err) {
+        errors.push(`JS syntax error (${path.relative(rootDir, file)}): ${err.stderr?.toString() || err.message}`);
+    }
+}
+
+// 6. Validate Farmer's Delight recipe data modules + ID/particle closure
+const { cookingPotRecipes } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/cookingPotRecipes.js")).href
+);
+const { cuttingBoardRecipes } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/cuttingBoardRecipes.js")).href
+);
+const { cookRecipes } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/cookRecipes.js")).href
+);
+
+for (const [i, r] of cookingPotRecipes.entries()) {
+    const label = `cookingPotRecipes[${i}]`;
+    if ("identifier" in r && !("identifer" in r)) {
+        errors.push(`${label} uses 'identifier'; Farmer's Delight expects 'identifer'`);
+    }
+    if (typeof r.identifer !== "string" || !r.identifer) {
+        errors.push(`${label} missing string 'identifer'`);
+    }
+    if (r.type !== "farmersdelight:cooking") {
+        errors.push(`${label} type must be 'farmersdelight:cooking'`);
+    }
+    if (!Array.isArray(r.tags) || !r.tags.includes("cooking_pot")) {
+        errors.push(`${label} tags must include 'cooking_pot'`);
+    }
+    if (!Array.isArray(r.ingredients) || r.ingredients.length === 0 || r.ingredients.length > 6) {
+        errors.push(`${label} ingredients must have 1..6 entries`);
+    } else {
+        for (const ing of r.ingredients) {
+            const choices = Array.isArray(ing) ? ing : [ing];
+            for (const c of choices) {
+                if (c?.item) assertLocalIdExists(c.item, `${label}.ingredients`);
+            }
+        }
+    }
+    if (r.container?.item) assertLocalIdExists(r.container.item, `${label}.container`);
+    if (!r.result?.item) {
+        errors.push(`${label} missing result.item`);
+    } else {
+        assertLocalIdExists(r.result.item, `${label}.result`);
+    }
+    if (typeof r.result?.count === "number" && r.result.count > 1 && r.result.amount !== r.result.count) {
+        errors.push(`${label} multi-output recipe should set result.amount equal to result.count`);
+    }
+}
+
+for (const [i, r] of cuttingBoardRecipes.entries()) {
+    const label = `cuttingBoardRecipes[${i}]`;
+    if (!r.ingredients) {
+        errors.push(`${label} missing ingredients`);
+    } else {
+        const ings = Array.isArray(r.ingredients) ? r.ingredients : [r.ingredients];
+        for (const ing of ings) {
+            if (ing?.item) {
+                assertLocalIdExists(ing.item, `${label}.ingredients`);
+                if (r.is_block_type === false && ing.item.startsWith(`${NAMESPACE}:`) && !definedParticles.has(ing.item)) {
+                    errors.push(`${label} missing cutting board particle '${ing.item}' in resource_pack/particles/`);
+                }
+            }
+        }
+    }
+    if (!r.tool || (!r.tool.tag && !r.tool.item)) {
+        errors.push(`${label} missing tool.tag or tool.item`);
+    }
+    if (!Array.isArray(r.result) || r.result.length === 0) {
+        errors.push(`${label} missing non-empty result array`);
+    } else {
+        for (const res of r.result) {
+            if (res?.item) assertLocalIdExists(res.item, `${label}.result`);
+        }
+    }
+}
+
+for (const [i, r] of cookRecipes.entries()) {
+    const label = `cookRecipes[${i}]`;
+    if (typeof r.id !== "string" || !r.id) {
+        errors.push(`${label} missing string id`);
+    } else if (!r.id.startsWith("#")) {
+        assertLocalIdExists(r.id, `${label}.id`);
+        if (r.id.startsWith(`${NAMESPACE}:`)) {
+            const shortName = r.id.slice(`${NAMESPACE}:`.length);
+            const skilletParticle = `${NAMESPACE}:skillet_${shortName}`;
+            const stoveParticle = `${NAMESPACE}:stove_${shortName}`;
+            if (!definedParticles.has(skilletParticle)) {
+                errors.push(`${label} missing skillet particle '${skilletParticle}'`);
+            }
+            if (!definedParticles.has(stoveParticle)) {
+                errors.push(`${label} missing stove particle '${stoveParticle}'`);
+            }
+        }
+    }
+    if (typeof r.result !== "string" || !r.result) {
+        errors.push(`${label} missing string result`);
+    } else {
+        assertLocalIdExists(r.result, `${label}.result`);
+    }
+}
+
+if (errors.length > 0) {
+    console.error("Validation FAILED:");
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+}
+
+console.log(
+    `Validation OK: ${jsonFiles.length} JSON files, ${jsFiles.length} JS scripts, ` +
+    `definedIds=${definedIds.size}, particles=${definedParticles.size}, ` +
+    `recipes(pot=${cookingPotRecipes.length}, board=${cuttingBoardRecipes.length}, cook=${cookRecipes.length})`
+);

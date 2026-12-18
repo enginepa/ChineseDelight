@@ -1,0 +1,68 @@
+{
+  "project": "ChineseDelight",
+  "namespace": "chinesedelight",
+  "version": "0.1.0",
+  "active_milestone": "M1",
+  "verify_command": "node tests/validate.mjs",
+  "pack_command": "node scripts/pack.mjs",
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "项目骨架、规则闭环与自动化校验基建",
+      "status": "completed",
+      "tasks": [
+        "BP/RP manifest 与双语 texts 初始化",
+        "recipeRegister.js 异常隔离与 scriptevent 派发",
+        "tests/validate.mjs 全量 ID/粒子/贴图闭环校验",
+        "scripts/pack.mjs 纯净 .mcaddon 打包脚本",
+        ".local/SPEC.md 全量冻结 ID 表与架构收口",
+        "Git 仓库初始化与 .githooks/pre-commit 门禁"
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "基础作物、中间节点、双轨增益与 7 款粥品闭环",
+      "status": "pending",
+      "tasks": [
+        "实现 4 种增量作物（辣椒、大豆、大葱、红豆）与花生掉落/物品",
+        "实现中间节点（豆腐、豆浆、酱油、红油辣酱、红酸汤底、粗陶砂锅）",
+        "实现 Script API 双轨增益引擎（Comfort 舒适 / Nourishment 滋养）",
+        "实现 7 款中式粥品（含潮汕海鲜砂锅粥 3D 盛宴方块）及厨锅配方",
+        "实现首批砧板/煎锅/炉灶配方、对应粒子与 cooking_pot.json UI 注入",
+        "补齐 M1 16x16 贴图与双语 .lang 并通过 node tests/validate.mjs"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "43 道核心名菜、9 道 3D 盛宴、摆桌装饰与馅料压缩",
+      "status": "pending",
+      "tasks": [
+        "实现 9 道 3D 多人盛宴方块（复用 farmersdelight:dish）",
+        "实现 14 道碗盘硬菜与潜行右键摆桌装饰交互",
+        "实现 12 道快手主食与国民小吃（含 4 大馅料标签压缩与切片饼糕）",
+        "实现 8 道海外中餐变式精选",
+        "补齐全部配方、粒子、UI 注入、模型贴图与双语翻译"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "三大中式功能方块（铁炒锅、4层竹蒸笼、双态火锅）",
+      "status": "pending",
+      "tasks": [
+        "实现中式铁炒锅与铁锅铲（无 GUI 投料、翻炒 2-3 次、出锅）",
+        "实现叠层竹蒸笼与竹盖（4 层上限、加盖提速 2x、actionbar 状态预览）",
+        "实现双态中式火锅（铜/铁外观、原位切换鸳鸯锅、6 汤底、竹筷捞食、6 格围炉光环、冷锅与菌汤边界）"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "兼容联动、数值调优与纯净发行打包",
+      "status": "pending",
+      "tasks": [
+        "水产可选标签兼容与原版回退配方验证",
+        "双轨增益与食物饱和度数值平衡",
+        "全量资产自检、Content Log 实机验收与纯净 .mcaddon 打包"
+      ]
+    }
+  ]
+}
