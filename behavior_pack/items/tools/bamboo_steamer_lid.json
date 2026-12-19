@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:bamboo_steamer_lid",
+      "menu_category": {
+        "category": "equipment",
+        "group": "farmersdelight:itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:bamboo_steamer_lid"
+        }
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:hand_equipped": false
+    }
+  }
+}

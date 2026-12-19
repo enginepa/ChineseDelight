@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "chinesedelight:bamboo_steamer_lid_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bamboo"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bamboo"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:bamboo_steamer_lid",
+      "count": 1
+    }
+  }
+}
