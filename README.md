@@ -1,77 +1,50 @@
 # 中餐乐事（Chinese Delight）
 
-面向《Minecraft: Bedrock Edition》（1.26.0+）的农夫乐事（`FarmersDelight V5.0.5+`）中华料理附属 Add-On。
+面向《我的世界》基岩版（Minecraft: Bedrock Edition `1.26.0+`）的 **农夫乐事（Farmer's Delight）** 中式美食扩展附属。
 
-- **命名空间**：`chinesedelight`
-- **版本**：`0.2.0`
-- **引擎基线**：`min_engine_version: [1, 26, 0]`、`@minecraft/server: 2.4.0`
+- **当前版本**：`v0.2.0`
+- **适用版本**：Minecraft Bedrock Edition `1.26.0+`
+- **必需前置**：Farmer's Delight（农夫乐事基岩版）`V5.0.5+`
 - **作者**：`Engine`
-- **加载顺序**：请在游戏内将本附属的 **资源包置于 `FarmersDelight V5.0.5+` 主包上方**（以保证厨锅 UI 菜谱书正常追加显示；行为包加载顺序已通过 11 包 5 组乱序实机验证，任意排序均可正常运行）。
+- **语言支持**：简体中文 / English
 
 ## 核心内容
 
-- **基础作物与中间食材**：新增辣椒、大豆、大葱、红豆 4 种作物与花生掉落，配套豆腐、豆浆、酱油、红油辣酱、红酸汤底、粗陶砂锅及肉片/鱼片等中间节点。
-- **60 道中式佳肴与双轨增益**：
-  - **7 款中式粥品**（含潮汕海鲜砂锅粥 3D 盛宴方块）
-  - **9 道 3D 多人盛宴方块**（复用 `farmersdelight:dish` 逐份取用机制）
-  - **14 道碗盘硬菜**（支持潜行右键摆桌装饰交互）
-  - **12 道快手主食与国民小吃**（含肉/素/甜/海鲜 4 大馅料压缩与 4 切片月饼礼盒）
-  - **8 道海外中餐变式精选**
-  - **双轨增益引擎**（`buffEngine.js` + `foodEffects.js`）：覆盖全部 60 道熟食，提供舒适（Comfort 60–360s）与滋养（Nourishment 120–480s）双轨效果，无额外第三方模组依赖（水产菜品内置原版鳕鱼/鲑鱼/鹦鹉螺壳回退配方）。
-- **三大中式功能厨具（Blockbench 3D 模型）**：
-  - **中式铁炒锅与铁锅铲**：无 GUI 投料、翻炒 2–3 次出锅，动态显示锅内食材。
-  - **叠层竹蒸笼与竹盖**：最高 4 层叠放、加盖提速 2×、Actionbar 实时预览各层蒸制进度。
-  - **双态中式火锅（铜锅 / 铁锅）**：支持原位切换清汤/鸳鸯锅、6 款中式汤底、竹筷捞食、6 格围炉光环及冷锅/菌汤边界机制。
-- **统一像素美术资产**：5 套 Blockbench 精修 3D 厨具/礼盒 `.geo.json` 模型与贴图 + 全量 85 张农夫乐事风格 `16×16` 物品图标 + 完整中英双语翻译。
+### 中式农作物与基础调味
+- 新增 **辣椒、大豆、大葱、红豆** 4 种农作物与 **花生** 采集。
+- 新增豆浆、豆腐、酱油、红油辣椒酱、凯里红酸汤底、粗陶砂锅与肉/鱼薄片等中式基础食材与调味品。
 
-## 目录结构
+### 三大中式功能厨具
+- **中式铁炒锅 & 铁锅铲**：放置在热源上方即可直接投料，手持铁锅铲翻炒 2–3 次大火出锅，无需打开界面。
+- **叠层竹蒸笼 & 竹盖**：最多可叠放 4 层同时蒸制包点或大菜；顶层加盖后整塔蒸制速度翻倍，并实时提示当前蒸制进度。
+- **铜火锅 / 铁火锅 & 竹筷**：支持清汤单锅与鸳鸯双锅原位切换，内置 6 种风味汤底（清汤、麻辣牛油、凯里红酸汤、顺德毋米粥、云南野生菌、东北酸菜白肉）；放入食材涮煮后用竹筷夹食，沸腾时还能为周围玩家带来围炉回复光环。
 
-```text
-ChineseDelight/
-├── behavior_pack/
-│   ├── manifest.json
-│   ├── blocks/                          # 作物、9 道 3D 盛宴、月饼礼盒与三大厨具方块
-│   ├── items/                           # 食材、调料、器具与 60 道中式料理物品
-│   ├── recipes/                         # 原版合成与工作台配方
-│   ├── scripts/
-│   │   ├── main.js
-│   │   ├── data/                        # 厨锅/砧板/铁炒锅/蒸笼/火锅/摆桌/双轨增益数据表
-│   │   ├── register/recipeRegister.js   # scriptevent 异常隔离注册通道
-│   │   └── systems/                     # 铁炒锅、蒸笼、火锅、摆桌、花生掉落与双轨增益系统
-│   └── texts/
-├── resource_pack/
-│   ├── manifest.json
-│   ├── models/blocks/                   # Blockbench 3D 厨具与盛宴模型
-│   ├── textures/                        # 85 张 16×16 物品图标与方块贴图
-│   ├── particles/
-│   ├── ui/cooking_pot.json              # 农夫乐事厨锅菜谱 UI 注入
-│   └── texts/
-├── scripts/pack.mjs                     # 纯净 .mcaddon 打包脚本
-├── tests/validate.mjs                   # 自动化静态校验脚本
-├── AGENTS.md
-├── PROGRESS.json
-├── README.md
-└── CHANGELOG.md
-```
+### 60 道中式佳肴与多人盛宴
+全部熟食均配有 **舒适（Comfort）** 与 **滋养（Nourishment）** 增益效果，并支持在农夫乐事厨锅菜谱中查阅：
 
-## 本地校验与打包
+- **7 款中式粥品**：白粥、皮蛋瘦肉粥、艇仔粥、潮汕海鲜砂锅粥、腊八粥、桂花红豆粥、美龄粥。
+- **9 道多人 3D 盛宴**：北京烤鸭、佛跳墙、剁椒鱼头、松鼠鳜鱼、新疆大盘鸡、烤全羊、白切鸡、酸菜鱼、汽锅鸡。
+- **14 道碗盘硬菜**（支持潜行右键摆桌展示）：麻婆豆腐、宫保鸡丁、回锅肉、东坡肉、锅包肉、糖醋排骨、辣子鸡、粉蒸肉、臭鳜鱼、三杯鸡、避风塘炒蟹、油焖大虾、叉烧、手抓羊肉。
+- **12 款主食与特色小吃**：油泼面、台湾牛肉面、卤肉饭、螺蛳粉、蚵仔煎、莲藕排骨汤、广式烧卖、肉夹馍、狗不理包子、蒸饺、粽子、可切片月饼礼盒。
+- **8 道海外中餐精选**：左宗棠鸡、秘鲁炒饭、英式椒盐薯条、澳式蜂蜜鸡、点心卷、韩式炸酱面、毛里求斯颠倒碗、脆皮香酥鸭卷。
 
-```powershell
-# 全量静态校验（JSON/UUID/脚本语法/配方ID与粒子贴图闭环）
-node tests/validate.mjs
+## 可选附属联动
 
-# 产出纯净发行包 dist/ChineseDelight-v0.2.0.mcaddon
-node scripts/pack.mjs
-```
+本附属**不强制依赖任何其他乐事附属**，单包即可使用原版与农夫乐事食材完整游玩。
 
-## 分支策略与广泛生态联动（`feat/addon-compat`）
+若同时安装以下 `1.26.0+` 社区乐事附属，将自动解锁真实食材替换、22 种联动火锅涮菜、蒸笼直蒸与高产风味配方：
 
-- **`master` 分支**：纯独立版，仅依赖原版 Minecraft Bedrock `1.26.0+` 与 `FarmersDelight V5.0.5+`，零外部附属前置。
-- **`feat/addon-compat` 分支**：广泛联动版，在保留全量原版兜底的前提下，通过 `compatRegistry.js` + 双向 `farmersdelight:*` Tag 互通 + 厨锅原生数组 OR 匹配，软兼容 9 款 `V5.0.x (1.26.0+)` 兄弟附属（未安装对应附属时零报错）：
-  - **海鲜水产**：蟹农乐事（`crabbersdelight`）、海洋乐事（`oceansdelight`）、海之乐事（`oceanic_delight`）
-  - **高频蔬果油醋**：饺子乐事（`dumplings_delight`）、乡村乐事（`rusticdelight`）、玉米乐事（`corn_delight`）、凤梨乐事（`pineapple_delight`）
-  - **酒水与茶饮**：饮酒作乐（`brewinandchewin`）、茶韵（`tea_aroma`）
+- **海鲜水产**：蟹农乐事（Crabber's Delight）、海洋乐事（Ocean's Delight）、海之乐事（Oceanic Delight）
+- **蔬果油醋**：饺子乐事（Dumplings Delight）、乡村乐事（Rustic Delight）、玉米乐事（Corn Delight）、凤梨乐事（Pineapple Delight）
+- **酒水茶饮**：饮酒作乐（Brewin' and Chewin'）、茶韵（Tea Aroma）
 
-## 许可证（License）
+## 安装与加载顺序
 
-本项目采用 [GNU General Public License v3.0](LICENSE)（GPL-3.0）开源协议。
+1. 确保世界已安装并启用 **Farmer's Delight `V5.0.5+`**。
+2. 导入本附属 `.mcaddon` 文件，在世界设置中同时启用行为包与资源包。
+3. 请将本附属的 **资源包置于 Farmer's Delight 主包上方**，以确保厨锅菜谱中的中餐配方正常显示。
+
+## 许可证与致谢
+
+- 本项目采用 [GNU General Public License v3.0](LICENSE)（GPL-3.0）开源协议。
+- 感谢 Farmer's Delight 原作者（vectorwing）及基岩版社区移植团队提供的生态支持。
