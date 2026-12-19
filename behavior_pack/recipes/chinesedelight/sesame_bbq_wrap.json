@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:sesame_bbq_wrap"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "chinesedelight:scallion_pancake"
+      },
+      {
+        "item": "chinesedelight:roasted_beef_slice"
+      },
+      {
+        "item": "chinesedelight:sesame_paste"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:sesame_bbq_wrap",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "chinesedelight:scallion_pancake"
+      }
+    ]
+  }
+}

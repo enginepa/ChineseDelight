@@ -356,6 +356,10 @@
       },
       "minecraft:redstone_conductivity": {
         "allows_wire_to_step_down": false
+      },
+      "minecraft:destruction_particles": {
+        "texture": "particle_porcelain",
+        "particle_count": 80
       }
     }
   }

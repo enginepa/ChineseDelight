@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "chinesedelight:roast_beef_slice"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "chinesedelight:raw_beef_slice",
+    "output": "chinesedelight:roasted_beef_slice"
+  }
+}

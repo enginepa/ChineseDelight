@@ -153,6 +153,51 @@
     },
     "plated_dish_vessel": {
       "textures": "textures/blocks/chinesedelight/plated_dish_vessel"
+    },
+    "hearth_table_center": {
+      "textures": "textures/blocks/chinesedelight/hearth_table_center"
+    },
+    "hearth_table_edge": {
+      "textures": "textures/blocks/chinesedelight/hearth_table_edge"
+    },
+    "particle_copper": {
+      "textures": "textures/blocks/chinesedelight/particle_copper"
+    },
+    "particle_cast_iron": {
+      "textures": "textures/blocks/chinesedelight/particle_cast_iron"
+    },
+    "particle_bamboo": {
+      "textures": "textures/blocks/chinesedelight/particle_bamboo"
+    },
+    "particle_mahogany": {
+      "textures": "textures/blocks/chinesedelight/particle_mahogany"
+    },
+    "particle_porcelain": {
+      "textures": "textures/blocks/chinesedelight/particle_porcelain"
+    },
+    "particle_terracotta": {
+      "textures": "textures/blocks/chinesedelight/particle_terracotta"
+    },
+    "particle_gift_box": {
+      "textures": "textures/blocks/chinesedelight/particle_gift_box"
+    },
+    "broth_tex_clear": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_clear"
+    },
+    "broth_tex_spicy": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_spicy"
+    },
+    "broth_tex_sour": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_sour"
+    },
+    "broth_tex_porridge": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_porridge"
+    },
+    "broth_tex_mushroom": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_mushroom"
+    },
+    "broth_tex_sauerkraut": {
+      "textures": "textures/blocks/chinesedelight/broth_tex_sauerkraut"
     }
   }
 }

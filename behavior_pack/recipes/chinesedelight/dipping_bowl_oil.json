@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:dipping_bowl_oil"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:bowl"
+      },
+      {
+        "item": "chinesedelight:sesame_oil"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:dipping_bowl_oil",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bowl"
+      }
+    ]
+  }
+}

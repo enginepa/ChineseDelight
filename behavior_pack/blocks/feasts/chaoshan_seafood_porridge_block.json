@@ -142,7 +142,11 @@
       "minecraft:redstone_conductivity": {
         "allows_wire_to_step_down": false
       },
-      "tag:farmersdelight:blockfood": {}
+      "tag:farmersdelight:blockfood": {},
+      "minecraft:destruction_particles": {
+        "texture": "particle_terracotta",
+        "particle_count": 80
+      }
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "chinesedelight:hearth_table_center_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "BCB",
+      "P P"
+    ],
+    "key": {
+      "P": {
+        "tag": "minecraft:planks"
+      },
+      "B": {
+        "item": "minecraft:stone_bricks"
+      },
+      "C": {
+        "item": "minecraft:campfire"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:campfire"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:hearth_table_center",
+      "count": 1
+    }
+  }
+}

@@ -11,8 +11,8 @@
     "components": {
       "minecraft:food": {
         "can_always_eat": false,
-        "nutrition": 1,
-        "saturation_modifier": 0.2
+        "nutrition": 2,
+        "saturation_modifier": 0.3
       },
       "minecraft:icon": {
         "textures": {
@@ -27,8 +27,8 @@
       },
       "minecraft:use_animation": "eat",
       "minecraft:use_modifiers": {
-        "movement_modifier": 0.4,
-        "use_duration": 1.6
+        "movement_modifier": 0.5,
+        "use_duration": 0.8
       }
     }
   }

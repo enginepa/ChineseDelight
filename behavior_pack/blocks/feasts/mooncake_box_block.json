@@ -20,7 +20,7 @@
           "enabled_states": [
             "minecraft:cardinal_direction"
           ],
-          "y_rotation_offset": 0.0
+          "y_rotation_offset": 0
         }
       }
     },
@@ -133,6 +133,10 @@
       },
       "minecraft:redstone_conductivity": {
         "allows_wire_to_step_down": false
+      },
+      "minecraft:destruction_particles": {
+        "texture": "particle_gift_box",
+        "particle_count": 80
       }
     }
   }
