@@ -15,7 +15,13 @@
         }
       },
       "minecraft:max_stack_size": 16,
-      "farmersdelight:remainder": "minecraft:bowl"
+      "farmersdelight:remainder": "minecraft:bowl",
+      "minecraft:tags": {
+        "tags": [
+          "chinesedelight:is_dipping_bowl",
+          "chinesedelight:is_oil"
+        ]
+      }
     }
   }
 }

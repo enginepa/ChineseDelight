@@ -1,38 +1,39 @@
 {
-    "format_version": "1.26.0",
-    "minecraft:item": {
-        "description": {
-            "identifier": "chinesedelight:chili_pepper",
-            "menu_category": {
-                "category": "nature",
-                "group": "farmersdelight:itemGroup.name.crop"
-            }
-        },
-        "components": {
-            "minecraft:compostable": {
-                "composting_chance": 50
-            },
-            "minecraft:food": {
-                "can_always_eat": false,
-                "nutrition": 2,
-                "saturation_modifier": 0.3
-            },
-            "minecraft:icon": {
-                "textures": {
-                    "default": "chinesedelight:chili_pepper"
-                }
-            },
-            "minecraft:tags": {
-                "tags": [
-                    "chinesedelight:is_chili",
-                    "farmersdelight:vegetable"
-                ]
-            },
-            "minecraft:use_animation": "eat",
-            "minecraft:use_modifiers": {
-                "movement_modifier": 0.4,
-                "use_duration": 1.6
-            }
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:chili_pepper",
+      "menu_category": {
+        "category": "nature",
+        "group": "farmersdelight:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:compostable": {
+        "composting_chance": 50
+      },
+      "minecraft:food": {
+        "can_always_eat": false,
+        "nutrition": 2,
+        "saturation_modifier": 0.3
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:chili_pepper"
         }
+      },
+      "minecraft:tags": {
+        "tags": [
+          "chinesedelight:is_chili",
+          "farmersdelight:vegetable",
+          "farmersdelight:is_fertilizer.65"
+        ]
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "movement_modifier": 0.4,
+        "use_duration": 1.6
+      }
     }
+  }
 }

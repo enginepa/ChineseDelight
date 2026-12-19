@@ -38,7 +38,8 @@
       "minecraft:tags": {
         "tags": [
           "farmersdelight:vegetable",
-          "farmersdelight:is_fertilizer.35"
+          "farmersdelight:is_fertilizer.35",
+          "chinesedelight:is_red_bean"
         ]
       }
     }

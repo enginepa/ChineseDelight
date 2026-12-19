@@ -28,6 +28,12 @@
       "minecraft:use_modifiers": {
         "movement_modifier": 0.5,
         "use_duration": 1
+      },
+      "minecraft:tags": {
+        "tags": [
+          "chinesedelight:is_porridge",
+          "farmersdelight:is_food"
+        ]
       }
     }
   }

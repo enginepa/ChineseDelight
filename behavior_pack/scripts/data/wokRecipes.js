@@ -9,7 +9,7 @@ export const WOK_INGREDIENT_GROUPS = {
     raw_chicken: ["minecraft:chicken", "farmersdelight:chicken_cuts"],
     raw_beef: ["minecraft:beef", "chinesedelight:raw_beef_slice", "farmersdelight:minced_beef"],
     raw_mutton: ["minecraft:mutton", "chinesedelight:raw_mutton_slice", "farmersdelight:mutton_chops"],
-    raw_fish: ["minecraft:cod", "minecraft:salmon", "chinesedelight:raw_fish_slice"],
+    raw_fish: ["minecraft:cod", "minecraft:salmon", "chinesedelight:raw_fish_slice", "farmersdelight:cod_slice", "farmersdelight:salmon_slice"],
     rice: ["farmersdelight:rice", "minecraft:wheat"],
     scallion: ["chinesedelight:scallion", "dumplings_delight:greenonion"],
     crab: [

@@ -252,7 +252,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             {
                 "item": "chinesedelight:peanut"
@@ -305,7 +305,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             [
                 {
@@ -598,7 +598,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             {
                 "item": "minecraft:brown_mushroom"
@@ -671,7 +671,7 @@ export const cookingPotRecipes = [
                 "item": "minecraft:cod"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             {
                 "tag": "farmersdelight:is_tomato"
@@ -874,10 +874,10 @@ export const cookingPotRecipes = [
         ],
         "ingredients": [
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             [
                 {
@@ -1869,7 +1869,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             {
                 "item": "minecraft:carrot"
@@ -1995,7 +1995,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_dough"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             [
                 {
@@ -2174,7 +2174,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_dough"
             },
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             [
                 {
@@ -2348,7 +2348,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:raw_fish_slice"
+                "tag": "farmersdelight:is_raw_fish"
             },
             [
                 {

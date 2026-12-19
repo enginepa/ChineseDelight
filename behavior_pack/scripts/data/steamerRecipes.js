@@ -11,6 +11,8 @@ export const STEAMER_RECIPES = {
     "dumplings_delight:chinese_cabbage": { result: "chinesedelight:goubuli_baozi_veg", label: "狗不理包子（大白菜素馅）", slotSize: 1, baseTicks: 220 },
     "chinesedelight:red_bean": { result: "chinesedelight:goubuli_baozi_sweet", label: "狗不理包子（甜馅）", slotSize: 1, baseTicks: 240 },
     "chinesedelight:raw_fish_slice": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（海鲜馅）", slotSize: 1, baseTicks: 240 },
+    "farmersdelight:cod_slice": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（海鲜馅）", slotSize: 1, baseTicks: 240 },
+    "farmersdelight:salmon_slice": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（海鲜馅）", slotSize: 1, baseTicks: 240 },
     "crabbersdelight:raw_clam_meat": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（蛤蜊海鲜馅）", slotSize: 1, baseTicks: 220 },
     "oceansdelight:tentacles": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（鱿鱼海鲜馅）", slotSize: 1, baseTicks: 220 },
     "rusticdelight:calamari": { result: "chinesedelight:goubuli_baozi_seafood", label: "狗不理包子（鱿鱼海鲜馅）", slotSize: 1, baseTicks: 220 },

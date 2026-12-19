@@ -29,7 +29,9 @@
       },
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_sauce"
+          "chinesedelight:is_sauce",
+          "chinesedelight:is_soy_sauce",
+          "farmersdelight:is_soy_sauce"
         ]
       }
     }

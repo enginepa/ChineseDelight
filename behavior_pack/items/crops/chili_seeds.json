@@ -27,7 +27,8 @@
       },
       "minecraft:tags": {
         "tags": [
-          "farmersdelight:is_fertilizer.35"
+          "farmersdelight:is_fertilizer.35",
+          "chinesedelight:is_seed"
         ]
       }
     }

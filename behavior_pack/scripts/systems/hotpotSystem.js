@@ -36,7 +36,11 @@ const DIVIDER_ITEMS = new Set(["minecraft:iron_ingot", "minecraft:copper_ingot"]
 const QUICK_SHABU_SLICES = new Set([
     "chinesedelight:raw_mutton_slice",
     "chinesedelight:raw_beef_slice",
-    "chinesedelight:raw_fish_slice"
+    "chinesedelight:raw_fish_slice",
+    "farmersdelight:cod_slice",
+    "farmersdelight:salmon_slice",
+    "farmersdelight:mutton_chops",
+    "farmersdelight:bacon"
 ]);
 
 const BROTH_VISUAL_INDEX = {

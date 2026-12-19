@@ -29,7 +29,8 @@
       "farmersdelight:remainder": "minecraft:glass_bottle",
       "minecraft:tags": {
         "tags": [
-          "farmersdelight:is_food"
+          "farmersdelight:is_food",
+          "chinesedelight:is_drink"
         ]
       }
     }

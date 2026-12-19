@@ -23,7 +23,9 @@
       "minecraft:max_stack_size": 16,
       "minecraft:tags": {
         "tags": [
-          "farmersdelight:is_milk"
+          "farmersdelight:is_milk",
+          "chinesedelight:is_soy_milk",
+          "chinesedelight:is_drink"
         ]
       },
       "minecraft:use_animation": "drink",
