@@ -27,19 +27,19 @@ export const STEAMER_RECIPES = {
     "minecraft:cod": { result: "chinesedelight:stinky_mandarin_fish", label: "清蒸臭鳜鱼", slotSize: 4, baseTicks: 240 }
 };
 
-/** 供《中华食谱》展示的生坯 1 步合成与可选联动配方说明 */
+/** 供《中华食谱》展示的生坯 1 步合成配方说明 */
 export const STEAMER_RAW_CRAFT_GUIDE = [
     { raw: "生肉包 ×2", base: "小麦面团 + 生猪排", compat: [] },
-    { raw: "生素包 ×2", base: "小麦面团 + 卷心菜", compat: ["安装 饺子乐事：可用大白菜"] },
+    { raw: "生素包 ×2", base: "小麦面团 + 卷心菜", compat: [] },
     { raw: "生甜包 ×2", base: "小麦面团 + 红豆", compat: [] },
-    { raw: "生海鲜包 ×2", base: "小麦面团 + 生鱼类", compat: ["安装 蟹农乐事：可用生蛤蜊肉/生螃蟹", "安装 海洋乐事：可用鱿鱼须", "安装 乡村乐事：可用生鱿鱼"] },
+    { raw: "生海鲜包 ×2", base: "小麦面团 + 生鳕鱼", compat: [] },
     { raw: "生肉饺 ×4", base: "小麦面团 + 生猪排 + 大葱（可蒸/煮/涮）", compat: [] },
-    { raw: "生素饺 ×4", base: "小麦面团 + 鸡蛋（可蒸/煮/涮）", compat: ["安装 饺子乐事：可用韭菜"] },
+    { raw: "生素饺 ×4", base: "小麦面团 + 鸡蛋（可蒸/煮/涮）", compat: [] },
     { raw: "生甜饺 ×4", base: "小麦面团 + 花生（可蒸/煮/涮）", compat: [] },
-    { raw: "生海鲜饺 ×4", base: "小麦面团 + 生鲑鱼（可蒸/煮/涮）", compat: ["安装 蟹农乐事：可用生虾/生小龙虾", "安装 海之乐事：可用鲜虾"] },
+    { raw: "生海鲜饺 ×4", base: "小麦面团 + 生鲑鱼（可蒸/煮/涮）", compat: [] },
     { raw: "生烧卖 ×2", base: "小麦面团 + 稻米 + 生猪排", compat: [] },
-    { raw: "生肉粽 ×2", base: "竹子 + 稻米 + 生猪排（可蒸/煮）", compat: ["安装 茶韵乐事：可用竹叶"] },
-    { raw: "生素粽 ×2", base: "海带 + 稻米 + 红豆（可蒸/煮）", compat: ["安装 茶韵乐事：可用竹叶"] },
+    { raw: "生肉粽 ×2", base: "竹子 + 稻米 + 生猪排（可蒸/煮）", compat: [] },
+    { raw: "生素粽 ×2", base: "海带 + 稻米 + 红豆（可蒸/煮）", compat: [] },
     { raw: "生粉蒸肉 ×1", base: "碗 + 生猪排 + 稻米", compat: [] }
 ];
 

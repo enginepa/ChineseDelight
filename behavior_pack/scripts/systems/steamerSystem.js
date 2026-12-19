@@ -246,11 +246,17 @@ function handleSteamerBeforeInteract(event) {
     }
 }
 
-/** 放置预装搬运的蒸笼时自动还原笼内食材 */
+/** 放置蒸锅时重置水位（防创造模式中键复制），放置预装搬运的蒸笼时自动还原笼内食材 */
 function handleSteamerPlace(event) {
     const block = event.block;
     const player = event.player;
-    if (!block || !player || block.typeId !== STEAMER_BLOCK_ID) return;
+    if (!block || !player) return;
+    if (block.typeId === STEAMER_POT_ID) {
+        setPotWaterVisual(block, false);
+        unregisterTrackedBlock(STEAMER_POT_INDEX_KEY, block);
+        return;
+    }
+    if (block.typeId !== STEAMER_BLOCK_ID) return;
     const cached = pendingCarriedSteamer.get(player.id);
     if (!cached) return;
     pendingCarriedSteamer.delete(player.id);

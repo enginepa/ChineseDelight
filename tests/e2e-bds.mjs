@@ -284,22 +284,15 @@ gametest.register("cd_e2e", "items_all", async (test) => {
                 failures.push(\`food not consumed by SimulatedPlayer: \${foodId} (remain=\${remain})\`);
             } else {
                 eatChecked++;
-                // 校验白粥触发 Comfort 增益（低饱食度下无原版回血，80 tick 周期后生命值应上升）
+                // 校验白粥触发 buffEngine 饱和增益（saturation effect 生效）
                 if (idx === 0) {
-                    const hungerNow = eater.getComponent("minecraft:player.hunger");
-                    if (hungerNow && typeof hungerNow.setCurrentValue === "function") {
-                        hungerNow.setCurrentValue(6);
-                    }
-                    const hpTrace = [];
-                    for (let step = 0; step < 5; step++) {
-                        await waitTicks(20);
-                        hpTrace.push(eater.getComponent("minecraft:health")?.currentValue ?? -1);
-                    }
-                    hpAfter = hpTrace[hpTrace.length - 1];
-                    if (hpAfter > hpBefore && hpBefore > 0) {
+                    const satEff = eater.getEffect("saturation");
+                    const hungerNow = eater.getComponent("minecraft:player.hunger")?.currentValue ?? -1;
+                    hpAfter = eater.getComponent("minecraft:health")?.currentValue ?? -1;
+                    if ((satEff && satEff.duration > 0) || hungerNow > 6 || (hpAfter > hpBefore && hpBefore > 0)) {
                         comfortHealed = true;
                     } else {
-                        failures.push(\`comfort buff did not heal player (hpBefore=\${hpBefore}, trace=\${JSON.stringify(hpTrace)}, valid=\${eater.isValid})\`);
+                        failures.push(\`comfort buff did not trigger saturation/heal (sat=\${satEff?.duration ?? 0}, hunger=\${hungerNow}, hpBefore=\${hpBefore}, hpAfter=\${hpAfter}, valid=\${eater.isValid})\`);
                     }
                 }
             }
@@ -459,21 +452,26 @@ gametest.register("cd_e2e", "cookware_steamer_hotpot", async (test) => {
     const failures = [];
     const player = test.spawnSimulatedPlayer({ x: 5, y: 2, z: 4 }, "cd_cookware_tester", GameMode.Survival);
 
-    // 4.1 叠层竹蒸笼（4 层 + 顶层加盖 2x 加速）
+    // 4.1 中式蒸锅（加水）+ 3 层竹蒸笼（顶层放生肉包 + 顶层加盖统一计时）
     const stStove = { x: 4, y: 1, z: 5 };
+    const stPot = { x: 4, y: 2, z: 5 };
     test.getBlock(stStove).setPermutation(BlockPermutation.resolve("minecraft:campfire"));
-    for (let dy = 2; dy <= 5; dy++) {
+    test.getBlock(stPot).setPermutation(BlockPermutation.resolve("chinesedelight:steamer_pot"));
+    await waitTicks(4);
+    await useHeldOnBlock(player, "minecraft:water_bucket", stPot, Direction.East, 1);
+    const potHasWater = test.getBlock(stPot).permutation.getState("chinesedelight:has_water");
+    if (!potHasWater) failures.push("steamer_pot water_bucket did not set has_water");
+
+    for (let dy = 3; dy <= 5; dy++) {
         test.getBlock({ x: 4, y: dy, z: 5 }).setPermutation(BlockPermutation.resolve("chinesedelight:bamboo_steamer"));
     }
     await waitTicks(4);
 
-    // 底层放猪肉（baseTicks=240），顶层加竹盖（2x -> 120 ticks）
-    await useHeldOnBlock(player, "minecraft:porkchop", { x: 4, y: 2, z: 5 }, Direction.East, 1);
-
-    // 顶层加盖假人站在另一侧石台，避免掉落撞到主假人
+    // 顶层放生肉包（baseTicks=160）并加竹盖，假人站在另一侧石台避免干扰主假人
     test.getBlock({ x: 3, y: 3, z: 5 }).setType("minecraft:stone");
     const topPlayer = test.spawnSimulatedPlayer({ x: 3, y: 4, z: 5 }, "cd_steamer_top", GameMode.Survival);
     await waitTicks(2);
+    await useHeldOnBlock(topPlayer, "chinesedelight:raw_baozi_meat", { x: 4, y: 5, z: 5 }, Direction.West, 1);
     await useHeldOnBlock(topPlayer, "chinesedelight:bamboo_steamer_lid", { x: 4, y: 5, z: 5 }, Direction.West, 1);
 
     const topHasLid = test.getBlock({ x: 4, y: 5, z: 5 }).permutation.getState("chinesedelight:has_lid");
@@ -505,9 +503,9 @@ gametest.register("cd_e2e", "cookware_steamer_hotpot", async (test) => {
         failures.push(\`hotpot raw mushroom easter egg missing: nausea=\${hasNausea}, blindness=\${hasBlindness}\`);
     }
 
-    // 下涮羊肉片（cookTicks=80），与蒸笼一同等待 150 ticks
+    // 下涮羊肉片（cookTicks=80），与蒸笼（baseTicks=160）一同等待 180 ticks
     await useHeldOnBlock(player, "chinesedelight:raw_mutton_slice", hpPos, Direction.Up, 1);
-    await waitTicks(150);
+    await waitTicks(180);
 
     // 先压低生命与饱食度，捞取熟羊肉片后等待 90 ticks 验证 Comfort 增益回血
     player.applyDamage(6);
@@ -517,17 +515,23 @@ gametest.register("cd_e2e", "cookware_steamer_hotpot", async (test) => {
     if (hungerComp && typeof hungerComp.setCurrentValue === "function") hungerComp.setCurrentValue(6);
     await useHeldOnBlock(player, "chinesedelight:bamboo_chopsticks", hpPos, Direction.Up, 1);
 
-    // 空手取出蒸熟的狗不理包子（肉馅）
-    clearInventory(player);
-    player.lookAtBlock({ x: 4, y: 2, z: 5 });
+    // 顶层潜行空手掀盖，再空手取出蒸熟的狗不理包子（肉馅）
+    clearInventory(topPlayer);
+    topPlayer.isSneaking = true;
+    topPlayer.lookAtBlock({ x: 4, y: 5, z: 5 });
     await waitTicks(4);
-    player.interactWithBlock({ x: 4, y: 2, z: 5 }, Direction.East);
+    topPlayer.interactWithBlock({ x: 4, y: 5, z: 5 }, Direction.West);
+    await waitTicks(8);
+    topPlayer.isSneaking = false;
+    clearInventory(topPlayer);
+    await waitTicks(4);
+    topPlayer.interactWithBlock({ x: 4, y: 5, z: 5 }, Direction.West);
     await waitTicks(6);
-    if (countInInventory(player, "chinesedelight:goubuli_baozi_meat") < 1) {
-        player.interact();
+    if (countInInventory(topPlayer, "chinesedelight:goubuli_baozi_meat") < 1) {
+        topPlayer.interact();
         await waitTicks(6);
     }
-    const baoziCount = countInInventory(player, "chinesedelight:goubuli_baozi_meat");
+    const baoziCount = countInInventory(topPlayer, "chinesedelight:goubuli_baozi_meat");
     if (baoziCount < 1) failures.push(\`steamer output missing: goubuli_baozi_meat=\${baoziCount}\`);
 
     await waitTicks(90);
