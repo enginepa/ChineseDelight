@@ -207,20 +207,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_porkchop"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ],
+            {
+                "tag": "minecraft:egg"
+            },
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -265,20 +254,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_greenonion"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ]
+            {
+                "tag": "minecraft:egg"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1686,20 +1664,9 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:soy_sauce"
             },
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ]
+            {
+                "tag": "minecraft:egg"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1767,20 +1734,9 @@ export const cookingPotRecipes = [
                     "item": "minecraft:nautilus_shell"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ],
+            {
+                "tag": "minecraft:egg"
+            },
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -2107,20 +2063,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_chinese_cabbage"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ],
+            {
+                "tag": "minecraft:egg"
+            },
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -2453,20 +2398,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_chicken"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ],
+            {
+                "tag": "minecraft:egg"
+            },
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -2664,20 +2598,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_chicken"
                 }
             ],
-            [
-                {
-                    "tag": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:egg"
-                },
-                {
-                    "item": "minecraft:brown_egg"
-                },
-                {
-                    "item": "minecraft:blue_egg"
-                }
-            ],
+            {
+                "tag": "minecraft:egg"
+            },
             [
                 {
                     "tag": "farmersdelight:is_cabbage"
