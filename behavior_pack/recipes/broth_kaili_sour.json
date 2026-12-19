@@ -1,31 +1,41 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "chinesedelight:broth_kaili_sour_craft"
     },
     "tags": [
       "crafting_table"
     ],
-    "ingredients": [
-      {
-        "item": "minecraft:bowl"
+    "pattern": [
+      "SR",
+      "B "
+    ],
+    "key": {
+      "S": {
+        "item": "chinesedelight:scallion"
       },
-      {
+      "R": {
         "item": "chinesedelight:red_sour_soup_base"
       },
-      {
-        "item": "chinesedelight:scallion"
+      "B": {
+        "item": "minecraft:bowl"
       }
-    ],
+    },
     "unlock": [
       {
         "item": "chinesedelight:red_sour_soup_base"
       }
     ],
-    "result": {
-      "item": "chinesedelight:broth_kaili_sour",
-      "count": 1
-    }
+    "result": [
+      {
+        "item": "chinesedelight:broth_kaili_sour",
+        "count": 1
+      },
+      {
+        "item": "minecraft:bowl",
+        "count": 1
+      }
+    ]
   }
 }

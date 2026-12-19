@@ -1,34 +1,44 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "chinesedelight:broth_sauerkraut_pork_craft"
     },
     "tags": [
       "crafting_table"
     ],
-    "ingredients": [
-      {
-        "item": "minecraft:bowl"
-      },
-      {
+    "pattern": [
+      "PS",
+      "YB"
+    ],
+    "key": {
+      "P": {
         "item": "minecraft:porkchop"
       },
-      {
+      "S": {
         "item": "chinesedelight:scallion"
       },
-      {
+      "Y": {
         "item": "chinesedelight:soy_sauce"
+      },
+      "B": {
+        "item": "minecraft:bowl"
       }
-    ],
+    },
     "unlock": [
       {
         "item": "minecraft:porkchop"
       }
     ],
-    "result": {
-      "item": "chinesedelight:broth_sauerkraut_pork",
-      "count": 1
-    }
+    "result": [
+      {
+        "item": "chinesedelight:broth_sauerkraut_pork",
+        "count": 1
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ]
   }
 }

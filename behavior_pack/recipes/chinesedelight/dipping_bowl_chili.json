@@ -1,30 +1,40 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "chinesedelight:dipping_bowl_chili"
     },
     "tags": [
       "crafting_table"
     ],
-    "ingredients": [
-      {
-        "item": "minecraft:bowl"
+    "pattern": [
+      "CO",
+      "B "
+    ],
+    "key": {
+      "C": {
+        "item": "chinesedelight:chili_pepper"
       },
-      {
+      "O": {
         "item": "chinesedelight:chili_oil_sauce"
       },
-      {
-        "item": "chinesedelight:chili_pepper"
+      "B": {
+        "item": "minecraft:bowl"
       }
-    ],
-    "result": {
-      "item": "chinesedelight:dipping_bowl_chili",
-      "count": 1
     },
     "unlock": [
       {
-        "item": "minecraft:bowl"
+        "item": "chinesedelight:chili_oil_sauce"
+      }
+    ],
+    "result": [
+      {
+        "item": "chinesedelight:dipping_bowl_chili",
+        "count": 1
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
       }
     ]
   }

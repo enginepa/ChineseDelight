@@ -1,34 +1,44 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "chinesedelight:mooncake_meat_craft"
     },
     "tags": [
       "crafting_table"
     ],
-    "ingredients": [
-      {
+    "pattern": [
+      "WE",
+      "PY"
+    ],
+    "key": {
+      "W": {
         "item": "minecraft:wheat"
       },
-      {
+      "E": {
+        "tag": "minecraft:egg"
+      },
+      "P": {
         "item": "minecraft:cooked_porkchop"
       },
-      {
+      "Y": {
         "item": "chinesedelight:soy_sauce"
-      },
-      {
-        "tag": "minecraft:egg"
       }
-    ],
+    },
     "unlock": [
       {
         "item": "chinesedelight:soy_sauce"
       }
     ],
-    "result": {
-      "item": "chinesedelight:mooncake_meat",
-      "count": 2
-    }
+    "result": [
+      {
+        "item": "chinesedelight:mooncake_meat",
+        "count": 2
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ]
   }
 }

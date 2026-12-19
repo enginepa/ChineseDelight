@@ -1,34 +1,44 @@
 {
   "format_version": "1.20.10",
-  "minecraft:recipe_shapeless": {
+  "minecraft:recipe_shaped": {
     "description": {
       "identifier": "chinesedelight:roujiamo_craft"
     },
     "tags": [
       "crafting_table"
     ],
-    "ingredients": [
-      {
-        "item": "minecraft:bread"
-      },
-      {
-        "item": "minecraft:cooked_porkchop"
-      },
-      {
+    "pattern": [
+      "SY",
+      "BP"
+    ],
+    "key": {
+      "S": {
         "item": "chinesedelight:scallion"
       },
-      {
+      "Y": {
         "item": "chinesedelight:soy_sauce"
+      },
+      "B": {
+        "item": "minecraft:bread"
+      },
+      "P": {
+        "item": "minecraft:cooked_porkchop"
       }
-    ],
+    },
     "unlock": [
       {
         "item": "chinesedelight:soy_sauce"
       }
     ],
-    "result": {
-      "item": "chinesedelight:roujiamo",
-      "count": 1
-    }
+    "result": [
+      {
+        "item": "chinesedelight:roujiamo",
+        "count": 1
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ]
   }
 }
