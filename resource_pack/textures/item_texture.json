@@ -70,6 +70,165 @@
     },
     "chinesedelight:meiling_porridge": {
       "textures": "textures/items/chinesedelight/meiling_porridge"
+    },
+    "chinesedelight:braised_crayfish": {
+      "textures": "textures/items/chinesedelight/braised_crayfish"
+    },
+    "chinesedelight:char_siu": {
+      "textures": "textures/items/chinesedelight/char_siu"
+    },
+    "chinesedelight:dongpo_pork": {
+      "textures": "textures/items/chinesedelight/dongpo_pork"
+    },
+    "chinesedelight:guo_bao_rou": {
+      "textures": "textures/items/chinesedelight/guo_bao_rou"
+    },
+    "chinesedelight:hand_grabbed_mutton": {
+      "textures": "textures/items/chinesedelight/hand_grabbed_mutton"
+    },
+    "chinesedelight:kung_pao_chicken": {
+      "textures": "textures/items/chinesedelight/kung_pao_chicken"
+    },
+    "chinesedelight:laziji": {
+      "textures": "textures/items/chinesedelight/laziji"
+    },
+    "chinesedelight:mapo_tofu": {
+      "textures": "textures/items/chinesedelight/mapo_tofu"
+    },
+    "chinesedelight:steamed_pork_rice_flour": {
+      "textures": "textures/items/chinesedelight/steamed_pork_rice_flour"
+    },
+    "chinesedelight:stinky_mandarin_fish": {
+      "textures": "textures/items/chinesedelight/stinky_mandarin_fish"
+    },
+    "chinesedelight:sweet_sour_pork_ribs": {
+      "textures": "textures/items/chinesedelight/sweet_sour_pork_ribs"
+    },
+    "chinesedelight:three_cup_chicken": {
+      "textures": "textures/items/chinesedelight/three_cup_chicken"
+    },
+    "chinesedelight:twice_cooked_pork": {
+      "textures": "textures/items/chinesedelight/twice_cooked_pork"
+    },
+    "chinesedelight:typhoon_shelter_crab": {
+      "textures": "textures/items/chinesedelight/typhoon_shelter_crab"
+    },
+    "chinesedelight:buddha_jumps_over_the_wall": {
+      "textures": "textures/items/chinesedelight/buddha_jumps_over_the_wall"
+    },
+    "chinesedelight:chopped_chili_fish_head": {
+      "textures": "textures/items/chinesedelight/chopped_chili_fish_head"
+    },
+    "chinesedelight:peking_duck": {
+      "textures": "textures/items/chinesedelight/peking_duck"
+    },
+    "chinesedelight:roast_whole_lamb": {
+      "textures": "textures/items/chinesedelight/roast_whole_lamb"
+    },
+    "chinesedelight:sauerkraut_fish_basin": {
+      "textures": "textures/items/chinesedelight/sauerkraut_fish_basin"
+    },
+    "chinesedelight:squirrel_mandarin_fish": {
+      "textures": "textures/items/chinesedelight/squirrel_mandarin_fish"
+    },
+    "chinesedelight:steam_pot_chicken": {
+      "textures": "textures/items/chinesedelight/steam_pot_chicken"
+    },
+    "chinesedelight:white_cut_chicken": {
+      "textures": "textures/items/chinesedelight/white_cut_chicken"
+    },
+    "chinesedelight:xinjiang_big_plate_chicken": {
+      "textures": "textures/items/chinesedelight/xinjiang_big_plate_chicken"
+    },
+    "chinesedelight:arroz_chaufa": {
+      "textures": "textures/items/chinesedelight/arroz_chaufa"
+    },
+    "chinesedelight:bol_renverse": {
+      "textures": "textures/items/chinesedelight/bol_renverse"
+    },
+    "chinesedelight:crispy_aromatic_duck_wrap": {
+      "textures": "textures/items/chinesedelight/crispy_aromatic_duck_wrap"
+    },
+    "chinesedelight:dim_sim": {
+      "textures": "textures/items/chinesedelight/dim_sim"
+    },
+    "chinesedelight:general_tso_chicken": {
+      "textures": "textures/items/chinesedelight/general_tso_chicken"
+    },
+    "chinesedelight:honey_chicken": {
+      "textures": "textures/items/chinesedelight/honey_chicken"
+    },
+    "chinesedelight:jajangmyeon": {
+      "textures": "textures/items/chinesedelight/jajangmyeon"
+    },
+    "chinesedelight:salt_pepper_chips": {
+      "textures": "textures/items/chinesedelight/salt_pepper_chips"
+    },
+    "chinesedelight:braised_pork_rice": {
+      "textures": "textures/items/chinesedelight/braised_pork_rice"
+    },
+    "chinesedelight:cantonese_siu_mai": {
+      "textures": "textures/items/chinesedelight/cantonese_siu_mai"
+    },
+    "chinesedelight:dumpling_meat": {
+      "textures": "textures/items/chinesedelight/dumpling_meat"
+    },
+    "chinesedelight:dumpling_seafood": {
+      "textures": "textures/items/chinesedelight/dumpling_seafood"
+    },
+    "chinesedelight:dumpling_sweet": {
+      "textures": "textures/items/chinesedelight/dumpling_sweet"
+    },
+    "chinesedelight:dumpling_veg": {
+      "textures": "textures/items/chinesedelight/dumpling_veg"
+    },
+    "chinesedelight:goubuli_baozi_meat": {
+      "textures": "textures/items/chinesedelight/goubuli_baozi_meat"
+    },
+    "chinesedelight:goubuli_baozi_seafood": {
+      "textures": "textures/items/chinesedelight/goubuli_baozi_seafood"
+    },
+    "chinesedelight:goubuli_baozi_sweet": {
+      "textures": "textures/items/chinesedelight/goubuli_baozi_sweet"
+    },
+    "chinesedelight:goubuli_baozi_veg": {
+      "textures": "textures/items/chinesedelight/goubuli_baozi_veg"
+    },
+    "chinesedelight:lotus_root_rib_soup": {
+      "textures": "textures/items/chinesedelight/lotus_root_rib_soup"
+    },
+    "chinesedelight:luosifen": {
+      "textures": "textures/items/chinesedelight/luosifen"
+    },
+    "chinesedelight:mooncake_meat": {
+      "textures": "textures/items/chinesedelight/mooncake_meat"
+    },
+    "chinesedelight:mooncake_sweet": {
+      "textures": "textures/items/chinesedelight/mooncake_sweet"
+    },
+    "chinesedelight:oil_splashed_noodles": {
+      "textures": "textures/items/chinesedelight/oil_splashed_noodles"
+    },
+    "chinesedelight:oyster_omelette": {
+      "textures": "textures/items/chinesedelight/oyster_omelette"
+    },
+    "chinesedelight:roujiamo": {
+      "textures": "textures/items/chinesedelight/roujiamo"
+    },
+    "chinesedelight:taiwan_beef_noodles": {
+      "textures": "textures/items/chinesedelight/taiwan_beef_noodles"
+    },
+    "chinesedelight:zongzi_meat": {
+      "textures": "textures/items/chinesedelight/zongzi_meat"
+    },
+    "chinesedelight:zongzi_seafood": {
+      "textures": "textures/items/chinesedelight/zongzi_seafood"
+    },
+    "chinesedelight:zongzi_sweet": {
+      "textures": "textures/items/chinesedelight/zongzi_sweet"
+    },
+    "chinesedelight:zongzi_veg": {
+      "textures": "textures/items/chinesedelight/zongzi_veg"
     }
   }
 }

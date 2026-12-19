@@ -30,3 +30,77 @@ tile.chinesedelight:soybean_crop.name=Soybean Crop
 tile.chinesedelight:scallion_crop.name=Scallion Crop
 tile.chinesedelight:red_bean_crop.name=Red Bean Crop
 tile.chinesedelight:chaoshan_seafood_porridge_block.name=Chaoshan Seafood Congee Pot
+
+# M2 Feast Servings
+item.chinesedelight:peking_duck=Peking Duck Serving
+item.chinesedelight:buddha_jumps_over_the_wall=Buddha Jumps Over the Wall
+item.chinesedelight:chopped_chili_fish_head=Chopped Chili Fish Head Serving
+item.chinesedelight:squirrel_mandarin_fish=Squirrel-Shaped Mandarin Fish Serving
+item.chinesedelight:xinjiang_big_plate_chicken=Xinjiang Big Plate Chicken Serving
+item.chinesedelight:roast_whole_lamb=Roast Whole Lamb Serving
+item.chinesedelight:white_cut_chicken=White Cut Chicken Serving
+item.chinesedelight:sauerkraut_fish_basin=Sauerkraut Fish Serving
+item.chinesedelight:steam_pot_chicken=Yunnan Steam Pot Chicken
+
+# M2 Plated Dishes
+item.chinesedelight:mapo_tofu=Mapo Tofu
+item.chinesedelight:kung_pao_chicken=Kung Pao Chicken
+item.chinesedelight:twice_cooked_pork=Twice-Cooked Pork
+item.chinesedelight:dongpo_pork=Dongpo Pork
+item.chinesedelight:guo_bao_rou=Guo Bao Rou
+item.chinesedelight:sweet_sour_pork_ribs=Sweet and Sour Pork Ribs
+item.chinesedelight:laziji=Chongqing Laziji
+item.chinesedelight:steamed_pork_rice_flour=Steamed Pork with Rice Flour
+item.chinesedelight:stinky_mandarin_fish=Stinky Mandarin Fish
+item.chinesedelight:three_cup_chicken=Three-Cup Chicken
+item.chinesedelight:typhoon_shelter_crab=Typhoon Shelter Crab
+item.chinesedelight:braised_crayfish=Braised Crayfish
+item.chinesedelight:char_siu=Cantonese Char Siu
+item.chinesedelight:hand_grabbed_mutton=Hand-Grabbed Mutton
+
+# M2 Staples & Snacks
+item.chinesedelight:roujiamo=Roujiamo
+item.chinesedelight:oil_splashed_noodles=Oil-Splashed Noodles
+item.chinesedelight:taiwan_beef_noodles=Taiwanese Beef Noodle Soup
+item.chinesedelight:braised_pork_rice=Braised Pork Rice
+item.chinesedelight:luosifen=Luosifen
+item.chinesedelight:oyster_omelette=Oyster Omelette
+item.chinesedelight:lotus_root_rib_soup=Lotus Root & Pork Rib Soup
+item.chinesedelight:cantonese_siu_mai=Cantonese Siu Mai
+item.chinesedelight:goubuli_baozi_meat=Goubuli Baozi (Meat)
+item.chinesedelight:goubuli_baozi_veg=Goubuli Baozi (Veggie)
+item.chinesedelight:goubuli_baozi_sweet=Goubuli Baozi (Sweet)
+item.chinesedelight:goubuli_baozi_seafood=Goubuli Baozi (Seafood)
+item.chinesedelight:dumpling_meat=Dumplings (Meat)
+item.chinesedelight:dumpling_veg=Dumplings (Veggie)
+item.chinesedelight:dumpling_sweet=Dumplings (Sweet)
+item.chinesedelight:dumpling_seafood=Dumplings (Seafood)
+item.chinesedelight:zongzi_meat=Zongzi (Meat)
+item.chinesedelight:zongzi_veg=Zongzi (Veggie)
+item.chinesedelight:zongzi_sweet=Zongzi (Sweet)
+item.chinesedelight:zongzi_seafood=Zongzi (Seafood)
+item.chinesedelight:mooncake_sweet=Sweet Mooncake
+item.chinesedelight:mooncake_meat=Savory Pork Mooncake
+
+# M2 Overseas Chinese Dishes
+item.chinesedelight:general_tso_chicken=General Tso's Chicken
+item.chinesedelight:arroz_chaufa=Arroz Chaufa
+item.chinesedelight:crispy_aromatic_duck_wrap=Crispy Aromatic Duck Wrap
+item.chinesedelight:salt_pepper_chips=Salt and Pepper Chips
+item.chinesedelight:honey_chicken=Honey Chicken
+item.chinesedelight:dim_sim=Dim Sim
+item.chinesedelight:jajangmyeon=Jajangmyeon
+item.chinesedelight:bol_renverse=Bol Renverse
+
+# M2 Feast & Display Blocks
+tile.chinesedelight:peking_duck_block.name=Peking Duck Platter
+tile.chinesedelight:buddha_jumps_over_the_wall_block.name=Buddha Jumps Over the Wall Jar
+tile.chinesedelight:chopped_chili_fish_head_block.name=Chopped Chili Fish Head Platter
+tile.chinesedelight:squirrel_mandarin_fish_block.name=Squirrel-Shaped Mandarin Fish Platter
+tile.chinesedelight:xinjiang_big_plate_chicken_block.name=Xinjiang Big Plate Chicken Platter
+tile.chinesedelight:roast_whole_lamb_block.name=Roast Whole Lamb Platter
+tile.chinesedelight:white_cut_chicken_block.name=White Cut Chicken Platter
+tile.chinesedelight:sauerkraut_fish_basin_block.name=Sauerkraut Fish Basin
+tile.chinesedelight:steam_pot_chicken_block.name=Yunnan Steam Pot Chicken Pot
+tile.chinesedelight:plated_dish_display.name=Plated Dish Display
+tile.chinesedelight:mooncake_box_block.name=Mooncake Gift Box

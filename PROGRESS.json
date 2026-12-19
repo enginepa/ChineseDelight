@@ -2,7 +2,7 @@
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
   "version": "0.1.0",
-  "active_milestone": "M2",
+  "active_milestone": "M3",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -35,7 +35,7 @@
     {
       "id": "M2",
       "title": "43 道核心名菜、9 道 3D 盛宴、摆桌装饰与馅料压缩",
-      "status": "pending",
+      "status": "completed",
       "tasks": [
         "实现 9 道 3D 多人盛宴方块（复用 farmersdelight:dish）",
         "实现 14 道碗盘硬菜与潜行右键摆桌装饰交互",

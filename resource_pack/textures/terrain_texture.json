@@ -54,6 +54,81 @@
     },
     "chaoshan_seafood_porridge": {
       "textures": "textures/blocks/chinesedelight/chaoshan_seafood_porridge"
+    },
+    "buddha_jumps_over_the_wall_block": {
+      "textures": "textures/blocks/chinesedelight/buddha_jumps_over_the_wall_block"
+    },
+    "chopped_chili_fish_head_block": {
+      "textures": "textures/blocks/chinesedelight/chopped_chili_fish_head_block"
+    },
+    "dish_braised_crayfish": {
+      "textures": "textures/blocks/chinesedelight/dish_braised_crayfish"
+    },
+    "dish_char_siu": {
+      "textures": "textures/blocks/chinesedelight/dish_char_siu"
+    },
+    "dish_dongpo_pork": {
+      "textures": "textures/blocks/chinesedelight/dish_dongpo_pork"
+    },
+    "dish_guo_bao_rou": {
+      "textures": "textures/blocks/chinesedelight/dish_guo_bao_rou"
+    },
+    "dish_hand_grabbed_mutton": {
+      "textures": "textures/blocks/chinesedelight/dish_hand_grabbed_mutton"
+    },
+    "dish_kung_pao_chicken": {
+      "textures": "textures/blocks/chinesedelight/dish_kung_pao_chicken"
+    },
+    "dish_laziji": {
+      "textures": "textures/blocks/chinesedelight/dish_laziji"
+    },
+    "dish_mapo_tofu": {
+      "textures": "textures/blocks/chinesedelight/dish_mapo_tofu"
+    },
+    "dish_steamed_pork_rice_flour": {
+      "textures": "textures/blocks/chinesedelight/dish_steamed_pork_rice_flour"
+    },
+    "dish_stinky_mandarin_fish": {
+      "textures": "textures/blocks/chinesedelight/dish_stinky_mandarin_fish"
+    },
+    "dish_sweet_sour_pork_ribs": {
+      "textures": "textures/blocks/chinesedelight/dish_sweet_sour_pork_ribs"
+    },
+    "dish_three_cup_chicken": {
+      "textures": "textures/blocks/chinesedelight/dish_three_cup_chicken"
+    },
+    "dish_twice_cooked_pork": {
+      "textures": "textures/blocks/chinesedelight/dish_twice_cooked_pork"
+    },
+    "dish_typhoon_shelter_crab": {
+      "textures": "textures/blocks/chinesedelight/dish_typhoon_shelter_crab"
+    },
+    "mooncake_box_block": {
+      "textures": "textures/blocks/chinesedelight/mooncake_box_block"
+    },
+    "peking_duck_block": {
+      "textures": "textures/blocks/chinesedelight/peking_duck_block"
+    },
+    "plated_dish_default": {
+      "textures": "textures/blocks/chinesedelight/plated_dish_default"
+    },
+    "roast_whole_lamb_block": {
+      "textures": "textures/blocks/chinesedelight/roast_whole_lamb_block"
+    },
+    "sauerkraut_fish_basin_block": {
+      "textures": "textures/blocks/chinesedelight/sauerkraut_fish_basin_block"
+    },
+    "squirrel_mandarin_fish_block": {
+      "textures": "textures/blocks/chinesedelight/squirrel_mandarin_fish_block"
+    },
+    "steam_pot_chicken_block": {
+      "textures": "textures/blocks/chinesedelight/steam_pot_chicken_block"
+    },
+    "white_cut_chicken_block": {
+      "textures": "textures/blocks/chinesedelight/white_cut_chicken_block"
+    },
+    "xinjiang_big_plate_chicken_block": {
+      "textures": "textures/blocks/chinesedelight/xinjiang_big_plate_chicken_block"
     }
   }
 }
