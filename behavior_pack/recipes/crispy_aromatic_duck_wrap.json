@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:crispy_aromatic_duck_wrap_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "chinesedelight:peking_duck"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      },
+      {
+        "item": "minecraft:wheat"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "chinesedelight:peking_duck"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:crispy_aromatic_duck_wrap",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "chinesedelight:mooncake_box_block_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WEW",
+      "RSR",
+      "PPP"
+    ],
+    "key": {
+      "W": {
+        "item": "minecraft:wheat"
+      },
+      "E": {
+        "item": "minecraft:egg"
+      },
+      "R": {
+        "item": "chinesedelight:red_bean"
+      },
+      "S": {
+        "item": "minecraft:sugar"
+      },
+      "P": {
+        "item": "minecraft:paper"
+      }
+    },
+    "unlock": [
+      {
+        "item": "chinesedelight:red_bean"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:mooncake_box_block",
+      "count": 1
+    }
+  }
+}

@@ -426,6 +426,1767 @@
     ],
     "grid_item_template": "cooking_pot.chinesedelight_recipe_part_5"
   },
+  "chinesedelight_recipe_part_6": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "peking_duck_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$cell4": "textures/items/sugar",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/peking_duck"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "buddha_jumps_over_the_wall_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/nautilus",
+                "$cell3": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell4": "textures/blocks/mushroom_brown",
+                "$cell5": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/chinesedelight/clay_pot",
+                "$result": "textures/items/chinesedelight/buddha_jumps_over_the_wall"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_6": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_6"
+  },
+  "chinesedelight_recipe_part_7": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "chopped_chili_fish_head_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/fish_raw",
+                "$cell1": "textures/items/fish_salmon_raw",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$cell5": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/chopped_chili_fish_head"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "squirrel_mandarin_fish_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/fish_raw",
+                "$cell1": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell2": "textures/items/tomato",
+                "$cell3": "textures/items/sugar",
+                "$cell4": "textures/items/chinesedelight/peanut",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/squirrel_mandarin_fish"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_7": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_7"
+  },
+  "chinesedelight_recipe_part_8": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "xinjiang_big_plate_chicken_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/potato",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$cell5": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/xinjiang_big_plate_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "roast_whole_lamb_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/mutton_raw",
+                "$cell1": "textures/items/mutton_raw",
+                "$cell2": "textures/items/mutton_raw",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$cell5": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/roast_whole_lamb"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_8": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_8"
+  },
+  "chinesedelight_recipe_part_9": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "white_cut_chicken_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/white_cut_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "sauerkraut_fish_basin_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell1": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell2": "textures/items/cabbage",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/sauerkraut_fish_basin"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_9": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_9"
+  },
+  "chinesedelight_recipe_part_10": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "steam_pot_chicken_block@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/blocks/mushroom_brown",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/chinesedelight/clay_pot",
+                "$result": "textures/items/chinesedelight/steam_pot_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "mapo_tofu@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chinesedelight/tofu",
+                "$cell1": "textures/items/chinesedelight/tofu",
+                "$cell2": "textures/items/porkchop_raw",
+                "$cell3": "textures/items/chinesedelight/chili_oil_sauce",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/mapo_tofu"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_10": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_10"
+  },
+  "chinesedelight_recipe_part_11": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "kung_pao_chicken@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chinesedelight/peanut",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/kung_pao_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "twice_cooked_pork@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/chinesedelight/chili_oil_sauce",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/cabbage",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/twice_cooked_pork"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_11": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_11"
+  },
+  "chinesedelight_recipe_part_12": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "dongpo_pork@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/chinesedelight/soy_sauce",
+                "$cell3": "textures/items/sugar",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/dongpo_pork"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "guo_bao_rou@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/wheat",
+                "$cell2": "textures/items/sugar",
+                "$cell3": "textures/items/carrot",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/guo_bao_rou"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_12": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_12"
+  },
+  "chinesedelight_recipe_part_13": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "sweet_sour_pork_ribs@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/chinesedelight/soy_sauce",
+                "$cell2": "textures/items/sugar",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/sweet_sour_pork_ribs"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "laziji@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chinesedelight/chili_pepper",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$cell4": "textures/items/chinesedelight/peanut",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/laziji"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_13": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_13"
+  },
+  "chinesedelight_recipe_part_14": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "steamed_pork_rice_flour@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/rice",
+                "$cell2": "textures/items/chinesedelight/soy_sauce",
+                "$cell3": "textures/items/potato",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/steamed_pork_rice_flour"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "stinky_mandarin_fish@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/fish_raw",
+                "$cell1": "textures/items/chinesedelight/soy_sauce",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/spider_eye_fermented",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/stinky_mandarin_fish"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_14": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_14"
+  },
+  "chinesedelight_recipe_part_15": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "three_cup_chicken@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chinesedelight/soy_sauce",
+                "$cell2": "textures/items/sugar",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/chinesedelight/chili_pepper",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/three_cup_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "typhoon_shelter_crab@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/nautilus",
+                "$cell1": "textures/items/chinesedelight/chili_pepper",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/peanut",
+                "$cell4": "textures/items/wheat",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/typhoon_shelter_crab"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_15": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_15"
+  },
+  "chinesedelight_recipe_part_16": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "braised_crayfish@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/fish_salmon_raw",
+                "$cell1": "textures/items/chinesedelight/chili_oil_sauce",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/braised_crayfish"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "char_siu@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/chinesedelight/soy_sauce",
+                "$cell2": "textures/items/honey_bottle",
+                "$cell3": "textures/items/sugar",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/char_siu"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_16": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_16"
+  },
+  "chinesedelight_recipe_part_17": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "hand_grabbed_mutton@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/mutton_raw",
+                "$cell1": "textures/items/mutton_raw",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/chili_pepper",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/hand_grabbed_mutton"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "oil_splashed_noodles@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/raw_pasta",
+                "$cell1": "textures/items/chinesedelight/chili_oil_sauce",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/oil_splashed_noodles"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_17": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_17"
+  },
+  "chinesedelight_recipe_part_18": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "taiwan_beef_noodles@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/raw_pasta",
+                "$cell1": "textures/items/beef_raw",
+                "$cell2": "textures/items/chinesedelight/soy_sauce",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/tomato",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/taiwan_beef_noodles"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "braised_pork_rice@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/chinesedelight/soy_sauce",
+                "$cell3": "textures/items/egg",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/braised_pork_rice"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_18": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_18"
+  },
+  "chinesedelight_recipe_part_19": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "luosifen@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/raw_pasta",
+                "$cell1": "textures/items/chinesedelight/red_sour_soup_base",
+                "$cell2": "textures/items/chinesedelight/peanut",
+                "$cell3": "textures/items/chinesedelight/tofu",
+                "$cell4": "textures/items/bamboo",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/luosifen"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "oyster_omelette@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/nautilus",
+                "$cell1": "textures/items/egg",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/potato",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/oyster_omelette"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_19": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_19"
+  },
+  "chinesedelight_recipe_part_20": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "lotus_root_rib_soup@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/porkchop_raw",
+                "$cell1": "textures/items/kelp",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/carrot",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/lotus_root_rib_soup"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cantonese_siu_mai@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell3": "textures/items/carrot",
+                "$result": "textures/items/chinesedelight/cantonese_siu_mai"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_20": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_20"
+  },
+  "chinesedelight_recipe_part_21": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "goubuli_baozi_meat@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/chinesedelight/scallion",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$result": "textures/items/chinesedelight/goubuli_baozi_meat"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "goubuli_baozi_veg@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/cabbage",
+                "$cell2": "textures/items/chinesedelight/tofu",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/goubuli_baozi_veg"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_21": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_21"
+  },
+  "chinesedelight_recipe_part_22": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "goubuli_baozi_sweet@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/chinesedelight/red_bean",
+                "$cell2": "textures/items/sugar",
+                "$result": "textures/items/chinesedelight/goubuli_baozi_sweet"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "goubuli_baozi_seafood@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell2": "textures/items/fish_raw",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/goubuli_baozi_seafood"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_22": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_22"
+  },
+  "chinesedelight_recipe_part_23": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "dumpling_meat@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/porkchop_raw",
+                "$cell2": "textures/items/cabbage",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/dumpling_meat"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "dumpling_veg@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/cabbage",
+                "$cell2": "textures/items/egg",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/dumpling_veg"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_23": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_23"
+  },
+  "chinesedelight_recipe_part_24": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "dumpling_sweet@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/chinesedelight/peanut",
+                "$cell2": "textures/items/sugar",
+                "$result": "textures/items/chinesedelight/dumpling_sweet"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "dumpling_seafood@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell2": "textures/items/fish_salmon_raw",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/dumpling_seafood"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_24": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_24"
+  },
+  "chinesedelight_recipe_part_25": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "zongzi_meat@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/bamboo",
+                "$cell2": "textures/items/porkchop_raw",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$result": "textures/items/chinesedelight/zongzi_meat"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "zongzi_veg@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/bamboo",
+                "$cell2": "textures/blocks/mushroom_brown",
+                "$cell3": "textures/items/chinesedelight/soybean",
+                "$result": "textures/items/chinesedelight/zongzi_veg"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_25": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_25"
+  },
+  "chinesedelight_recipe_part_26": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "zongzi_sweet@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/bamboo",
+                "$cell2": "textures/items/chinesedelight/red_bean",
+                "$cell3": "textures/items/sugar",
+                "$result": "textures/items/chinesedelight/zongzi_sweet"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "zongzi_seafood@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/bamboo",
+                "$cell2": "textures/items/chinesedelight/raw_fish_slice",
+                "$cell3": "textures/items/nautilus",
+                "$result": "textures/items/chinesedelight/zongzi_seafood"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_26": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_26"
+  },
+  "chinesedelight_recipe_part_27": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "general_tso_chicken@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/chinesedelight/chili_pepper",
+                "$cell2": "textures/items/sugar",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$cell4": "textures/items/chinesedelight/scallion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/general_tso_chicken"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "arroz_chaufa@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/egg",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/arroz_chaufa"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_27": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_27"
+  },
+  "chinesedelight_recipe_part_28": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "salt_pepper_chips@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/potato",
+                "$cell1": "textures/items/potato",
+                "$cell2": "textures/items/chinesedelight/chili_pepper",
+                "$cell3": "textures/items/chinesedelight/scallion",
+                "$result": "textures/items/chinesedelight/salt_pepper_chips"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "honey_chicken@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/chicken_raw",
+                "$cell1": "textures/items/honey_bottle",
+                "$cell2": "textures/items/wheat",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/honey_chicken"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_28": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_28"
+  },
+  "chinesedelight_recipe_part_29": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "dim_sim@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/wheat_dough",
+                "$cell1": "textures/items/cabbage",
+                "$cell2": "textures/items/porkchop_raw",
+                "$cell3": "textures/items/chinesedelight/soy_sauce",
+                "$result": "textures/items/chinesedelight/dim_sim"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "jajangmyeon@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/raw_pasta",
+                "$cell1": "textures/items/chinesedelight/soybean",
+                "$cell2": "textures/items/chinesedelight/soy_sauce",
+                "$cell3": "textures/items/porkchop_raw",
+                "$cell4": "textures/items/onion",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/jajangmyeon"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_29": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_29"
+  },
+  "chinesedelight_recipe_part_30": {
+    "type": "panel",
+    "size": [
+      150,
+      38
+    ],
+    "controls": [
+      {
+        "bol_renverse@cooking_pot.cooking_pot_recipe": {
+          "texture": "textures/gui/recipe/cooking_recipe",
+          "offset": [
+            -37.5,
+            0
+          ],
+          "size": [
+            75,
+            38
+          ],
+          "controls": [
+            {
+              "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
+                "$cell0": "textures/items/rice",
+                "$cell1": "textures/items/chicken_raw",
+                "$cell2": "textures/items/egg",
+                "$cell3": "textures/items/cabbage",
+                "$cell4": "textures/items/chinesedelight/soy_sauce",
+                "$container": "textures/items/bowl",
+                "$result": "textures/items/chinesedelight/bol_renverse"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "chinesedelight_recipe_grid_30": {
+    "type": "grid",
+    "size": [
+      150,
+      38
+    ],
+    "grid_dimensions": [
+      1,
+      1
+    ],
+    "grid_item_template": "cooking_pot.chinesedelight_recipe_part_30"
+  },
   "recipe_grid_panel": {
     "modifications": [
       {
@@ -449,6 +2210,81 @@
           },
           {
             "chinesedelight_recipe_grid_5@cooking_pot.chinesedelight_recipe_grid_5": {}
+          },
+          {
+            "chinesedelight_recipe_grid_6@cooking_pot.chinesedelight_recipe_grid_6": {}
+          },
+          {
+            "chinesedelight_recipe_grid_7@cooking_pot.chinesedelight_recipe_grid_7": {}
+          },
+          {
+            "chinesedelight_recipe_grid_8@cooking_pot.chinesedelight_recipe_grid_8": {}
+          },
+          {
+            "chinesedelight_recipe_grid_9@cooking_pot.chinesedelight_recipe_grid_9": {}
+          },
+          {
+            "chinesedelight_recipe_grid_10@cooking_pot.chinesedelight_recipe_grid_10": {}
+          },
+          {
+            "chinesedelight_recipe_grid_11@cooking_pot.chinesedelight_recipe_grid_11": {}
+          },
+          {
+            "chinesedelight_recipe_grid_12@cooking_pot.chinesedelight_recipe_grid_12": {}
+          },
+          {
+            "chinesedelight_recipe_grid_13@cooking_pot.chinesedelight_recipe_grid_13": {}
+          },
+          {
+            "chinesedelight_recipe_grid_14@cooking_pot.chinesedelight_recipe_grid_14": {}
+          },
+          {
+            "chinesedelight_recipe_grid_15@cooking_pot.chinesedelight_recipe_grid_15": {}
+          },
+          {
+            "chinesedelight_recipe_grid_16@cooking_pot.chinesedelight_recipe_grid_16": {}
+          },
+          {
+            "chinesedelight_recipe_grid_17@cooking_pot.chinesedelight_recipe_grid_17": {}
+          },
+          {
+            "chinesedelight_recipe_grid_18@cooking_pot.chinesedelight_recipe_grid_18": {}
+          },
+          {
+            "chinesedelight_recipe_grid_19@cooking_pot.chinesedelight_recipe_grid_19": {}
+          },
+          {
+            "chinesedelight_recipe_grid_20@cooking_pot.chinesedelight_recipe_grid_20": {}
+          },
+          {
+            "chinesedelight_recipe_grid_21@cooking_pot.chinesedelight_recipe_grid_21": {}
+          },
+          {
+            "chinesedelight_recipe_grid_22@cooking_pot.chinesedelight_recipe_grid_22": {}
+          },
+          {
+            "chinesedelight_recipe_grid_23@cooking_pot.chinesedelight_recipe_grid_23": {}
+          },
+          {
+            "chinesedelight_recipe_grid_24@cooking_pot.chinesedelight_recipe_grid_24": {}
+          },
+          {
+            "chinesedelight_recipe_grid_25@cooking_pot.chinesedelight_recipe_grid_25": {}
+          },
+          {
+            "chinesedelight_recipe_grid_26@cooking_pot.chinesedelight_recipe_grid_26": {}
+          },
+          {
+            "chinesedelight_recipe_grid_27@cooking_pot.chinesedelight_recipe_grid_27": {}
+          },
+          {
+            "chinesedelight_recipe_grid_28@cooking_pot.chinesedelight_recipe_grid_28": {}
+          },
+          {
+            "chinesedelight_recipe_grid_29@cooking_pot.chinesedelight_recipe_grid_29": {}
+          },
+          {
+            "chinesedelight_recipe_grid_30@cooking_pot.chinesedelight_recipe_grid_30": {}
           }
         ]
       }
