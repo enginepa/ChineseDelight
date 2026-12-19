@@ -9,9 +9,17 @@
       }
     },
     "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:peanut_crop",
+        "use_on": [
+          "minecraft:farmland",
+          "farmersdelight:rich_soil_farmland"
+        ]
+      },
       "minecraft:compostable": {
         "composting_chance": 30
       },
+      "farmersdelight:seed": "chinesedelight:peanut_crop",
       "minecraft:food": {
         "can_always_eat": false,
         "nutrition": 2,

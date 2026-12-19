@@ -1,0 +1,188 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "chinesedelight:peanut_crop",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "chinesedelight:growth": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('chinesedelight:growth') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "peanut_stage0",
+              "ambient_occlusion": false,
+              "face_dimming": false,
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              4,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:growth') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "peanut_stage1",
+              "ambient_occlusion": false,
+              "face_dimming": false,
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              8,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:growth') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "peanut_stage2",
+              "ambient_occlusion": false,
+              "face_dimming": false,
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:growth') == 3",
+        "components": {
+          "minecraft:loot": "loot_tables/chinesedelight/crops/peanut_crop_ripe.json",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "peanut_stage3",
+              "ambient_occlusion": false,
+              "face_dimming": false,
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "farmersdelight:crop": {
+        "loot": "loot_tables/chinesedelight/crops/peanut_crop_ripe.json",
+        "state": {
+          "name": "chinesedelight:growth",
+          "age": 3
+        }
+      },
+      "minecraft:geometry": "geometry.chinesedelight_crop",
+      "minecraft:loot": "loot_tables/chinesedelight/crops/peanut_crop.json",
+      "minecraft:collision_box": false,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:flammable": {
+        "catch_chance_modifier": 30,
+        "destroy_chance_modifier": 30
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "on_liquid_touches": "popped"
+          }
+        ]
+      },
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:redstone_conductivity": {
+        "allows_wire_to_step_down": false
+      },
+      "minecraft:precipitation_interactions": {
+        "precipitation_behavior": "none"
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "block_filter": [
+              "minecraft:farmland",
+              "farmersdelight:rich_soil_farmland"
+            ],
+            "allowed_faces": [
+              "up"
+            ]
+          }
+        ]
+      },
+      "tag:crop": {},
+      "tag:max_growth:3": {},
+      "tag:growth_property:chinesedelight:growth": {},
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "peanut_stage0",
+          "ambient_occlusion": false,
+          "face_dimming": false,
+          "render_method": "alpha_test"
+        }
+      }
+    }
+  }
+}

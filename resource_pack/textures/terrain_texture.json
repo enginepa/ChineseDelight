@@ -198,6 +198,18 @@
     },
     "broth_tex_sauerkraut": {
       "textures": "textures/blocks/chinesedelight/broth_tex_sauerkraut"
+    },
+    "peanut_stage0": {
+      "textures": "textures/blocks/chinesedelight/peanut_stage0"
+    },
+    "peanut_stage1": {
+      "textures": "textures/blocks/chinesedelight/peanut_stage1"
+    },
+    "peanut_stage2": {
+      "textures": "textures/blocks/chinesedelight/peanut_stage2"
+    },
+    "peanut_stage3": {
+      "textures": "textures/blocks/chinesedelight/peanut_stage3"
     }
   }
 }
