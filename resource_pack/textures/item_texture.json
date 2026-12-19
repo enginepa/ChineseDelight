@@ -295,6 +295,12 @@
     },
     "chinesedelight:plum_juice": {
       "textures": "textures/items/chinesedelight/plum_juice"
+    },
+    "chinesedelight:chopsticks_raw": {
+      "textures": "textures/items/chinesedelight/chopsticks_raw"
+    },
+    "chinesedelight:chopsticks_cooked": {
+      "textures": "textures/items/chinesedelight/chopsticks_cooked"
     }
   }
 }

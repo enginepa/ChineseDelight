@@ -7,8 +7,13 @@ import {
     HOTPOT_MAX_SLOTS,
     HOTPOT_SHABU_ITEMS
 } from "../data/hotpotRecipes.js";
-import { applyFoodBuffs } from "./buffEngine.js";
-import { applyOffhandDippingBonus } from "./seasoningEffectSystem.js";
+import {
+    CHOPSTICKS_COOKED,
+    CHOPSTICKS_RAW,
+    makeCookedChopsticks,
+    readChopsticksData,
+    replaceMainhandChopsticks
+} from "./chopsticksSystem.js";
 import {
     consumeMainhand,
     deleteBlockState,
@@ -341,7 +346,47 @@ function handleHotpotInteract(event) {
         return;
     }
 
-    // 3. 持竹筷捞食 / 直接夹肉卷现涮现吃
+    // 3A. 持“夹生食竹筷”右键沸腾火锅：七上八下涮熟 → 转为“夹熟食竹筷”
+    if (heldId === CHOPSTICKS_RAW) {
+        if (!boiling) {
+            showActionBar(player, "§c锅还没沸腾！请先注入汤底并点旺下方热源再涮");
+            return;
+        }
+        const data = readChopsticksData(event.itemStack);
+        let brothId = state.leftBroth || state.rightBroth;
+        if (divided && state.leftBroth && state.rightBroth) {
+            brothId = ((state.shabuCount || 0) % 2 === 0) ? state.leftBroth : state.rightBroth;
+        }
+        state.shabuCount = (state.shabuCount || 0) + 1;
+        const oldBroth = state.shabuCount >= OLD_BROTH_THRESHOLD ? 1 : 0;
+        saveBlockState(stateKey, state);
+
+        const cookedStick = makeCookedChopsticks({
+            meatId: data.meatId,
+            label: data.meatLabel,
+            nutrition: data.nutrition,
+            brothId,
+            oldBroth,
+            dipId: ""
+        });
+        replaceMainhandChopsticks(player, cookedStick);
+        playBlockSound(block, "random.fizz", 1.25);
+        try {
+            const c = block.center();
+            block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
+        } catch {}
+        const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
+        showActionBar(player, `§a七上八下涮熟：${data.meatLabel}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
+        return;
+    }
+
+    // 3B. 持“夹熟食竹筷”再点火锅：提示去蘸料或开吃
+    if (heldId === CHOPSTICKS_COOKED) {
+        showActionBar(player, "§e筷子上已夹着热熟食！右键桌面蘸料碟蘸酱，或长按右键直接吃");
+        return;
+    }
+
+    // 3C. 持空竹筷捞食 / 兜底从背包夹肉卷现涮（统一转为夹熟食竹筷，便于继续蘸料或直接吃）
     if (heldId === CHOPSTICKS_ID) {
         if (!state.items || state.items.length === 0) {
             if (boiling) {
@@ -349,24 +394,29 @@ function handleHotpotInteract(event) {
                 if (sliceId && HOTPOT_SHABU_ITEMS[sliceId]) {
                     const meta = HOTPOT_SHABU_ITEMS[sliceId];
                     const brothId = state.leftBroth || state.rightBroth;
-                    const brothMeta = BROTH_META_BY_ID[brothId];
                     state.shabuCount = (state.shabuCount || 0) + 1;
-                    const oldBonus = state.shabuCount >= OLD_BROTH_THRESHOLD ? 1 : 0;
+                    const oldBroth = state.shabuCount >= OLD_BROTH_THRESHOLD ? 1 : 0;
                     saveBlockState(stateKey, state);
-                    feedPlayerFromHotpot(player, (meta.nutrition || 6) + oldBonus);
-                    if (brothMeta) applyFoodBuffs(player, brothMeta);
+                    const cookedStick = makeCookedChopsticks({
+                        meatId: sliceId,
+                        label: meta.label,
+                        nutrition: meta.nutrition || 6,
+                        brothId,
+                        oldBroth,
+                        dipId: ""
+                    });
+                    replaceMainhandChopsticks(player, cookedStick);
                     playBlockSound(block, "random.fizz", 1.25);
-                    playBlockSound(block, "random.eat", 1.1);
                     try {
                         const c = block.center();
                         block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
                     } catch {}
-                    const dipTag = applyOffhandDippingBonus(player); const bonusText = (oldBonus ? " §6(浓汤老底+1)" : "") + (dipTag ? ` ${dipTag}` : "");
-                    showActionBar(player, `§a七上八下现涮：${meta.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
+                    const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
+                    showActionBar(player, `§a现涮捞起：${meta.label}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
                     return;
                 }
             }
-            showActionBar(player, "§7锅里还没有涮菜，右键下菜或副手持肉卷直接用筷子现涮");
+            showActionBar(player, "§7锅里还没有涮菜：可先从桌面生肉盘用竹筷夹肉，或直接右键下菜");
             return;
         }
 
@@ -377,7 +427,7 @@ function handleHotpotInteract(event) {
         if (cooked && hasHeat) state.shabuCount = (state.shabuCount || 0) + 1;
         saveBlockState(stateKey, state);
 
-        const brothMeta = BROTH_META_BY_ID[picked.brothId] ?? BROTH_META_BY_ID[state.leftBroth];
+        const brothId = picked.brothId || state.leftBroth || state.rightBroth;
 
         if (!hasHeat) {
             playBlockSound(block, "random.eat", 0.8);
@@ -401,18 +451,26 @@ function handleHotpotInteract(event) {
             return;
         }
 
-        playBlockSound(block, "random.eat", 1.1);
         if (!cooked) {
+            playBlockSound(block, "random.eat", 1.0);
             feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
             showActionBar(player, `§e捞出半熟的 ${picked.label}（再涮一会儿更香）`);
             return;
         }
 
-        const oldBonus = (state.shabuCount || 0) >= OLD_BROTH_THRESHOLD ? 1 : 0;
-        feedPlayerFromHotpot(player, (picked.nutrition || 5) + oldBonus);
-        if (brothMeta) applyFoodBuffs(player, brothMeta);
-        const dipTag = applyOffhandDippingBonus(player); const bonusText = (oldBonus ? " §6(浓汤老底+1)" : "") + (dipTag ? ` ${dipTag}` : "");
-        showActionBar(player, `§a捞食热腾腾的 ${picked.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
+        const oldBroth = (state.shabuCount || 0) >= OLD_BROTH_THRESHOLD ? 1 : 0;
+        const cookedStick = makeCookedChopsticks({
+            meatId: picked.itemId,
+            label: picked.label,
+            nutrition: picked.nutrition || 5,
+            brothId,
+            oldBroth,
+            dipId: ""
+        });
+        replaceMainhandChopsticks(player, cookedStick);
+        playBlockSound(block, "random.splash", 1.3);
+        const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
+        showActionBar(player, `§a捞起热腾腾的 ${picked.label}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
         return;
     }
 

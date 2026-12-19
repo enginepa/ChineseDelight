@@ -1,5 +1,6 @@
 import { EquipmentSlot, world } from "@minecraft/server";
 import { showActionBar } from "./cookwareUtils.js";
+import { tryConsumeNearbyDipBowl } from "./chopsticksSystem.js";
 
 const CHOKED_CURE_DRINKS = new Set([
     "chinesedelight:soy_milk",
@@ -59,9 +60,9 @@ function handleItemCompleteUse(event) {
     const itemId = event.itemStack?.typeId;
     if (!player || !itemId) return;
 
-    // 0. 吃烤肉片/烤肉卷饼时联动副手蘸料碗
+    // 0. 吃烤肉片/烤肉卷饼时优先自动蘸取附近桌面蘸料碟（零副手），否则兼容副手蘸料碗
     if (DIPPABLE_MEATS.has(itemId)) {
-        const dipTag = applyOffhandDippingBonus(player);
+        const dipTag = tryConsumeNearbyDipBowl(player, 2.5) || applyOffhandDippingBonus(player);
         if (dipTag) showActionBar(player, dipTag);
         return;
     }

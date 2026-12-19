@@ -1,8 +1,8 @@
 {
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
-  "version": "0.4.5",
-  "active_milestone": "M7",
+  "version": "0.5.0",
+  "active_milestone": "M8",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -96,6 +96,17 @@
         "修正 docs/ 砧板切片表、菜品计数与 v0.4 菜品清单并同步版本号",
         "补录 4 条 v0.3–v0.4 实战经验至 MCBE 相关 Skill",
         "完成全量方块模型审计与必要的 Blockbench 补建/优化，通过 validate + mcbe-lint 验收"
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "v0.5.0 零副手筷子状态机涮火锅仪式与火锅渲染越界修复",
+      "status": "completed",
+      "tasks": [
+        "修复重庆铸铁火锅与老北京铜火锅 2x2/3x3 变换几何超 30x30x30 显示问号，并固化静态边界校验",
+        "新增 3D 桌面生肉盘（4 种生涮菜、8 片上限、4 层递减）与 3D 桌面蘸料碟（麻酱/油碟/干碟，16 次蘸取、3 档液面）",
+        "实装竹筷三态状态机（空竹筷 → 夹生食竹筷 → 夹熟食竹筷 → 蘸酱 → 食用/联机投喂）与烤肉片附近蘸料碟自动联动",
+        "通过 validate、mcbe-lint 校验并打包 dist/ChineseDelight-v0.5.0.mcaddon"
       ]
     }
   ]

@@ -8,6 +8,13 @@ import { handleSteamerInteract, initSteamerSystem } from "./systems/steamerSyste
 import { initHotpotSystem } from "./systems/hotpotSystem.js";
 import { initHearthTableSystem } from "./systems/hearthTableSystem.js";
 import { initSeasoningEffectSystem } from "./systems/seasoningEffectSystem.js";
+import {
+    DIP_BLOCK_TO_META,
+    SHABU_PLATE_BLOCK,
+    handleDippingBowlInteract,
+    handleShabuPlateInteract,
+    initChopsticksSystem
+} from "./systems/chopsticksSystem.js";
 
 /** 注册自定义交互标记组件，确保厨具与摆桌方块在 1.26+ 可响应空手及手持物品右键交互 */
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
@@ -23,6 +30,10 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
                     handlePlatedDishPickup(synthetic);
                 } else if (block.typeId === "chinesedelight:bamboo_steamer") {
                     handleSteamerInteract(synthetic);
+                } else if (block.typeId === SHABU_PLATE_BLOCK) {
+                    handleShabuPlateInteract(synthetic);
+                } else if (DIP_BLOCK_TO_META.has(block.typeId)) {
+                    handleDippingBowlInteract(synthetic);
                 }
             } catch (err) {
                 console.warn(`[ChineseDelight] custom interact dispatch error: ${err}`);
@@ -40,6 +51,7 @@ initSteamerSystem();
 initHotpotSystem();
 initHearthTableSystem();
 initSeasoningEffectSystem();
+initChopsticksSystem();
 
 /** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

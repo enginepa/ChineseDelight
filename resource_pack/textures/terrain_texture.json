@@ -210,6 +210,27 @@
     },
     "peanut_stage3": {
       "textures": "textures/blocks/chinesedelight/peanut_stage3"
+    },
+    "dipping_bowl_sesame_block": {
+      "textures": "textures/blocks/chinesedelight/dipping_bowl_sesame_block"
+    },
+    "dipping_bowl_oil_block": {
+      "textures": "textures/blocks/chinesedelight/dipping_bowl_oil_block"
+    },
+    "dipping_bowl_chili_block": {
+      "textures": "textures/blocks/chinesedelight/dipping_bowl_chili_block"
+    },
+    "shabu_plate_beef": {
+      "textures": "textures/blocks/chinesedelight/shabu_plate_beef"
+    },
+    "shabu_plate_mutton": {
+      "textures": "textures/blocks/chinesedelight/shabu_plate_mutton"
+    },
+    "shabu_plate_fish": {
+      "textures": "textures/blocks/chinesedelight/shabu_plate_fish"
+    },
+    "shabu_plate_tofu": {
+      "textures": "textures/blocks/chinesedelight/shabu_plate_tofu"
     }
   }
 }
