@@ -281,6 +281,7 @@ function main() {
         const proc = spawnSync(process.execPath, [
             path.join(__dirname, "e2e-bds.mjs"),
             "--bds", args.bds,
+            "--run-dir", path.join(args.workDir, "bds-run"),
             "--fd-bp", args.fdBp,
             "--fd-rp", args.fdRp,
             "--timeout", String(args.timeoutSec),

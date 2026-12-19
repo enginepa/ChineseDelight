@@ -7,6 +7,7 @@
  * 也可通过环境变量 BDS_DIR / FD_BP_DIR / FD_RP_DIR 传入路径。
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -23,6 +24,8 @@ const HARNESS_UUID_SCRIPT = "7a1d9b40-9e2c-4f8b-9c3a-2d6e5f8a1b03";
 function parseArgs(argv) {
     const out = {
         bds: process.env.BDS_DIR || "",
+        runDir: process.env.BDS_RUN_DIR || "",
+        inPlace: false,
         fdBp: process.env.FD_BP_DIR || "",
         fdRp: process.env.FD_RP_DIR || "",
         timeoutSec: 180,
@@ -34,6 +37,8 @@ function parseArgs(argv) {
     for (let i = 2; i < argv.length; i++) {
         const arg = argv[i];
         if (arg === "--bds" && argv[i + 1]) out.bds = argv[++i];
+        else if (arg === "--run-dir" && argv[i + 1]) out.runDir = argv[++i];
+        else if (arg === "--in-place") out.inPlace = true;
         else if (arg === "--fd-bp" && argv[i + 1]) out.fdBp = argv[++i];
         else if (arg === "--fd-rp" && argv[i + 1]) out.fdRp = argv[++i];
         else if (arg === "--timeout" && argv[i + 1]) out.timeoutSec = Number(argv[++i]) || 180;
@@ -754,6 +759,66 @@ function copyDirSync(src, dest) {
     fs.cpSync(src, dest, { recursive: true });
 }
 
+function ensureJunction(target, linkPath) {
+    if (fs.existsSync(linkPath)) return;
+    fs.symlinkSync(target, linkPath, "junction");
+}
+
+function ensureExeOrFile(src, dest) {
+    if (fs.existsSync(dest)) return;
+    try {
+        fs.linkSync(src, dest);
+    } catch {
+        fs.copyFileSync(src, dest);
+    }
+}
+
+/**
+ * 将只读纯净 BDS 基底目录投射到临时运行目录，
+ * 避免向只读 BDS 基底目录写入世界、日志或测试包。
+ */
+function prepareBdsRuntimeDir(baseBdsDir, runDir) {
+    const absBase = path.resolve(baseBdsDir);
+    const absRun = path.resolve(runDir);
+    if (absBase.toLowerCase() === absRun.toLowerCase()) return absBase;
+
+    fs.mkdirSync(absRun, { recursive: true });
+
+    // 1. 只读大目录用目录联接（零磁盘占用、瞬时完成）
+    for (const dirName of ["definitions", "config", "data"]) {
+        const src = path.join(absBase, dirName);
+        if (fs.existsSync(src)) {
+            ensureJunction(src, path.join(absRun, dirName));
+        }
+    }
+
+    // 2. behavior_packs / resource_packs 单独建目录：原版包联接，测试包写入 runDir
+    for (const packKind of ["behavior_packs", "resource_packs"]) {
+        const srcRoot = path.join(absBase, packKind);
+        const dstRoot = path.join(absRun, packKind);
+        fs.mkdirSync(dstRoot, { recursive: true });
+        if (!fs.existsSync(srcRoot)) continue;
+        for (const entry of fs.readdirSync(srcRoot, { withFileTypes: true })) {
+            if (!entry.isDirectory()) continue;
+            const srcSub = path.join(srcRoot, entry.name);
+            const dstSub = path.join(dstRoot, entry.name);
+            ensureJunction(srcSub, dstSub);
+        }
+    }
+
+    // 3. 可执行文件同盘硬链接（跨盘自动回退拷贝）与必要基础文件
+    ensureExeOrFile(path.join(absBase, "bedrock_server.exe"), path.join(absRun, "bedrock_server.exe"));
+    for (const fileName of ["allowlist.json", "permissions.json", "profanity_filter.wlist", "packetlimitconfig.json"]) {
+        const src = path.join(absBase, fileName);
+        const dst = path.join(absRun, fileName);
+        if (fs.existsSync(src) && !fs.existsSync(dst)) {
+            fs.copyFileSync(src, dst);
+        }
+    }
+
+    return absRun;
+}
+
 function patchServerProperties(bdsDir) {
     const propsPath = path.join(bdsDir, "server.properties");
     const lines = [
@@ -1029,21 +1094,27 @@ async function main() {
     const inventory = await collectAddonInventory();
     console.log(`[E2E] Discovered ${inventory.items.length} items, ${inventory.blocks.length} blocks, ${inventory.cookingPotRecipeCount} cooking pot recipes.`);
 
-    console.log(`[E2E] Pack load order: ${args.packConfig ? `CUSTOM (${args.packConfig})` : (args.reverseOrder ? "REVERSED (FarmersDelight ABOVE ChineseDelight)" : "NORMAL (ChineseDelight ABOVE FarmersDelight)")}`);
-    patchServerProperties(args.bds);
-    deployPacksToBds(args.bds, args.fdBp, args.fdRp, inventory, args.keepWorld, args.reverseOrder, args.packConfig);
+    const runtimeBdsDir = args.inPlace
+        ? path.resolve(args.bds)
+        : prepareBdsRuntimeDir(args.bds, args.runDir || path.join(os.tmpdir(), "bds-run-chinesedelight"));
 
-    const levelDatPath = path.join(args.bds, "worlds", "cd_e2e_world", "level.dat");
+    console.log(`[E2E] BDS base: ${path.resolve(args.bds)}`);
+    console.log(`[E2E] BDS runtime dir: ${runtimeBdsDir}`);
+    console.log(`[E2E] Pack load order: ${args.packConfig ? `CUSTOM (${args.packConfig})` : (args.reverseOrder ? "REVERSED (FarmersDelight ABOVE ChineseDelight)" : "NORMAL (ChineseDelight ABOVE FarmersDelight)")}`);
+    patchServerProperties(runtimeBdsDir);
+    deployPacksToBds(runtimeBdsDir, args.fdBp, args.fdRp, inventory, args.keepWorld, args.reverseOrder, args.packConfig);
+
+    const levelDatPath = path.join(runtimeBdsDir, "worlds", "cd_e2e_world", "level.dat");
     if (!fs.existsSync(levelDatPath)) {
         console.log("[E2E] Bootstrapping fresh world level.dat to enable Beta APIs...");
-        await bootstrapWorldLevelDat(args.bds);
+        await bootstrapWorldLevelDat(runtimeBdsDir);
     }
     enableBetaApisInLevelDat(levelDatPath);
     console.log("[E2E] Beta APIs (gametest) enabled in level.dat. Launching bedrock_server.exe...");
 
-    const { results, contentErrors, rawLogs, timedOut } = await runBdsSuites(args.bds, args.timeoutSec);
+    const { results, contentErrors, rawLogs, timedOut } = await runBdsSuites(runtimeBdsDir, args.timeoutSec);
 
-    const logDumpPath = path.join(args.bds, "e2e-last-run.log");
+    const logDumpPath = path.join(runtimeBdsDir, "e2e-last-run.log");
     fs.writeFileSync(logDumpPath, rawLogs.join("\n"), "utf8");
 
     const packStackLines = rawLogs.filter((l) => l.includes("Pack Stack - ["));
