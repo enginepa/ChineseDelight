@@ -8,12 +8,16 @@
       "crafting_table"
     ],
     "pattern": [
+      "  S",
       "I I",
       "III"
     ],
     "key": {
       "I": {
         "item": "minecraft:iron_ingot"
+      },
+      "S": {
+        "item": "minecraft:stick"
       }
     },
     "unlock": [

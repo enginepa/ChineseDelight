@@ -84,7 +84,7 @@ function readBlockAbove(block) {
 }
 
 /** 潜行右键已摆桌菜品时收纳为掉落物，实现无损收盘 */
-function handlePlatedDishPickup(event) {
+export function handlePlatedDishPickup(event) {
     const player = event?.player;
     if (!player || !player.isSneaking) return;
     if (event.itemStack !== undefined) return;
@@ -109,7 +109,7 @@ function handlePlatedDishPickup(event) {
 
 /** 潜行右键方块顶面时把碗盘硬菜摆成装饰方块 */
 function handlePlatedDishPlacement(event) {
-    const player = event?.source;
+    const player = event?.player;
     if (!player || !player.isSneaking) return;
     if (event.blockFace !== Direction.Up) return;
 
@@ -157,7 +157,7 @@ function handlePlatedDishPlacement(event) {
  * 初始化潜行右键摆桌 / 收盘装饰系统。
  */
 export function initTableDisplay() {
-    world.beforeEvents.itemUseOn.subscribe((event) => {
+    world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         try {
             handlePlatedDishPlacement(event);
         } catch (err) {

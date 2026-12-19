@@ -73,6 +73,7 @@
       }
     ],
     "components": {
+      "chinesedelight:interact": {},
       "minecraft:geometry": {
         "identifier": "geometry.chinesedelight_wok",
         "bone_visibility": {

@@ -9,12 +9,15 @@
     ],
     "pattern": [
       "I I",
-      "I I",
+      "IBI",
       "III"
     ],
     "key": {
       "I": {
         "item": "minecraft:iron_ingot"
+      },
+      "B": {
+        "item": "minecraft:bowl"
       }
     },
     "unlock": [

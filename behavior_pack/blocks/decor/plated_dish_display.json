@@ -252,6 +252,7 @@
       }
     ],
     "components": {
+      "chinesedelight:interact": {},
       "minecraft:geometry": "geometry.chinesedelight_plated_dish",
       "minecraft:material_instances": {
         "*": {

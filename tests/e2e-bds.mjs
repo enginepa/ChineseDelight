@@ -1,0 +1,1024 @@
+#!/usr/bin/env node
+/**
+ * 中餐乐事（ChineseDelight）无头 BDS 端到端集成测试运行器。
+ *
+ * 用法：
+ *   node tests/e2e-bds.mjs --bds <BDS目录> --fd-bp <农夫乐事BP目录> [--fd-rp <农夫乐事RP目录>] [--timeout 180]
+ * 也可通过环境变量 BDS_DIR / FD_BP_DIR / FD_RP_DIR 传入路径。
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = path.resolve(__dirname, "..");
+const CD_BP_DIR = path.join(PROJECT_ROOT, "behavior_pack");
+const CD_RP_DIR = path.join(PROJECT_ROOT, "resource_pack");
+
+const HARNESS_UUID_HEADER = "7a1d9b40-9e2c-4f8b-9c3a-2d6e5f8a1b01";
+const HARNESS_UUID_DATA = "7a1d9b40-9e2c-4f8b-9c3a-2d6e5f8a1b02";
+const HARNESS_UUID_SCRIPT = "7a1d9b40-9e2c-4f8b-9c3a-2d6e5f8a1b03";
+
+function parseArgs(argv) {
+    const out = {
+        bds: process.env.BDS_DIR || "",
+        fdBp: process.env.FD_BP_DIR || "",
+        fdRp: process.env.FD_RP_DIR || "",
+        timeoutSec: 180,
+        keepWorld: false
+    };
+    for (let i = 2; i < argv.length; i++) {
+        const arg = argv[i];
+        if (arg === "--bds" && argv[i + 1]) out.bds = argv[++i];
+        else if (arg === "--fd-bp" && argv[i + 1]) out.fdBp = argv[++i];
+        else if (arg === "--fd-rp" && argv[i + 1]) out.fdRp = argv[++i];
+        else if (arg === "--timeout" && argv[i + 1]) out.timeoutSec = Number(argv[++i]) || 180;
+        else if (arg === "--keep-world") out.keepWorld = true;
+    }
+    return out;
+}
+
+function walkJsonFiles(dir) {
+    const res = [];
+    if (!fs.existsSync(dir)) return res;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) res.push(...walkJsonFiles(full));
+        else if (entry.isFile() && entry.name.endsWith(".json")) res.push(full);
+    }
+    return res;
+}
+
+function readJson(filePath) {
+    const raw = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
+    return JSON.parse(raw);
+}
+
+/** 扫描中餐乐事全部物品、方块与数据表 */
+async function collectAddonInventory() {
+    const items = [];
+    for (const f of walkJsonFiles(path.join(CD_BP_DIR, "items"))) {
+        const json = readJson(f);
+        const item = json["minecraft:item"];
+        if (!item?.description?.identifier) continue;
+        const comps = item.components || {};
+        items.push({
+            id: item.description.identifier,
+            isFood: Boolean(comps["minecraft:food"]),
+            isBlockPlacer: Boolean(comps["minecraft:block_placer"]),
+            blockId: comps["minecraft:block_placer"]?.block ?? null
+        });
+    }
+
+    const blocks = [];
+    for (const f of walkJsonFiles(path.join(CD_BP_DIR, "blocks"))) {
+        const json = readJson(f);
+        const blk = json["minecraft:block"];
+        if (!blk?.description?.identifier) continue;
+        const comps = blk.components || {};
+        const states = blk.description.states || {};
+        blocks.push({
+            id: blk.description.identifier,
+            isFeast: Boolean(comps["farmersdelight:dish"]) || blk.description.identifier.endsWith("_block"),
+            stateKeys: Object.keys(states)
+        });
+    }
+
+    const foodMod = await import(pathToFileURL(path.join(CD_BP_DIR, "scripts/data/foodEffects.js")).href);
+    const platedMod = await import(pathToFileURL(path.join(CD_BP_DIR, "scripts/data/platedDishes.js")).href);
+    const potMod = await import(pathToFileURL(path.join(CD_BP_DIR, "scripts/data/cookingPotRecipes.js")).href);
+
+    return {
+        items: items.sort((a, b) => a.id.localeCompare(b.id)),
+        blocks: blocks.sort((a, b) => a.id.localeCompare(b.id)),
+        foodEffectIds: Object.keys(foodMod.FOOD_EFFECTS || {}),
+        platedDishIds: platedMod.PLATED_DISH_VARIANTS || [],
+        cookingPotRecipeCount: (potMod.cookingPotRecipes || []).length
+    };
+}
+
+/** 生成极简 11x9x11 平坦石底 .mcstructure（Bedrock 小端 NBT） */
+function buildArenaMcstructure(sx = 11, sy = 9, sz = 11) {
+    const chunks = [];
+    const pushU8 = (v) => chunks.push(Buffer.from([v & 0xff]));
+    const pushI16 = (v) => { const b = Buffer.alloc(2); b.writeInt16LE(v, 0); chunks.push(b); };
+    const pushI32 = (v) => { const b = Buffer.alloc(4); b.writeInt32LE(v, 0); chunks.push(b); };
+    const pushStr = (s) => { const b = Buffer.from(s, "utf8"); pushI16(b.length); chunks.push(b); };
+    const tagHeader = (type, name) => { pushU8(type); pushStr(name); };
+
+    const TAG_END = 0, TAG_INT = 3, TAG_STRING = 8, TAG_LIST = 9, TAG_COMPOUND = 10;
+
+    // Root compound ""
+    tagHeader(TAG_COMPOUND, "");
+    tagHeader(TAG_INT, "format_version"); pushI32(1);
+
+    // size: List<Int>[3]
+    tagHeader(TAG_LIST, "size"); pushU8(TAG_INT); pushI32(3);
+    pushI32(sx); pushI32(sy); pushI32(sz);
+
+    // structure_world_origin: List<Int>[3]
+    tagHeader(TAG_LIST, "structure_world_origin"); pushU8(TAG_INT); pushI32(3);
+    pushI32(0); pushI32(0); pushI32(0);
+
+    // structure compound
+    tagHeader(TAG_COMPOUND, "structure");
+
+    // block_indices: List<List<Int>>[2]
+    const total = sx * sy * sz;
+    tagHeader(TAG_LIST, "block_indices"); pushU8(TAG_LIST); pushI32(2);
+    // layer 0: y=0 stone (1), y>0 air (0). Bedrock order: x outer, y middle, z inner
+    pushU8(TAG_INT); pushI32(total);
+    for (let x = 0; x < sx; x++) {
+        for (let y = 0; y < sy; y++) {
+            for (let z = 0; z < sz; z++) {
+                pushI32(y === 0 ? 1 : 0);
+            }
+        }
+    }
+    // layer 1: all -1
+    pushU8(TAG_INT); pushI32(total);
+    for (let i = 0; i < total; i++) pushI32(-1);
+
+    // entities: empty List<Compound>
+    tagHeader(TAG_LIST, "entities"); pushU8(TAG_COMPOUND); pushI32(0);
+
+    // palette -> default -> block_palette & block_position_data
+    tagHeader(TAG_COMPOUND, "palette");
+    tagHeader(TAG_COMPOUND, "default");
+    tagHeader(TAG_LIST, "block_palette"); pushU8(TAG_COMPOUND); pushI32(2);
+
+    for (const blockName of ["minecraft:air", "minecraft:stone"]) {
+        tagHeader(TAG_STRING, "name"); pushStr(blockName);
+        tagHeader(TAG_COMPOUND, "states"); pushU8(TAG_END);
+        tagHeader(TAG_INT, "version"); pushI32(18163713);
+        pushU8(TAG_END);
+    }
+
+    tagHeader(TAG_COMPOUND, "block_position_data"); pushU8(TAG_END);
+    pushU8(TAG_END); // default
+    pushU8(TAG_END); // palette
+    pushU8(TAG_END); // structure
+    pushU8(TAG_END); // root
+    return Buffer.concat(chunks);
+}
+
+/** 生成注入 BDS 的测试专用行为包脚本（GameTest 套件） */
+function buildHarnessScript(inventory) {
+    return `import { BlockPermutation, Direction, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
+import * as gametest from "@minecraft/server-gametest";
+
+const INVENTORY = ${JSON.stringify(inventory, null, 2)};
+
+function emit(payload) {
+    console.warn("[CD_E2E_JSON] " + JSON.stringify(payload));
+}
+
+async function waitTicks(ticks) {
+    await system.waitTicks(ticks);
+}
+
+function getMainhandId(player) {
+    const eq = player.getComponent("minecraft:equippable");
+    return eq?.getEquipment(EquipmentSlot.Mainhand)?.typeId ?? null;
+}
+
+function countInInventory(player, itemId) {
+    const inv = player.getComponent("minecraft:inventory")?.container;
+    if (!inv) return 0;
+    let total = 0;
+    for (let i = 0; i < inv.size; i++) {
+        const it = inv.getItem(i);
+        if (it && it.typeId === itemId) total += it.amount;
+    }
+    return total;
+}
+
+function clearInventory(player) {
+    const inv = player.getComponent("minecraft:inventory")?.container;
+    if (!inv) return;
+    inv.clearAll();
+}
+
+function holdItem(player, itemId, amount = 1) {
+    clearInventory(player);
+    const stack = new ItemStack(itemId, amount);
+    player.setItem(stack, 0, true);
+    player.selectedSlotIndex = 0;
+    return stack;
+}
+
+async function useHeldOnBlock(player, itemId, pos, face = Direction.Up, amount = 1) {
+    const stack = holdItem(player, itemId, amount);
+    player.useItemOnBlock(stack, pos, face);
+    await waitTicks(1);
+    try { player.stopUsingItem(); } catch {}
+    await waitTicks(12);
+}
+
+// ============================================================
+// Suite 1: 全量 85 物品注册、主手握持与代表食物食用/Buff 闭环
+// ============================================================
+gametest.register("cd_e2e", "items_all", async (test) => {
+    const failures = [];
+    const player = test.spawnSimulatedPlayer({ x: 5, y: 2, z: 5 }, "cd_item_tester", GameMode.Survival);
+    await waitTicks(4);
+
+    let heldOk = 0;
+    for (const item of INVENTORY.items) {
+        try {
+            holdItem(player, item.id, 1);
+            const actual = getMainhandId(player);
+            if (actual !== item.id) {
+                failures.push(\`hold mismatch: \${item.id} -> \${actual}\`);
+            } else {
+                heldOk++;
+            }
+        } catch (err) {
+            failures.push(\`item failed \${item.id}: \${err}\`);
+        }
+    }
+
+    // 代表性食物食用与双轨 Buff 验证（先吃舒适食物验证回血，再吃滋养食物）
+    const sampleFoods = [
+        "chinesedelight:white_porridge",
+        "chinesedelight:century_egg_pork_porridge",
+        "chinesedelight:mapo_tofu"
+    ];
+    let eatChecked = 0;
+    let comfortHealed = false;
+    let hpBefore = -1;
+    let hpAfter = -1;
+    for (let idx = 0; idx < sampleFoods.length; idx++) {
+        const foodId = sampleFoods[idx];
+        const eater = test.spawnSimulatedPlayer({ x: 3 + idx * 2, y: 2, z: 3 }, \`cd_eater_\${idx}\`, GameMode.Survival);
+        await waitTicks(4);
+        try {
+            const hunger = eater.getComponent("minecraft:player.hunger");
+            if (hunger && typeof hunger.setCurrentValue === "function") {
+                hunger.setCurrentValue(6);
+            }
+            if (idx === 0) {
+                eater.applyDamage(6);
+                await waitTicks(2);
+                hpBefore = eater.getComponent("minecraft:health")?.currentValue ?? -1;
+            }
+            holdItem(eater, foodId, 2);
+            eater.useItemInSlot(0);
+            await waitTicks(45);
+            eater.stopUsingItem();
+            await waitTicks(4);
+            const remain = countInInventory(eater, foodId);
+            if (remain >= 2) {
+                failures.push(\`food not consumed by SimulatedPlayer: \${foodId} (remain=\${remain})\`);
+            } else {
+                eatChecked++;
+                // 校验白粥触发 Comfort 增益（低饱食度下无原版回血，80 tick 周期后生命值应上升）
+                if (idx === 0) {
+                    const hungerNow = eater.getComponent("minecraft:player.hunger");
+                    if (hungerNow && typeof hungerNow.setCurrentValue === "function") {
+                        hungerNow.setCurrentValue(6);
+                    }
+                    const hpTrace = [];
+                    for (let step = 0; step < 5; step++) {
+                        await waitTicks(20);
+                        hpTrace.push(eater.getComponent("minecraft:health")?.currentValue ?? -1);
+                    }
+                    hpAfter = hpTrace[hpTrace.length - 1];
+                    if (hpAfter > hpBefore && hpBefore > 0) {
+                        comfortHealed = true;
+                    } else {
+                        failures.push(\`comfort buff did not heal player (hpBefore=\${hpBefore}, trace=\${JSON.stringify(hpTrace)}, valid=\${eater.isValid})\`);
+                    }
+                }
+            }
+        } catch (err) {
+            failures.push(\`eat failed \${foodId}: \${err}\`);
+        }
+    }
+
+    emit({
+        suite: "items_all",
+        ok: failures.length === 0,
+        totalItems: INVENTORY.items.length,
+        heldOk,
+        eatChecked,
+        comfortHealed,
+        hpBefore,
+        hpAfter,
+        failures
+    });
+    if (failures.length > 0) { test.fail(failures.slice(0, 5).join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(700);
+
+// ============================================================
+// Suite 2: 全量方块放置、盛宴取食与潜行摆桌/收盘闭环
+// ============================================================
+gametest.register("cd_e2e", "blocks_all", async (test) => {
+    const failures = [];
+    const player = test.spawnSimulatedPlayer({ x: 5, y: 2, z: 5 }, "cd_block_tester", GameMode.Survival);
+    await waitTicks(4);
+
+    let placedOk = 0;
+    const testPos = { x: 5, y: 1, z: 4 };
+    for (const blk of INVENTORY.blocks) {
+        try {
+            const worldBlock = test.getBlock(testPos);
+            const perm = BlockPermutation.resolve(blk.id);
+            worldBlock.setPermutation(perm);
+            if (test.getBlock(testPos).typeId !== blk.id) {
+                failures.push(\`block place mismatch: \${blk.id}\`);
+            } else {
+                placedOk++;
+            }
+            worldBlock.setType("minecraft:air");
+        } catch (err) {
+            failures.push(\`block failed \${blk.id}: \${err}\`);
+        }
+    }
+
+    // 盛宴方块右键取食测试（北京烤鸭 + 月饼礼盒）
+    let feastChecked = 0;
+    for (const feastBlockId of ["chinesedelight:peking_duck_block", "chinesedelight:mooncake_box_block"]) {
+        try {
+            const worldBlock = test.getBlock(testPos);
+            worldBlock.setPermutation(BlockPermutation.resolve(feastBlockId));
+            clearInventory(player);
+            await waitTicks(2);
+            player.interactWithBlock(testPos, Direction.Up);
+            await waitTicks(6);
+            feastChecked++;
+            worldBlock.setType("minecraft:air");
+        } catch (err) {
+            failures.push(\`feast interact failed \${feastBlockId}: \${err}\`);
+        }
+    }
+
+    // 碗盘硬菜潜行右键摆桌 & 潜行空手收盘测试
+    let tableDisplayOk = false;
+    try {
+        const tablePos = { x: 5, y: 1, z: 6 };
+        const dishPos = { x: 5, y: 2, z: 6 };
+        test.getBlock(tablePos).setType("minecraft:oak_planks");
+        test.getBlock(dishPos).setType("minecraft:air");
+        player.isSneaking = true;
+        await waitTicks(2);
+        await useHeldOnBlock(player, "chinesedelight:mapo_tofu", tablePos, Direction.Up, 1);
+        const placedId = test.getBlock(dishPos).typeId;
+        if (placedId !== "chinesedelight:plated_dish_display") {
+            failures.push(\`tableDisplay place failed: got \${placedId}\`);
+        } else {
+            clearInventory(player);
+            player.lookAtBlock(dishPos);
+            await waitTicks(6);
+            const r1 = player.interactWithBlock(dishPos, Direction.Up);
+            await waitTicks(10);
+            let afterPickup = test.getBlock(dishPos).typeId;
+            if (afterPickup !== "minecraft:air") {
+                const r2 = player.useItemInSlotOnBlock(0, dishPos, Direction.Up);
+                await waitTicks(10);
+                afterPickup = test.getBlock(dishPos).typeId;
+                if (afterPickup !== "minecraft:air") {
+                    failures.push(\`tableDisplay pickup failed: still \${afterPickup} (r1=\${r1}, r2=\${r2})\`);
+                } else {
+                    tableDisplayOk = true;
+                }
+            } else {
+                tableDisplayOk = true;
+            }
+        }
+        player.isSneaking = false;
+    } catch (err) {
+        failures.push(\`tableDisplay error: \${err}\`);
+    }
+
+    emit({
+        suite: "blocks_all",
+        ok: failures.length === 0,
+        totalBlocks: INVENTORY.blocks.length,
+        placedOk,
+        feastChecked,
+        tableDisplayOk,
+        failures
+    });
+    if (failures.length > 0) { test.fail(failures.slice(0, 5).join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(400);
+
+// ============================================================
+// Suite 3: 中式铁炒锅 + 铁锅铲无 GUI 爆炒全链路
+// ============================================================
+gametest.register("cd_e2e", "cookware_wok", async (test) => {
+    const failures = [];
+    const player = test.spawnSimulatedPlayer({ x: 3, y: 2, z: 4 }, "cd_wok_tester", GameMode.Survival);
+    const stovePos = { x: 3, y: 1, z: 5 };
+    const wokPos = { x: 3, y: 2, z: 5 };
+    test.getBlock(stovePos).setPermutation(BlockPermutation.resolve("minecraft:campfire"));
+    test.getBlock(wokPos).setPermutation(BlockPermutation.resolve("chinesedelight:wok_block"));
+    await waitTicks(4);
+
+    // 投料：回锅肉 = minecraft:porkchop + chinesedelight:chili_oil_sauce + chinesedelight:scallion
+    for (const ing of ["minecraft:porkchop", "chinesedelight:chili_oil_sauce", "chinesedelight:scallion"]) {
+        await useHeldOnBlock(player, ing, wokPos, Direction.Up, 1);
+    }
+
+    // 持铁锅铲翻炒 3 次
+    for (let i = 0; i < 3; i++) {
+        await useHeldOnBlock(player, "chinesedelight:iron_spatula", wokPos, Direction.Up, 1);
+    }
+
+    // 持碗出锅
+    await useHeldOnBlock(player, "minecraft:bowl", wokPos, Direction.Up, 1);
+
+    const dishCount = countInInventory(player, "chinesedelight:twice_cooked_pork");
+    const wokState = test.getBlock(wokPos).permutation.getState("chinesedelight:wok_state");
+    if (dishCount < 1) failures.push(\`wok output missing: twice_cooked_pork=\${dishCount}\`);
+    if (wokState !== "empty") failures.push(\`wok state not reset: \${wokState}\`);
+
+    emit({ suite: "cookware_wok", ok: failures.length === 0, dishCount, wokState, failures });
+    if (failures.length > 0) { test.fail(failures.join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(300);
+
+// ============================================================
+// Suite 4: 四层竹蒸笼（加盖 2x 提速）+ 双态火锅（鸳鸯切换/菌汤边界/涮菜增益）
+// ============================================================
+gametest.register("cd_e2e", "cookware_steamer_hotpot", async (test) => {
+    const failures = [];
+    const player = test.spawnSimulatedPlayer({ x: 5, y: 2, z: 4 }, "cd_cookware_tester", GameMode.Survival);
+
+    // 4.1 叠层竹蒸笼（4 层 + 顶层加盖 2x 加速）
+    const stStove = { x: 4, y: 1, z: 5 };
+    test.getBlock(stStove).setPermutation(BlockPermutation.resolve("minecraft:campfire"));
+    for (let dy = 2; dy <= 5; dy++) {
+        test.getBlock({ x: 4, y: dy, z: 5 }).setPermutation(BlockPermutation.resolve("chinesedelight:bamboo_steamer"));
+    }
+    await waitTicks(4);
+
+    // 底层放猪肉（baseTicks=240），顶层加竹盖（2x -> 120 ticks）
+    await useHeldOnBlock(player, "minecraft:porkchop", { x: 4, y: 2, z: 5 }, Direction.East, 1);
+
+    // 顶层加盖假人站在另一侧石台，避免掉落撞到主假人
+    test.getBlock({ x: 3, y: 3, z: 5 }).setType("minecraft:stone");
+    const topPlayer = test.spawnSimulatedPlayer({ x: 3, y: 4, z: 5 }, "cd_steamer_top", GameMode.Survival);
+    await waitTicks(2);
+    await useHeldOnBlock(topPlayer, "chinesedelight:bamboo_steamer_lid", { x: 4, y: 5, z: 5 }, Direction.West, 1);
+
+    const topHasLid = test.getBlock({ x: 4, y: 5, z: 5 }).permutation.getState("chinesedelight:has_lid");
+    if (!topHasLid) failures.push("steamer top lid state not set");
+
+    // 4.2 双态火锅（同时并行计时以省总耗时）
+    const hpStove = { x: 6, y: 1, z: 5 };
+    const hpPos = { x: 6, y: 2, z: 5 };
+    test.getBlock(hpStove).setPermutation(BlockPermutation.resolve("minecraft:campfire"));
+    test.getBlock(hpPos).setPermutation(BlockPermutation.resolve("chinesedelight:copper_hotpot"));
+    await waitTicks(4);
+
+    // 潜行 + 铁锭切换鸳鸯锅
+    player.isSneaking = true;
+    await waitTicks(2);
+    await useHeldOnBlock(player, "minecraft:iron_ingot", hpPos, Direction.Up, 1);
+    player.isSneaking = false;
+    const isDivided = test.getBlock(hpPos).permutation.getState("chinesedelight:is_divided");
+    if (!isDivided) failures.push("hotpot failed to toggle divided mode");
+
+    // 注入云南野生菌汤底 + 放褐菇 + 立即用竹筷捞（验证未熟菌汤 nausea+blindness 彩蛋）
+    await useHeldOnBlock(player, "chinesedelight:broth_yunnan_mushroom", hpPos, Direction.Up, 1);
+    await useHeldOnBlock(player, "minecraft:brown_mushroom", hpPos, Direction.Up, 1);
+    await useHeldOnBlock(player, "chinesedelight:bamboo_chopsticks", hpPos, Direction.Up, 1);
+
+    const hasNausea = Boolean(player.getEffect("nausea"));
+    const hasBlindness = Boolean(player.getEffect("blindness"));
+    if (!hasNausea || !hasBlindness) {
+        failures.push(\`hotpot raw mushroom easter egg missing: nausea=\${hasNausea}, blindness=\${hasBlindness}\`);
+    }
+
+    // 下涮羊肉片（cookTicks=80），与蒸笼一同等待 150 ticks
+    await useHeldOnBlock(player, "chinesedelight:raw_mutton_slice", hpPos, Direction.Up, 1);
+    await waitTicks(150);
+
+    // 先压低生命与饱食度，捞取熟羊肉片后等待 90 ticks 验证 Comfort 增益回血
+    player.applyDamage(6);
+    await waitTicks(2);
+    const hpBefore = player.getComponent("minecraft:health")?.currentValue ?? -1;
+    const hungerComp = player.getComponent("minecraft:player.hunger");
+    if (hungerComp && typeof hungerComp.setCurrentValue === "function") hungerComp.setCurrentValue(6);
+    await useHeldOnBlock(player, "chinesedelight:bamboo_chopsticks", hpPos, Direction.Up, 1);
+
+    // 空手取出蒸熟的狗不理包子（肉馅）
+    clearInventory(player);
+    player.lookAtBlock({ x: 4, y: 2, z: 5 });
+    await waitTicks(4);
+    player.interactWithBlock({ x: 4, y: 2, z: 5 }, Direction.East);
+    await waitTicks(6);
+    if (countInInventory(player, "chinesedelight:goubuli_baozi_meat") < 1) {
+        player.interact();
+        await waitTicks(6);
+    }
+    const baoziCount = countInInventory(player, "chinesedelight:goubuli_baozi_meat");
+    if (baoziCount < 1) failures.push(\`steamer output missing: goubuli_baozi_meat=\${baoziCount}\`);
+
+    await waitTicks(90);
+    const hpAfter = player.getComponent("minecraft:health")?.currentValue ?? -1;
+    const hotpotHealed = hpAfter > hpBefore && hpBefore > 0;
+    if (!hotpotHealed) {
+        failures.push(\`hotpot cooked shabu comfort buff did not heal (hpBefore=\${hpBefore}, hpAfter=\${hpAfter})\`);
+    }
+
+    emit({
+        suite: "cookware_steamer_hotpot",
+        ok: failures.length === 0,
+        topHasLid,
+        isDivided,
+        hasNausea,
+        hasBlindness,
+        baoziCount,
+        hotpotHealed,
+        failures
+    });
+    if (failures.length > 0) { test.fail(failures.join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(650);
+
+// ============================================================
+// Suite 5: 农夫乐事主包真实联动（厨锅跨包配方注册 + 实际煮出豆浆）
+// ============================================================
+gametest.register("cd_e2e", "farmersdelight_pot", async (test) => {
+    const failures = [];
+    // 农夫乐事 CookingPotRecipe.update() 要求世界内至少有 1 名在线玩家
+    test.spawnSimulatedPlayer({ x: 5, y: 2, z: 3 }, "cd_fd_watcher", GameMode.Survival);
+    const stovePos = { x: 5, y: 1, z: 5 };
+    const potPos = { x: 5, y: 2, z: 5 };
+
+    test.getBlock(stovePos).setPermutation(BlockPermutation.resolve("minecraft:campfire"));
+    // 通过 setPermutation 放置农夫乐事厨锅，触发主包 farmersdelight:block_entity 的 onPlace 生成厨锅实体
+    test.getBlock(potPos).setPermutation(BlockPermutation.resolve("farmersdelight:cooking_pot"));
+    await waitTicks(10);
+
+    const potBlockId = test.getBlock(potPos).typeId;
+    if (potBlockId !== "farmersdelight:cooking_pot") {
+        failures.push(\`failed to place farmersdelight:cooking_pot, got \${potBlockId}\`);
+    }
+
+    // 查找厨锅实体并填入 chinesedelight:soy_milk 原料（2 大豆 + 1 糖 + 玻璃瓶容器，time=160）
+    const dim = test.getDimension();
+    const worldPotLoc = test.worldLocation(potPos);
+    let potEntity = dim.getEntities({
+        type: "farmersdelight:cooking_pot",
+        location: { x: worldPotLoc.x + 0.5, y: worldPotLoc.y + 0.5, z: worldPotLoc.z + 0.5 },
+        maxDistance: 2
+    })[0];
+
+    if (!potEntity) {
+        failures.push("farmersdelight:cooking_pot block entity not spawned");
+    } else {
+        const container = potEntity.getComponent("minecraft:inventory")?.container;
+        if (!container) {
+            failures.push("cooking_pot entity has no inventory container");
+        } else {
+            container.setItem(0, new ItemStack("chinesedelight:soybean", 1));
+            container.setItem(1, new ItemStack("chinesedelight:soybean", 1));
+            container.setItem(2, new ItemStack("minecraft:sugar", 1));
+            container.setItem(7, new ItemStack("minecraft:glass_bottle", 1));
+
+            // 最多等待 240 ticks 轮询槽 6 / 槽 8 是否产出 chinesedelight:soy_milk
+            let outputId = null;
+            for (let t = 0; t < 24; t++) {
+                await waitTicks(10);
+                const slot8 = container.getItem(8)?.typeId ?? null;
+                const slot6 = container.getItem(6)?.typeId ?? null;
+                if (slot8 === "chinesedelight:soy_milk" || slot6 === "chinesedelight:soy_milk") {
+                    outputId = slot8 === "chinesedelight:soy_milk" ? slot8 : slot6;
+                    break;
+                }
+            }
+            if (outputId !== "chinesedelight:soy_milk") {
+                failures.push(\`cooking_pot did not produce chinesedelight:soy_milk (slot6=\${container.getItem(6)?.typeId}, slot8=\${container.getItem(8)?.typeId})\`);
+            }
+        }
+    }
+
+    emit({
+        suite: "farmersdelight_pot",
+        ok: failures.length === 0,
+        potBlockId,
+        potEntityFound: Boolean(potEntity),
+        failures
+    });
+    if (failures.length > 0) { test.fail(failures.join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(500);
+`;
+}
+
+/** 在 Bedrock level.dat（8 字节头 + 小端 NBT）中开启 Beta APIs（experiments.gametest = 1） */
+function enableBetaApisInLevelDat(levelDatPath) {
+    const buf = fs.readFileSync(levelDatPath);
+    const storageVer = buf.readInt32LE(0);
+    let offset = 8;
+
+    const readU8 = () => buf[offset++];
+    const readI16 = () => { const v = buf.readInt16LE(offset); offset += 2; return v; };
+    const readI32 = () => { const v = buf.readInt32LE(offset); offset += 4; return v; };
+    const readStr = () => { const len = readI16(); const s = buf.toString("utf8", offset, offset + len); offset += len; return s; };
+
+    function skipPayload(tagType) {
+        switch (tagType) {
+            case 1: offset += 1; break;
+            case 2: offset += 2; break;
+            case 3: offset += 4; break;
+            case 4: offset += 8; break;
+            case 5: offset += 4; break;
+            case 6: offset += 8; break;
+            case 7: { const n = readI32(); offset += n; break; }
+            case 8: { const n = readI16(); offset += n; break; }
+            case 9: { const elem = readU8(); const n = readI32(); for (let i = 0; i < n; i++) skipPayload(elem); break; }
+            case 10: {
+                while (true) {
+                    const t = readU8();
+                    if (t === 0) break;
+                    readStr();
+                    skipPayload(t);
+                }
+                break;
+            }
+            case 11: { const n = readI32(); offset += n * 4; break; }
+            case 12: { const n = readI32(); offset += n * 8; break; }
+            default: throw new Error(`Unknown NBT tag type: ${tagType}`);
+        }
+    }
+
+    function encodeByteTag(name, val) {
+        const nb = Buffer.from(name, "utf8");
+        const b = Buffer.alloc(1 + 2 + nb.length + 1);
+        b[0] = 1;
+        b.writeInt16LE(nb.length, 1);
+        nb.copy(b, 3);
+        b[3 + nb.length] = val ? 1 : 0;
+        return b;
+    }
+
+    function encodeCompoundHeader(name) {
+        const nb = Buffer.from(name, "utf8");
+        const b = Buffer.alloc(1 + 2 + nb.length);
+        b[0] = 10;
+        b.writeInt16LE(nb.length, 1);
+        nb.copy(b, 3);
+        return b;
+    }
+
+    // 解析根 Compound，定位 experiments 或根末尾 TAG_END
+    const rootType = readU8();
+    if (rootType !== 10) throw new Error("Invalid level.dat root NBT");
+    readStr();
+
+    let expStart = -1;
+    let expEnd = -1;
+    let rootEnd = -1;
+    while (offset < buf.length) {
+        const tagPos = offset;
+        const t = readU8();
+        if (t === 0) {
+            rootEnd = tagPos;
+            break;
+        }
+        const name = readStr();
+        if (t === 10 && name === "experiments") {
+            expStart = tagPos;
+            skipPayload(10);
+            expEnd = offset;
+        } else {
+            skipPayload(t);
+        }
+    }
+
+    const expPayload = Buffer.concat([
+        encodeCompoundHeader("experiments"),
+        encodeByteTag("gametest", 1),
+        encodeByteTag("experiments_ever_used", 1),
+        encodeByteTag("saved_with_toggled_experiments", 1),
+        Buffer.from([0])
+    ]);
+
+    let newNbt;
+    if (expStart !== -1 && expEnd !== -1) {
+        newNbt = Buffer.concat([buf.subarray(8, expStart), expPayload, buf.subarray(expEnd)]);
+    } else if (rootEnd !== -1) {
+        newNbt = Buffer.concat([buf.subarray(8, rootEnd), expPayload, buf.subarray(rootEnd)]);
+    } else {
+        throw new Error("Could not locate root end in level.dat");
+    }
+
+    const header = Buffer.alloc(8);
+    header.writeInt32LE(storageVer, 0);
+    header.writeInt32LE(newNbt.length, 4);
+    fs.writeFileSync(levelDatPath, Buffer.concat([header, newNbt]));
+}
+
+/** 首次创建世界并立即停服，以生成原生 level.dat 供写入 Beta APIs 开关 */
+async function bootstrapWorldLevelDat(bdsDir) {
+    const exe = path.join(bdsDir, "bedrock_server.exe");
+    return new Promise((resolve, reject) => {
+        const proc = spawn(exe, [], { cwd: bdsDir, stdio: ["pipe", "pipe", "pipe"] });
+        let stopping = false;
+        const timer = setTimeout(() => {
+            if (!stopping) {
+                stopping = true;
+                try { proc.stdin.write("stop\n"); } catch {}
+                setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} }, 3000);
+            }
+        }, 25000);
+        proc.stdout.on("data", (chunk) => {
+            if (!stopping && chunk.toString("utf8").includes("Server started.")) {
+                stopping = true;
+                setTimeout(() => {
+                    try { proc.stdin.write("stop\n"); } catch {}
+                }, 500);
+            }
+        });
+        proc.on("error", (err) => { clearTimeout(timer); reject(err); });
+        proc.on("close", () => { clearTimeout(timer); resolve(); });
+    });
+}
+
+function copyDirSync(src, dest) {
+    fs.rmSync(dest, { recursive: true, force: true });
+    fs.mkdirSync(dest, { recursive: true });
+    fs.cpSync(src, dest, { recursive: true });
+}
+
+function patchServerProperties(bdsDir) {
+    const propsPath = path.join(bdsDir, "server.properties");
+    const lines = [
+        "server-name=ChineseDelight E2E",
+        "gamemode=survival",
+        "force-gamemode=false",
+        "difficulty=normal",
+        "allow-cheats=true",
+        "max-players=10",
+        "online-mode=false",
+        "allow-list=false",
+        "server-port=19192",
+        "server-portv6=19193",
+        "enable-lan-visibility=false",
+        "view-distance=12",
+        "tick-distance=4",
+        "max-threads=8",
+        "level-name=cd_e2e_world",
+        "level-type=FLAT",
+        "default-player-permission-level=operator",
+        "texturepack-required=false",
+        "content-log-file-enabled=true",
+        "content-log-console-output-enabled=true",
+        "content-log-level=info",
+        "emit-server-telemetry=false"
+    ];
+    fs.writeFileSync(propsPath, lines.join("\n") + "\n", "utf8");
+}
+
+function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld) {
+    const bpRoot = path.join(bdsDir, "behavior_packs");
+    const rpRoot = path.join(bdsDir, "resource_packs");
+    fs.mkdirSync(bpRoot, { recursive: true });
+    fs.mkdirSync(rpRoot, { recursive: true });
+
+    // 1. 部署 ChineseDelight BP & RP
+    copyDirSync(CD_BP_DIR, path.join(bpRoot, "ChineseDelight_BP"));
+    copyDirSync(CD_RP_DIR, path.join(rpRoot, "ChineseDelight_RP"));
+
+    // 2. 部署 FarmersDelight BP & RP
+    copyDirSync(fdBpDir, path.join(bpRoot, "FarmersDelight_BP"));
+    if (fdRpDir && fs.existsSync(fdRpDir)) {
+        copyDirSync(fdRpDir, path.join(rpRoot, "FarmersDelight_RP"));
+    }
+
+    // 3. 生成测试专用 Harness BP
+    const harnessDir = path.join(bpRoot, "ChineseDelight_E2E_Harness");
+    fs.rmSync(harnessDir, { recursive: true, force: true });
+    fs.mkdirSync(path.join(harnessDir, "scripts"), { recursive: true });
+    fs.mkdirSync(path.join(harnessDir, "structures", "cd_e2e"), { recursive: true });
+
+    const harnessManifest = {
+        format_version: 2,
+        header: {
+            name: "ChineseDelight E2E Harness",
+            description: "Automated BDS GameTest harness for ChineseDelight",
+            uuid: HARNESS_UUID_HEADER,
+            version: [1, 0, 0],
+            min_engine_version: [1, 26, 0]
+        },
+        modules: [
+            { type: "data", uuid: HARNESS_UUID_DATA, version: [1, 0, 0] },
+            { type: "script", language: "javascript", uuid: HARNESS_UUID_SCRIPT, version: [1, 0, 0], entry: "scripts/e2e.js" }
+        ],
+        dependencies: [
+            { module_name: "@minecraft/server", version: "2.4.0" },
+            { module_name: "@minecraft/server-gametest", version: "1.0.0-beta" }
+        ]
+    };
+    fs.writeFileSync(path.join(harnessDir, "manifest.json"), JSON.stringify(harnessManifest, null, 2), "utf8");
+    fs.writeFileSync(path.join(harnessDir, "scripts", "e2e.js"), buildHarnessScript(inventory), "utf8");
+    fs.writeFileSync(path.join(harnessDir, "structures", "cd_e2e", "arena.mcstructure"), buildArenaMcstructure(11, 9, 11));
+
+    // 4. 配置世界加载顺序（中餐乐事在农夫乐事上方！）
+    const worldDir = path.join(bdsDir, "worlds", "cd_e2e_world");
+    if (!keepWorld) {
+        fs.rmSync(worldDir, { recursive: true, force: true });
+    }
+    fs.mkdirSync(worldDir, { recursive: true });
+
+    const cdBpManifest = readJson(path.join(CD_BP_DIR, "manifest.json"));
+    const cdRpManifest = readJson(path.join(CD_RP_DIR, "manifest.json"));
+    const fdBpManifest = readJson(path.join(fdBpDir, "manifest.json"));
+
+    const worldBps = [
+        { pack_id: HARNESS_UUID_HEADER, version: [1, 0, 0] },
+        { pack_id: cdBpManifest.header.uuid, version: cdBpManifest.header.version },
+        { pack_id: fdBpManifest.header.uuid, version: fdBpManifest.header.version }
+    ];
+    fs.writeFileSync(path.join(worldDir, "world_behavior_packs.json"), JSON.stringify(worldBps, null, 2), "utf8");
+
+    const worldRps = [
+        { pack_id: cdRpManifest.header.uuid, version: cdRpManifest.header.version }
+    ];
+    if (fdRpDir && fs.existsSync(path.join(fdRpDir, "manifest.json"))) {
+        const fdRpManifest = readJson(path.join(fdRpDir, "manifest.json"));
+        worldRps.push({ pack_id: fdRpManifest.header.uuid, version: fdRpManifest.header.version });
+    }
+    fs.writeFileSync(path.join(worldDir, "world_resource_packs.json"), JSON.stringify(worldRps, null, 2), "utf8");
+}
+
+async function runBdsSuites(bdsDir, timeoutSec) {
+    const exe = path.join(bdsDir, "bedrock_server.exe");
+    if (!fs.existsSync(exe)) {
+        throw new Error(`未找到 bedrock_server.exe: ${exe}`);
+    }
+
+    const suites = [
+        "items_all",
+        "blocks_all",
+        "cookware_wok",
+        "cookware_steamer_hotpot",
+        "farmersdelight_pot"
+    ];
+
+    const results = new Map();
+    const contentErrors = [];
+    const rawLogs = [];
+    let currentSuiteIdx = -1;
+    let started = false;
+    let finished = false;
+
+    return new Promise((resolve, reject) => {
+        const proc = spawn(exe, [], { cwd: bdsDir, stdio: ["pipe", "pipe", "pipe"] });
+        const timer = setTimeout(() => {
+            if (!finished) {
+                finished = true;
+                try { proc.stdin.write("stop\n"); } catch {}
+                setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} }, 3000);
+                resolve({ results, contentErrors, rawLogs, timedOut: true });
+            }
+        }, timeoutSec * 1000);
+
+        function sendCmd(cmd) {
+            rawLogs.push(`>>> ${cmd}`);
+            proc.stdin.write(cmd + "\n");
+        }
+
+        function triggerNextSuite() {
+            currentSuiteIdx++;
+            if (currentSuiteIdx >= suites.length) {
+                if (!finished) {
+                    finished = true;
+                    clearTimeout(timer);
+                    sendCmd("stop");
+                }
+                return;
+            }
+            const name = suites[currentSuiteIdx];
+            const zOffset = currentSuiteIdx * 20;
+            console.log(`[E2E] Running suite (${currentSuiteIdx + 1}/${suites.length}): cd_e2e:${name}`);
+            sendCmd(`execute in overworld positioned 0 70 ${zOffset} run gametest run cd_e2e:${name}`);
+        }
+
+        function handleLine(line) {
+            const clean = line.replace(/\r/g, "");
+            if (!clean.trim()) return;
+            rawLogs.push(clean);
+
+            // 捕获 Content Log 错误（过滤我们自己的 E2E JSON 输出与已知的 FarmersDelight 原包历史警告）
+            if (!clean.includes("[CD_E2E_JSON]") &&
+                !clean.includes("FarmersDelight_BP | minecraft:item | minecraft:entity") &&
+                (/ERROR\]\s*\[(Scripting|Blocks|Items|Recipes|Molang|Json)\]/i.test(clean) ||
+                 /Script threw an exception/i.test(clean) ||
+                 /\[ChineseDelight\].*error/i.test(clean))) {
+                contentErrors.push(clean);
+            }
+
+            if (!started && clean.includes("Server started.")) {
+                started = true;
+                console.log("[E2E] BDS started. Creating tickingarea & starting GameTest suites...");
+                sendCmd("gamerule doMobSpawning false");
+                sendCmd("gamerule naturalRegeneration false");
+                sendCmd("kill @e[type=slime]");
+                sendCmd("tickingarea add circle 0 70 0 4 cd_e2e_area true");
+                sendCmd("tickingarea add circle 0 70 64 4 cd_e2e_area2 true");
+                setTimeout(() => triggerNextSuite(), 2500);
+                return;
+            }
+
+            const markerIdx = clean.indexOf("[CD_E2E_JSON] ");
+            if (markerIdx !== -1) {
+                try {
+                    const data = JSON.parse(clean.slice(markerIdx + "[CD_E2E_JSON] ".length));
+                    results.set(data.suite, data);
+                    console.log(`[E2E] Suite ${data.suite}: ${data.ok ? "PASS" : "FAIL"}`, data.ok ? "" : JSON.stringify(data.failures));
+                    setTimeout(() => triggerNextSuite(), 1000);
+                } catch (err) {
+                    console.error("[E2E] Failed to parse suite JSON:", err, clean);
+                }
+                return;
+            }
+
+            // 如果 gametest 命令本身失败（例如找不到结构或测试超时），不要傻等
+            if (started && currentSuiteIdx >= 0 && currentSuiteIdx < suites.length) {
+                const curName = suites[currentSuiteIdx];
+                if (!results.has(curName) &&
+                    (clean.includes(`cd_e2e:${curName}`) && (/failed/i.test(clean) || /not found/i.test(clean) || /Could not find/i.test(clean) || /No test/i.test(clean)))) {
+                    results.set(curName, { suite: curName, ok: false, failures: [clean] });
+                    console.log(`[E2E] Suite ${curName}: ENGINE_FAIL -> ${clean}`);
+                    setTimeout(() => triggerNextSuite(), 1000);
+                }
+            }
+        }
+
+        let buf = "";
+        proc.stdout.on("data", (chunk) => {
+            buf += chunk.toString("utf8");
+            const lines = buf.split("\n");
+            buf = lines.pop() ?? "";
+            for (const l of lines) handleLine(l);
+        });
+        proc.stderr.on("data", (chunk) => {
+            for (const l of chunk.toString("utf8").split("\n")) handleLine("[STDERR] " + l);
+        });
+        proc.on("error", (err) => {
+            clearTimeout(timer);
+            reject(err);
+        });
+        proc.on("close", () => {
+            clearTimeout(timer);
+            if (!finished) finished = true;
+            resolve({ results, contentErrors, rawLogs, timedOut: false });
+        });
+    });
+}
+
+async function main() {
+    const args = parseArgs(process.argv);
+    if (!args.bds || !args.fdBp) {
+        console.error("用法: node tests/e2e-bds.mjs --bds <BDS目录> --fd-bp <农夫乐事BP目录> [--fd-rp <农夫乐事RP目录>]");
+        process.exit(2);
+    }
+
+    console.log("[E2E] Scanning ChineseDelight inventory...");
+    const inventory = await collectAddonInventory();
+    console.log(`[E2E] Discovered ${inventory.items.length} items, ${inventory.blocks.length} blocks, ${inventory.cookingPotRecipeCount} cooking pot recipes.`);
+
+    patchServerProperties(args.bds);
+    deployPacksToBds(args.bds, args.fdBp, args.fdRp, inventory, args.keepWorld);
+
+    const levelDatPath = path.join(args.bds, "worlds", "cd_e2e_world", "level.dat");
+    if (!fs.existsSync(levelDatPath)) {
+        console.log("[E2E] Bootstrapping fresh world level.dat to enable Beta APIs...");
+        await bootstrapWorldLevelDat(args.bds);
+    }
+    enableBetaApisInLevelDat(levelDatPath);
+    console.log("[E2E] Beta APIs (gametest) enabled in level.dat. Launching bedrock_server.exe...");
+
+    const { results, contentErrors, rawLogs, timedOut } = await runBdsSuites(args.bds, args.timeoutSec);
+
+    const logDumpPath = path.join(args.bds, "e2e-last-run.log");
+    fs.writeFileSync(logDumpPath, rawLogs.join("\n"), "utf8");
+
+    console.log("\n================ ChineseDelight BDS E2E Summary ================");
+    let allPassed = !timedOut && contentErrors.length === 0 && results.size === 5;
+    for (const [name, res] of results.entries()) {
+        console.log(`- ${name}: ${res.ok ? "PASS" : "FAIL"} ${JSON.stringify(res)}`);
+        if (!res.ok) allPassed = false;
+    }
+    if (results.size < 5) {
+        console.log(`- Incomplete suites: ${results.size}/5 (timedOut=${timedOut})`);
+    }
+    console.log(`- Content/Script Errors: ${contentErrors.length}`);
+    for (const err of contentErrors.slice(0, 20)) console.log(`  ! ${err}`);
+    console.log(`- Full log saved to: ${logDumpPath}`);
+
+    process.exit(allPassed ? 0 : 1);
+}
+
+main().catch((err) => {
+    console.error("[E2E] Fatal error:", err);
+    process.exit(1);
+});

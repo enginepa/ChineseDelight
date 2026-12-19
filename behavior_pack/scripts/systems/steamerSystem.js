@@ -90,12 +90,12 @@ function handleSteamerPlaceLimit(event) {
     if (tower.height >= MAX_STEAMER_LAYERS) {
         event.cancel = true;
         system.run(() => {
-            showActionBar(event.source, `§c叠层竹蒸笼最多叠加 ${MAX_STEAMER_LAYERS} 层`);
+            showActionBar(event.player, `§c叠层竹蒸笼最多叠加 ${MAX_STEAMER_LAYERS} 层`);
         });
     }
 }
 
-function handleSteamerInteract(event) {
+export function handleSteamerInteract(event) {
     const block = event.block;
     const player = event.player;
     if (!block || !player || block.typeId !== STEAMER_BLOCK_ID) return;
@@ -304,7 +304,7 @@ function tickSteamers() {
 
 /** 初始化叠层竹蒸笼系统 */
 export function initSteamerSystem() {
-    world.beforeEvents.itemUseOn.subscribe((ev) => {
+    world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
         try {
             handleSteamerPlaceLimit(ev);
         } catch (err) {
