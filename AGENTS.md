@@ -1,6 +1,6 @@
 # 中餐乐事（Chinese Delight）项目开发协定
 
-本项目为《Minecraft: Bedrock Edition》（`1.26.0+`）的 `FarmersDelight V5.0.5+` 附属 Add-On，继承上级 `../../AGENTS.md` 与 `../AGENTS.md` 的全部规范。
+本项目为《Minecraft: Bedrock Edition》（`1.26.0+`）的 `FarmersDelight V5.0.5+` 附属 Add-On，继承上级 `../../AGENTS.md` 与 `../AGENTS.md` 的全部规范，并按需加载祖先技能目录 `../../.agents/skills/`（`mcbe-addon-pitfalls`、`mcbe-bds-e2e`、`mcbe-creator-docs`、`blockbench-mcp-modeling`）与 `../.agents/skills/`（`farmersdelight-addon`）。
 
 ## 1. 架构边界与技术白名单
 - **命名空间**：全小写 `chinesedelight:<id>`，零覆写原版与主包资产。
