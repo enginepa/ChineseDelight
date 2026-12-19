@@ -20,7 +20,7 @@ item.chinesedelight:raw_fish_slice=生鱼片
 item.chinesedelight:white_porridge=白米粥
 item.chinesedelight:century_egg_pork_porridge=皮蛋瘦肉粥
 item.chinesedelight:tingzai_porridge=艇仔粥
-item.chinesedelight:chaoshan_seafood_porridge=潮汕海鲜砂锅粥
+item.chinesedelight:chaoshan_seafood_porridge=碗装潮汕海鲜砂锅粥
 item.chinesedelight:laba_porridge=腊八粥
 item.chinesedelight:osmanthus_red_bean_porridge=桂花红豆粥
 item.chinesedelight:meiling_porridge=美龄粥
@@ -29,20 +29,18 @@ tile.chinesedelight:chili_crop.name=辣椒作物
 tile.chinesedelight:soybean_crop.name=大豆作物
 tile.chinesedelight:scallion_crop.name=大葱作物
 tile.chinesedelight:red_bean_crop.name=红豆作物
-tile.chinesedelight:chaoshan_seafood_porridge_block.name=潮汕海鲜砂锅粥（整锅）
+tile.chinesedelight:chaoshan_seafood_porridge_block.name=潮汕海鲜砂锅粥
 
-# M2 盛宴分装碗
-item.chinesedelight:peking_duck=北京烤鸭（份）
-item.chinesedelight:buddha_jumps_over_the_wall=佛跳墙（碗）
-item.chinesedelight:chopped_chili_fish_head=剁椒鱼头（份）
-item.chinesedelight:squirrel_mandarin_fish=松鼠鳜鱼（份）
-item.chinesedelight:xinjiang_big_plate_chicken=新疆大盘鸡（份）
-item.chinesedelight:roast_whole_lamb=烤全羊（份）
-item.chinesedelight:white_cut_chicken=白切鸡（份）
-item.chinesedelight:sauerkraut_fish_basin=酸菜鱼（份）
-item.chinesedelight:steam_pot_chicken=云南汽锅鸡（碗）
+item.chinesedelight:peking_duck=盘装北京烤鸭
+item.chinesedelight:buddha_jumps_over_the_wall=碗装佛跳墙
+item.chinesedelight:chopped_chili_fish_head=盘装剁椒鱼头
+item.chinesedelight:squirrel_mandarin_fish=盘装松鼠鳜鱼
+item.chinesedelight:xinjiang_big_plate_chicken=盘装新疆大盘鸡
+item.chinesedelight:roast_whole_lamb=盘装烤全羊
+item.chinesedelight:white_cut_chicken=盘装白切鸡
+item.chinesedelight:sauerkraut_fish_basin=盘装酸菜鱼
+item.chinesedelight:steam_pot_chicken=碗装云南汽锅鸡
 
-# M2 碗盘硬菜
 item.chinesedelight:mapo_tofu=麻婆豆腐
 item.chinesedelight:kung_pao_chicken=宫保鸡丁
 item.chinesedelight:twice_cooked_pork=回锅肉
@@ -58,7 +56,6 @@ item.chinesedelight:braised_crayfish=油焖大虾
 item.chinesedelight:char_siu=广式叉烧
 item.chinesedelight:hand_grabbed_mutton=手抓羊肉
 
-# M2 主食与国民小吃
 item.chinesedelight:roujiamo=腊汁肉夹馍
 item.chinesedelight:oil_splashed_noodles=油泼面
 item.chinesedelight:taiwan_beef_noodles=台湾牛肉面
@@ -67,22 +64,21 @@ item.chinesedelight:luosifen=螺蛳粉
 item.chinesedelight:oyster_omelette=海蛎煎
 item.chinesedelight:lotus_root_rib_soup=莲藕排骨汤
 item.chinesedelight:cantonese_siu_mai=广式烧卖
-item.chinesedelight:goubuli_baozi_meat=狗不理包子（肉馅）
-item.chinesedelight:goubuli_baozi_veg=狗不理包子（素馅）
-item.chinesedelight:goubuli_baozi_sweet=狗不理包子（甜馅）
-item.chinesedelight:goubuli_baozi_seafood=狗不理包子（海鲜馅）
-item.chinesedelight:dumpling_meat=饺子（肉馅）
-item.chinesedelight:dumpling_veg=饺子（素馅）
-item.chinesedelight:dumpling_sweet=饺子（甜馅）
-item.chinesedelight:dumpling_seafood=饺子（海鲜馅）
-item.chinesedelight:zongzi_meat=粽子（鲜肉）
-item.chinesedelight:zongzi_veg=粽子（五谷素馅）
-item.chinesedelight:zongzi_sweet=粽子（豆沙甜粽）
-item.chinesedelight:zongzi_seafood=粽子（海鲜）
+item.chinesedelight:goubuli_baozi_meat=狗不理肉包
+item.chinesedelight:goubuli_baozi_veg=狗不理素包
+item.chinesedelight:goubuli_baozi_sweet=狗不理甜包
+item.chinesedelight:goubuli_baozi_seafood=狗不理海鲜包
+item.chinesedelight:dumpling_meat=鲜肉饺子
+item.chinesedelight:dumpling_veg=素馅饺子
+item.chinesedelight:dumpling_sweet=甜馅饺子
+item.chinesedelight:dumpling_seafood=海鲜饺子
+item.chinesedelight:zongzi_meat=鲜肉粽
+item.chinesedelight:zongzi_veg=五谷素粽
+item.chinesedelight:zongzi_sweet=豆沙甜粽
+item.chinesedelight:zongzi_seafood=海鲜粽
 item.chinesedelight:mooncake_sweet=广式甜月饼
 item.chinesedelight:mooncake_meat=苏式鲜肉月饼
 
-# M2 海外中餐
 item.chinesedelight:general_tso_chicken=左宗棠鸡
 item.chinesedelight:arroz_chaufa=秘鲁炒饭
 item.chinesedelight:crispy_aromatic_duck_wrap=英式脆香鸭卷
@@ -92,20 +88,18 @@ item.chinesedelight:dim_sim=澳式大号点心
 item.chinesedelight:jajangmyeon=韩式炸酱面
 item.chinesedelight:bol_renverse=毛里求斯反扣饭
 
-# M2 盛宴与摆桌方块
-tile.chinesedelight:peking_duck_block.name=北京烤鸭（整盘）
-tile.chinesedelight:buddha_jumps_over_the_wall_block.name=佛跳墙（整坛）
-tile.chinesedelight:chopped_chili_fish_head_block.name=剁椒鱼头（整盘）
-tile.chinesedelight:squirrel_mandarin_fish_block.name=松鼠鳜鱼（整盘）
-tile.chinesedelight:xinjiang_big_plate_chicken_block.name=新疆大盘鸡（整盘）
-tile.chinesedelight:roast_whole_lamb_block.name=烤全羊（整盘）
-tile.chinesedelight:white_cut_chicken_block.name=白切鸡（整盘）
-tile.chinesedelight:sauerkraut_fish_basin_block.name=酸菜鱼（整盆）
-tile.chinesedelight:steam_pot_chicken_block.name=云南汽锅鸡（整锅）
+tile.chinesedelight:peking_duck_block.name=北京烤鸭
+tile.chinesedelight:buddha_jumps_over_the_wall_block.name=佛跳墙
+tile.chinesedelight:chopped_chili_fish_head_block.name=剁椒鱼头
+tile.chinesedelight:squirrel_mandarin_fish_block.name=松鼠鳜鱼
+tile.chinesedelight:xinjiang_big_plate_chicken_block.name=新疆大盘鸡
+tile.chinesedelight:roast_whole_lamb_block.name=烤全羊
+tile.chinesedelight:white_cut_chicken_block.name=白切鸡
+tile.chinesedelight:sauerkraut_fish_basin_block.name=酸菜鱼
+tile.chinesedelight:steam_pot_chicken_block.name=云南汽锅鸡
 tile.chinesedelight:plated_dish_display.name=摆桌菜品
 tile.chinesedelight:mooncake_box_block.name=中秋月饼礼盒
 
-# M3 三大中式功能方块与配套工具、汤底
 tile.chinesedelight:wok_block.name=中式铁炒锅
 tile.chinesedelight:bamboo_steamer.name=叠层竹蒸笼
 tile.chinesedelight:copper_hotpot.name=老北京铜火锅

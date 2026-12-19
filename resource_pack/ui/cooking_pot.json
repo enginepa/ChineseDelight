@@ -698,11 +698,30 @@
               "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
                 "$cell0": "textures/items/chinesedelight/raw_fish_slice",
                 "$cell1": "textures/items/chinesedelight/raw_fish_slice",
-                "$cell2": "textures/items/cabbage",
                 "$cell3": "textures/items/chinesedelight/chili_pepper",
                 "$cell4": "textures/items/chinesedelight/scallion",
                 "$container": "textures/items/bowl",
                 "$result": "textures/items/chinesedelight/sauerkraut_fish_basin"
+              }
+            },
+            {
+              "is_cabbage_anim_cell2": {
+                "type": "image",
+                "offset": [
+                  -6.25,
+                  -7
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -845,9 +864,28 @@
                 "$cell0": "textures/items/porkchop_raw",
                 "$cell1": "textures/items/chinesedelight/chili_oil_sauce",
                 "$cell2": "textures/items/chinesedelight/scallion",
-                "$cell3": "textures/items/cabbage",
                 "$container": "textures/items/bowl",
                 "$result": "textures/items/chinesedelight/twice_cooked_pork"
+              }
+            },
+            {
+              "is_cabbage_anim_cell3": {
+                "type": "image",
+                "offset": [
+                  -23,
+                  1.5
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -1560,10 +1598,29 @@
             {
               "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
                 "$cell0": "textures/items/wheat_dough",
-                "$cell1": "textures/items/cabbage",
                 "$cell2": "textures/items/chinesedelight/tofu",
                 "$cell3": "textures/items/chinesedelight/scallion",
                 "$result": "textures/items/chinesedelight/goubuli_baozi_veg"
+              }
+            },
+            {
+              "is_cabbage_anim_cell1": {
+                "type": "image",
+                "offset": [
+                  -14.625,
+                  -7
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -1674,9 +1731,28 @@
               "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
                 "$cell0": "textures/items/wheat_dough",
                 "$cell1": "textures/items/porkchop_raw",
-                "$cell2": "textures/items/cabbage",
                 "$cell3": "textures/items/chinesedelight/scallion",
                 "$result": "textures/items/chinesedelight/dumpling_meat"
+              }
+            },
+            {
+              "is_cabbage_anim_cell2": {
+                "type": "image",
+                "offset": [
+                  -6.25,
+                  -7
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -1697,10 +1773,29 @@
             {
               "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
                 "$cell0": "textures/items/wheat_dough",
-                "$cell1": "textures/items/cabbage",
                 "$cell2": "textures/items/egg",
                 "$cell3": "textures/items/chinesedelight/scallion",
                 "$result": "textures/items/chinesedelight/dumpling_veg"
+              }
+            },
+            {
+              "is_cabbage_anim_cell1": {
+                "type": "image",
+                "offset": [
+                  -14.625,
+                  -7
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -2091,10 +2186,29 @@
             {
               "cooking_pot_recipe_cell@cooking_pot.cooking_pot_recipe_cell": {
                 "$cell0": "textures/items/wheat_dough",
-                "$cell1": "textures/items/cabbage",
                 "$cell2": "textures/items/porkchop_raw",
                 "$cell3": "textures/items/chinesedelight/soy_sauce",
                 "$result": "textures/items/chinesedelight/dim_sim"
+              }
+            },
+            {
+              "is_cabbage_anim_cell1": {
+                "type": "image",
+                "offset": [
+                  -14.625,
+                  -7
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]
@@ -2164,10 +2278,29 @@
                 "$cell0": "textures/items/rice",
                 "$cell1": "textures/items/chicken_raw",
                 "$cell2": "textures/items/egg",
-                "$cell3": "textures/items/cabbage",
                 "$cell4": "textures/items/chinesedelight/soy_sauce",
                 "$container": "textures/items/bowl",
                 "$result": "textures/items/chinesedelight/bol_renverse"
+              }
+            },
+            {
+              "is_cabbage_anim_cell3": {
+                "type": "image",
+                "offset": [
+                  -23,
+                  1.5
+                ],
+                "size": [
+                  7.5,
+                  7.5
+                ],
+                "texture": "textures/gui/recipe/is_cabbage",
+                "uv": "@is_cabbage_anim",
+                "uv_size": [
+                  16,
+                  16
+                ],
+                "disable_anim_fast_forward": true
               }
             }
           ]

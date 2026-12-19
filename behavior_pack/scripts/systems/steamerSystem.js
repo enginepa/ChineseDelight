@@ -178,7 +178,7 @@ export function handleSteamerInteract(event) {
     // 4. 放料进笼
     const recipe = STEAMER_RECIPES[heldId];
     if (!recipe) {
-        showActionBar(player, "§7该物品无法放入竹蒸笼蒸制");
+        showActionBar(player, "§7无法入笼（可蒸：生猪排/卷心菜/红豆/生鱼片/小麦面团/鸡蛋/花生/竹子/海带/豆腐/生鳕鱼/生鸡肉）");
         return;
     }
     const used = usedCapacity(state);

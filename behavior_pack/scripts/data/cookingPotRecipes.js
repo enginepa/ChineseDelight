@@ -199,9 +199,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_rice"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "minecraft:egg"
             },
@@ -470,12 +468,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -509,12 +503,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             [
                 {
                     "tag": "farmersdelight:raw_seafood"
@@ -654,12 +644,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "minecraft:potato"
             },
@@ -696,15 +682,9 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_mutton"
-            },
-            {
-                "tag": "farmersdelight:is_raw_mutton"
-            },
-            {
-                "tag": "farmersdelight:is_raw_mutton"
-            },
+            [{"item": "minecraft:mutton"}, {"item": "chinesedelight:raw_mutton_slice"}, {"tag": "farmersdelight:is_raw_mutton"}],
+            [{"item": "minecraft:mutton"}, {"item": "chinesedelight:raw_mutton_slice"}, {"tag": "farmersdelight:is_raw_mutton"}],
+            [{"item": "minecraft:mutton"}, {"item": "chinesedelight:raw_mutton_slice"}, {"tag": "farmersdelight:is_raw_mutton"}],
             {
                 "item": "chinesedelight:chili_pepper"
             },
@@ -738,12 +718,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -829,12 +805,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -874,9 +846,7 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:tofu"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:chili_oil_sauce"
             },
@@ -907,9 +877,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "chinesedelight:peanut"
             },
@@ -946,9 +914,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:chili_oil_sauce"
             },
@@ -990,12 +956,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1029,9 +991,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "minecraft:wheat"
             },
@@ -1068,9 +1028,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1104,9 +1062,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "chinesedelight:chili_pepper"
             },
@@ -1138,9 +1094,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "tag": "farmersdelight:is_rice"
             },
@@ -1208,9 +1162,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1350,9 +1302,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1381,12 +1331,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_mutton"
-            },
-            {
-                "tag": "farmersdelight:is_raw_mutton"
-            },
+            [{"item": "minecraft:mutton"}, {"item": "chinesedelight:raw_mutton_slice"}, {"tag": "farmersdelight:is_raw_mutton"}],
+            [{"item": "minecraft:mutton"}, {"item": "chinesedelight:raw_mutton_slice"}, {"tag": "farmersdelight:is_raw_mutton"}],
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -1456,9 +1402,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_pasta"
             },
-            {
-                "tag": "farmersdelight:is_raw_beef"
-            },
+            [{"item": "minecraft:beef"}, {"item": "chinesedelight:raw_beef_slice"}, {"tag": "farmersdelight:is_raw_beef"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1495,9 +1439,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_rice"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -1604,9 +1546,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "minecraft:kelp"
             },
@@ -1648,9 +1588,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_dough"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:raw_fish_slice"
             },
@@ -1676,9 +1614,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_dough"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             [
                 {
                     "item": "chinesedelight:scallion"
@@ -1834,9 +1770,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_dough"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             [
                 {
                     "tag": "farmersdelight:is_cabbage"
@@ -2005,9 +1939,7 @@ export const cookingPotRecipes = [
                     "item": "minecraft:bamboo"
                 }
             ],
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             }
@@ -2155,9 +2087,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "chinesedelight:chili_pepper"
             },
@@ -2197,9 +2127,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_rice"
             },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "minecraft:egg"
             },
@@ -2276,9 +2204,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "minecraft:honey_bottle"
             },
@@ -2318,9 +2244,7 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_chinese_cabbage"
                 }
             ],
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             }
@@ -2349,9 +2273,7 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:soy_sauce"
             },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "tag": "farmersdelight:is_onion"
             }
@@ -2377,9 +2299,7 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_rice"
             },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "minecraft:egg"
             },
@@ -2449,12 +2369,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -2488,9 +2404,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -2527,9 +2441,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "chinesedelight:soy_sauce"
             },
@@ -2566,9 +2478,7 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_porkchop"
-            },
+            [{"item": "minecraft:porkchop"}, {"tag": "farmersdelight:is_raw_porkchop"}],
             {
                 "item": "minecraft:wheat"
             },
@@ -2605,12 +2515,8 @@ export const cookingPotRecipes = [
             "cooking_pot"
         ],
         "ingredients": [
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
-            {
-                "tag": "farmersdelight:is_raw_chicken"
-            },
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
+            [{"item": "minecraft:chicken"}, {"tag": "farmersdelight:is_raw_chicken"}],
             {
                 "item": "minecraft:potato"
             },

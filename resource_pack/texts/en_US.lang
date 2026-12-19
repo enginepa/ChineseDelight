@@ -31,7 +31,6 @@ tile.chinesedelight:scallion_crop.name=Scallion Crop
 tile.chinesedelight:red_bean_crop.name=Red Bean Crop
 tile.chinesedelight:chaoshan_seafood_porridge_block.name=Chaoshan Seafood Congee Pot
 
-# M2 Feast Servings
 item.chinesedelight:peking_duck=Peking Duck Serving
 item.chinesedelight:buddha_jumps_over_the_wall=Buddha Jumps Over the Wall
 item.chinesedelight:chopped_chili_fish_head=Chopped Chili Fish Head Serving
@@ -42,7 +41,6 @@ item.chinesedelight:white_cut_chicken=White Cut Chicken Serving
 item.chinesedelight:sauerkraut_fish_basin=Sauerkraut Fish Serving
 item.chinesedelight:steam_pot_chicken=Yunnan Steam Pot Chicken
 
-# M2 Plated Dishes
 item.chinesedelight:mapo_tofu=Mapo Tofu
 item.chinesedelight:kung_pao_chicken=Kung Pao Chicken
 item.chinesedelight:twice_cooked_pork=Twice-Cooked Pork
@@ -58,7 +56,6 @@ item.chinesedelight:braised_crayfish=Braised Crayfish
 item.chinesedelight:char_siu=Cantonese Char Siu
 item.chinesedelight:hand_grabbed_mutton=Hand-Grabbed Mutton
 
-# M2 Staples & Snacks
 item.chinesedelight:roujiamo=Roujiamo
 item.chinesedelight:oil_splashed_noodles=Oil-Splashed Noodles
 item.chinesedelight:taiwan_beef_noodles=Taiwanese Beef Noodle Soup
@@ -82,7 +79,6 @@ item.chinesedelight:zongzi_seafood=Zongzi (Seafood)
 item.chinesedelight:mooncake_sweet=Sweet Mooncake
 item.chinesedelight:mooncake_meat=Savory Pork Mooncake
 
-# M2 Overseas Chinese Dishes
 item.chinesedelight:general_tso_chicken=General Tso's Chicken
 item.chinesedelight:arroz_chaufa=Arroz Chaufa
 item.chinesedelight:crispy_aromatic_duck_wrap=Crispy Aromatic Duck Wrap
@@ -92,7 +88,6 @@ item.chinesedelight:dim_sim=Dim Sim
 item.chinesedelight:jajangmyeon=Jajangmyeon
 item.chinesedelight:bol_renverse=Bol Renverse
 
-# M2 Feast & Display Blocks
 tile.chinesedelight:peking_duck_block.name=Peking Duck Platter
 tile.chinesedelight:buddha_jumps_over_the_wall_block.name=Buddha Jumps Over the Wall Jar
 tile.chinesedelight:chopped_chili_fish_head_block.name=Chopped Chili Fish Head Platter
@@ -105,7 +100,6 @@ tile.chinesedelight:steam_pot_chicken_block.name=Yunnan Steam Pot Chicken Pot
 tile.chinesedelight:plated_dish_display.name=Plated Dish Display
 tile.chinesedelight:mooncake_box_block.name=Mooncake Gift Box
 
-# M3 Chinese Cookware, Tools & Hotpot Broths
 tile.chinesedelight:wok_block.name=Chinese Iron Wok
 tile.chinesedelight:bamboo_steamer.name=Stackable Bamboo Steamer
 tile.chinesedelight:copper_hotpot.name=Beijing Copper Hotpot
