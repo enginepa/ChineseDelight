@@ -24,6 +24,11 @@
     "result": {
       "item": "chinesedelight:sesame_paste",
       "count": 1
-    }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:wheat_seeds"
+      }
+    ]
   }
 }

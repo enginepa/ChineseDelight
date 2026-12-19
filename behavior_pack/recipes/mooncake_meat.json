@@ -26,15 +26,9 @@
         "item": "chinesedelight:soy_sauce"
       }
     ],
-    "result": [
-      {
-        "item": "chinesedelight:mooncake_meat",
-        "count": 2
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
-      }
-    ]
+    "result": {
+      "item": "chinesedelight:mooncake_meat",
+      "count": 2
+    }
   }
 }

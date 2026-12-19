@@ -24,14 +24,13 @@
         "item": "chinesedelight:sesame_oil"
       }
     ],
-    "result": [
+    "result": {
+      "item": "chinesedelight:scallion_pancake",
+      "count": 2
+    },
+    "unlock": [
       {
-        "item": "chinesedelight:scallion_pancake",
-        "count": 2
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
+        "item": "minecraft:wheat"
       }
     ]
   }

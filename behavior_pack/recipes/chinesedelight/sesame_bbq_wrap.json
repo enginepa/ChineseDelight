@@ -18,14 +18,13 @@
         "item": "chinesedelight:sesame_paste"
       }
     ],
-    "result": [
+    "result": {
+      "item": "chinesedelight:sesame_bbq_wrap",
+      "count": 1
+    },
+    "unlock": [
       {
-        "item": "chinesedelight:sesame_bbq_wrap",
-        "count": 1
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
+        "item": "chinesedelight:scallion_pancake"
       }
     ]
   }

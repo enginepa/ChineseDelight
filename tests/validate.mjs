@@ -391,6 +391,22 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
     }
 }
 
+// 9. Validate Bedrock recipe schema (no multi-type shapeless array, 1.20+ unlock required)
+for (const rf of walk(path.join(bpDir, "recipes"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, rf);
+    const j = parsedJson.get(rf);
+    const fv = parseFloat(j?.format_version ?? "0");
+    if (j?.["minecraft:recipe_shapeless"]) {
+        const r = j["minecraft:recipe_shapeless"];
+        if (Array.isArray(r.result)) errors.push(`${rel}: recipe_shapeless cannot use result array`);
+        if (fv >= 1.2 && !r.unlock) errors.push(`${rel}: 1.20+ recipe_shapeless requires unlock`);
+    }
+    if (j?.["minecraft:recipe_shaped"]) {
+        const r = j["minecraft:recipe_shaped"];
+        if (fv >= 1.2 && !r.unlock) errors.push(`${rel}: 1.20+ recipe_shaped requires unlock`);
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);

@@ -163,7 +163,7 @@
             },
             "broth": {
               "texture": "broth_tex_clear",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -178,7 +178,7 @@
             },
             "broth": {
               "texture": "broth_tex_spicy",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -193,7 +193,7 @@
             },
             "broth": {
               "texture": "broth_tex_sour",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -208,7 +208,7 @@
             },
             "broth": {
               "texture": "broth_tex_porridge",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -223,7 +223,7 @@
             },
             "broth": {
               "texture": "broth_tex_mushroom",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -238,7 +238,7 @@
             },
             "broth": {
               "texture": "broth_tex_sauerkraut",
-              "render_method": "blend"
+              "render_method": "alpha_test"
             }
           }
         }
@@ -261,7 +261,7 @@
         },
         "broth": {
           "texture": "broth_tex_clear",
-          "render_method": "blend"
+          "render_method": "alpha_test"
         }
       },
       "minecraft:collision_box": {

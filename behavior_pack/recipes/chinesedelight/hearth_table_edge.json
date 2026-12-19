@@ -23,6 +23,11 @@
     "result": {
       "item": "chinesedelight:hearth_table_edge",
       "count": 2
-    }
+    },
+    "unlock": [
+      {
+        "tag": "minecraft:planks"
+      }
+    ]
   }
 }

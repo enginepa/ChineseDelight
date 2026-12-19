@@ -24,6 +24,11 @@
     "result": {
       "item": "chinesedelight:plum_juice",
       "count": 1
-    }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ]
   }
 }

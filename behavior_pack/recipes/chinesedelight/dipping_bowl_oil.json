@@ -18,14 +18,13 @@
         "item": "chinesedelight:scallion"
       }
     ],
-    "result": [
+    "result": {
+      "item": "chinesedelight:dipping_bowl_oil",
+      "count": 1
+    },
+    "unlock": [
       {
-        "item": "chinesedelight:dipping_bowl_oil",
-        "count": 1
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
+        "item": "minecraft:bowl"
       }
     ]
   }

@@ -24,14 +24,13 @@
         "item": "chinesedelight:scallion"
       }
     ],
-    "result": [
+    "result": {
+      "item": "chinesedelight:jiangxiang_bing",
+      "count": 2
+    },
+    "unlock": [
       {
-        "item": "chinesedelight:jiangxiang_bing",
-        "count": 2
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 2
+        "item": "minecraft:wheat"
       }
     ]
   }

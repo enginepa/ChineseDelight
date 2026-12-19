@@ -18,14 +18,13 @@
         "item": "chinesedelight:sesame_paste"
       }
     ],
-    "result": [
+    "result": {
+      "item": "chinesedelight:sesame_paste_shaobing",
+      "count": 2
+    },
+    "unlock": [
       {
-        "item": "chinesedelight:sesame_paste_shaobing",
-        "count": 2
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
+        "item": "minecraft:wheat"
       }
     ]
   }

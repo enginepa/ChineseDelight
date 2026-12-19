@@ -26,15 +26,9 @@
         "item": "chinesedelight:soy_sauce"
       }
     ],
-    "result": [
-      {
-        "item": "chinesedelight:roujiamo",
-        "count": 1
-      },
-      {
-        "item": "minecraft:glass_bottle",
-        "count": 1
-      }
-    ]
+    "result": {
+      "item": "chinesedelight:roujiamo",
+      "count": 1
+    }
   }
 }
