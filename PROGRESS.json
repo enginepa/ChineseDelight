@@ -1,8 +1,8 @@
 {
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
-  "version": "0.3.1",
-  "active_milestone": "M5",
+  "version": "0.4.5",
+  "active_milestone": "M7",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -74,6 +74,28 @@
         "升级 4 套共享餐具与桌摆模板（青花瓷盘、雕漆大托盘、双耳砂锅、桌摆小菜瓷盘），采用单模型 bone_visibility + 双 material_instances 架构与 128x128 器皿贴图",
         "为 10 道多人盛宴制作专属 3D 立体模型与 128x128 像素贴图（北京烤鸭、烤全羊、剁椒鱼头、松鼠桂鱼、白切鸡、新疆大盘鸡、佛跳墙、酸菜鱼、汽锅鸡、潮汕海鲜砂锅粥）",
         "构建完整玩家向 docs/ Wiki 百科并同步 README、CHANGELOG 与 0.3.0 版本号"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "v0.4 视觉重做、围炉餐桌、火锅缩放、13 种新食物与生态兼容收口",
+      "status": "completed",
+      "tasks": [
+        "实装 N×M 自由拼接红木餐桌与围炉炉膛桌，重做铜/铁火锅（1×1/2×2/3×3 自动缩放、6 汤底、沸腾粒子、浓汤老底、副手筷子快涮与联机喂食）",
+        "新增麻酱、香油、冰镇酸梅汤、3 款饼类/卷饼、3 款烤肉片与 3 款蘸料碟共 13 种物品及花生 4 阶段作物",
+        "消除砧板生肉冲突并对齐 74+ 项乐事生态标签，13 条耗容器合成改为有序多 result 返还空瓶/木碗",
+        "实装 5 种中餐作物 12.5% 割草兼产、补齐双 pack_icon.png 与清理孤儿贴图"
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "v0.4.5 油料配方修正、文档对齐、模型体检与 MCBE 经验沉淀",
+      "status": "completed",
+      "tasks": [
+        "将香油与麻酱配方从小麦种子改为已有花生/大豆油料（零新增作物）",
+        "修正 docs/ 砧板切片表、菜品计数与 v0.4 菜品清单并同步版本号",
+        "补录 4 条 v0.3–v0.4 实战经验至 MCBE 相关 Skill",
+        "完成全量方块模型审计与必要的 Blockbench 补建/优化，通过 validate + mcbe-lint 验收"
       ]
     }
   ]

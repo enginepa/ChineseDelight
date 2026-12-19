@@ -9,10 +9,10 @@
     ],
     "ingredients": [
       {
-        "item": "minecraft:wheat_seeds"
+        "item": "chinesedelight:peanut"
       },
       {
-        "item": "minecraft:wheat_seeds"
+        "item": "chinesedelight:peanut"
       },
       {
         "item": "chinesedelight:soybean"
@@ -27,7 +27,7 @@
     },
     "unlock": [
       {
-        "item": "minecraft:wheat_seeds"
+        "item": "chinesedelight:peanut"
       }
     ]
   }
