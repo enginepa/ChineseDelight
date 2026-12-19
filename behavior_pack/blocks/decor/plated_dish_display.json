@@ -1,0 +1,301 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "chinesedelight:plated_dish_display",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "chinesedelight:dish_variant": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 0.0
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_mapo_tofu",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/mapo_tofu.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_kung_pao_chicken",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/kung_pao_chicken.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_twice_cooked_pork",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/twice_cooked_pork.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_dongpo_pork",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/dongpo_pork.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_guo_bao_rou",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/guo_bao_rou.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_sweet_sour_pork_ribs",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/sweet_sour_pork_ribs.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_laziji",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/laziji.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_steamed_pork_rice_flour",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/steamed_pork_rice_flour.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_stinky_mandarin_fish",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/stinky_mandarin_fish.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_three_cup_chicken",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/three_cup_chicken.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 10",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_typhoon_shelter_crab",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/typhoon_shelter_crab.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 11",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_braised_crayfish",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/braised_crayfish.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 12",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_char_siu",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/char_siu.json"
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:dish_variant') == 13",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "dish_hand_grabbed_mutton",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:loot": "loot_tables/chinesedelight/dishes/hand_grabbed_mutton.json"
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "minecraft:geometry": "geometry.chinesedelight_plated_dish",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "plated_dish_default",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          3,
+          10
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          3,
+          10
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.2
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:redstone_conductivity": {
+        "allows_wire_to_step_down": false
+      }
+    }
+  }
+}

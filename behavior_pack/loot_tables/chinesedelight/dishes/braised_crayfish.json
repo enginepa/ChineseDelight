@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "chinesedelight:braised_crayfish",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "chinesedelight:steamed_pork_rice_flour",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

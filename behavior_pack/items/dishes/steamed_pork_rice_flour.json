@@ -1,0 +1,39 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:steamed_pork_rice_flour",
+      "menu_category": {
+        "category": "equipment",
+        "group": "farmersdelight:itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:compostable": {
+        "composting_chance": 85
+      },
+      "minecraft:food": {
+        "can_always_eat": false,
+        "nutrition": 12,
+        "saturation_modifier": 0.85,
+        "using_converts_to": "minecraft:bowl"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:steamed_pork_rice_flour"
+        }
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:tags": {
+        "tags": [
+          "chinesedelight:plated_dish"
+        ]
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "movement_modifier": 0.4,
+        "use_duration": 1.6
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "chinesedelight:sweet_sour_pork_ribs",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
