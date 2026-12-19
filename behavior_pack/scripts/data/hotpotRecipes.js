@@ -79,7 +79,31 @@ export const HOTPOT_SHABU_ITEMS = {
     "farmersdelight:cabbage": { label: "涮卷心菜", cookTicks: 60, nutrition: 4, isMushroom: false },
     "chinesedelight:scallion": { label: "涮大葱段", cookTicks: 50, nutrition: 3, isMushroom: false },
     "minecraft:brown_mushroom": { label: "野生褐菇", cookTicks: 160, nutrition: 6, isMushroom: true },
-    "minecraft:red_mushroom": { label: "野生红伞菇", cookTicks: 160, nutrition: 7, isMushroom: true }
+    "minecraft:red_mushroom": { label: "野生红伞菇", cookTicks: 160, nutrition: 7, isMushroom: true },
+
+    // === 兄弟附属软联动涮菜（feat/addon-compat） ===
+    "crabbersdelight:raw_crab": { label: "涮大闸蟹", cookTicks: 110, nutrition: 8, isMushroom: false },
+    "crabbersdelight:raw_clawster": { label: "涮小龙虾", cookTicks: 100, nutrition: 8, isMushroom: false },
+    "crabbersdelight:raw_shrimp": { label: "涮基围虾", cookTicks: 70, nutrition: 6, isMushroom: false },
+    "crabbersdelight:raw_clam_meat": { label: "涮蛤蜊肉", cookTicks: 60, nutrition: 5, isMushroom: false },
+    "crabbersdelight:raw_squid_tentacles": { label: "涮鱿鱼须", cookTicks: 75, nutrition: 6, isMushroom: false },
+    "crabbersdelight:raw_frog_leg": { label: "涮牛蛙腿", cookTicks: 90, nutrition: 7, isMushroom: false },
+    "oceanic_delight:shrimp": { label: "涮鲜虾", cookTicks: 70, nutrition: 6, isMushroom: false },
+    "oceanic_delight:shrimp_slices": { label: "涮虾滑片", cookTicks: 60, nutrition: 5, isMushroom: false },
+    "oceanic_delight:squid_tentacles": { label: "涮鱿鱼须", cookTicks: 75, nutrition: 6, isMushroom: false },
+    "oceansdelight:tentacles": { label: "涮大鱿鱼须", cookTicks: 80, nutrition: 6, isMushroom: false },
+    "oceansdelight:fugu_slice": { label: "涮河豚鱼片", cookTicks: 70, nutrition: 6, isMushroom: false },
+    "rusticdelight:calamari": { label: "涮小管鱿鱼", cookTicks: 75, nutrition: 6, isMushroom: false },
+    "rusticdelight:potato_slices": { label: "涮脆土豆片", cookTicks: 60, nutrition: 4, isMushroom: false },
+    "rusticdelight:bell_pepper_green": { label: "涮青椒段", cookTicks: 55, nutrition: 4, isMushroom: false },
+    "rusticdelight:bell_pepper_red": { label: "涮红椒段", cookTicks: 55, nutrition: 4, isMushroom: false },
+    "dumplings_delight:chinese_cabbage": { label: "涮大白菜", cookTicks: 60, nutrition: 4, isMushroom: false },
+    "dumplings_delight:chinese_cabbage_leaf": { label: "涮娃娃菜叶", cookTicks: 50, nutrition: 4, isMushroom: false },
+    "dumplings_delight:greenonion": { label: "涮大葱段", cookTicks: 50, nutrition: 3, isMushroom: false },
+    "dumplings_delight:garlic_chive": { label: "涮韭菜段", cookTicks: 50, nutrition: 4, isMushroom: false },
+    "dumplings_delight:eggplant": { label: "涮茄子片", cookTicks: 70, nutrition: 5, isMushroom: false },
+    "corn_delight:corn": { label: "涮甜玉米段", cookTicks: 80, nutrition: 5, isMushroom: false },
+    "brewinandchewin:kimchi": { label: "涮泡菜", cookTicks: 55, nutrition: 5, isMushroom: false }
 };
 
 export const HOTPOT_MAX_SLOTS = 6;

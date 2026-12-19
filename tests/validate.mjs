@@ -242,6 +242,76 @@ for (const [i, r] of cookRecipes.entries()) {
     }
 }
 
+// 7. Validate compatRegistry & custom cookware tables (wok / steamer / hotpot)
+const { COMPAT_ADDONS } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/compatRegistry.js")).href
+);
+const { WOK_INGREDIENT_GROUPS, WOK_RECIPES } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/wokRecipes.js")).href
+);
+const { STEAMER_RECIPES } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/steamerRecipes.js")).href
+);
+const { HOTPOT_SHABU_ITEMS } = await import(
+    pathToFileURL(path.join(bpDir, "scripts/data/hotpotRecipes.js")).href
+);
+
+const coreNamespaces = new Set(["minecraft", "farmersdelight", NAMESPACE]);
+const verifiedCompatItems = new Set(
+    Object.values(COMPAT_ADDONS).flatMap((a) => a.items ?? [])
+);
+
+function assertExternalCompatItemVerified(id, context) {
+    if (typeof id !== "string" || !id.includes(":")) return;
+    const ns = id.split(":")[0];
+    if (coreNamespaces.has(ns)) return;
+    if (!verifiedCompatItems.has(id)) {
+        errors.push(`${context} references unverified external item '${id}' (not in compatRegistry.js)`);
+    }
+}
+
+for (const [i, r] of cookingPotRecipes.entries()) {
+    for (const ing of r.ingredients ?? []) {
+        const choices = Array.isArray(ing) ? ing : [ing];
+        for (const c of choices) {
+            if (c?.item) assertExternalCompatItemVerified(c.item, `cookingPotRecipes[${i}]`);
+        }
+    }
+}
+
+for (const [grp, list] of Object.entries(WOK_INGREDIENT_GROUPS)) {
+    for (const itemId of list) {
+        assertLocalIdExists(itemId, `WOK_INGREDIENT_GROUPS.${grp}`);
+        assertExternalCompatItemVerified(itemId, `WOK_INGREDIENT_GROUPS.${grp}`);
+    }
+}
+
+for (const [i, r] of WOK_RECIPES.entries()) {
+    assertLocalIdExists(r.id, `WOK_RECIPES[${i}].id`);
+    for (const ing of r.ingredients ?? []) {
+        if (ing.startsWith("#")) {
+            const grp = ing.slice(1);
+            if (!WOK_INGREDIENT_GROUPS[grp]) {
+                errors.push(`WOK_RECIPES[${i}] references unknown group '${ing}'`);
+            }
+        } else {
+            assertLocalIdExists(ing, `WOK_RECIPES[${i}].ingredients`);
+            assertExternalCompatItemVerified(ing, `WOK_RECIPES[${i}].ingredients`);
+        }
+    }
+}
+
+for (const [inputId, meta] of Object.entries(STEAMER_RECIPES)) {
+    assertLocalIdExists(inputId, `STEAMER_RECIPES[${inputId}]`);
+    assertExternalCompatItemVerified(inputId, `STEAMER_RECIPES[${inputId}]`);
+    assertLocalIdExists(meta.result, `STEAMER_RECIPES[${inputId}].result`);
+}
+
+for (const inputId of Object.keys(HOTPOT_SHABU_ITEMS)) {
+    assertLocalIdExists(inputId, `HOTPOT_SHABU_ITEMS[${inputId}]`);
+    assertExternalCompatItemVerified(inputId, `HOTPOT_SHABU_ITEMS[${inputId}]`);
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);

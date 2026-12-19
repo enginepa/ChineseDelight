@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.0-compat] - 2026-12-19 (`feat/addon-compat` 分支)
+
+### Added
+- **广泛生态软兼容分支策略**：保留 `master` 主分支的纯独立性（仅依赖原版 + 农夫乐事），在 `feat/addon-compat` 分支实装对「我要玩乐事」群内 9 款 `V5.0.x (1.26.0+)` 兄弟附属的全面软联动（未安装对应附属时自动走原版/农夫乐事兜底，零报错）：
+  - **海鲜三联**：`CrabbersDelight`（蟹农乐事）、`OceansDelight`（海洋乐事）、`Oceanic Delight`（海之乐事）全面接管 8 道海鲜菜、佛跳墙、潮汕砂锅粥、竹蒸笼直蒸海鲜及鸳鸯火锅海鲜涮品。
+  - **蔬果油醋互通**：`Dumplings Delight`（饺子乐事，大葱/大白菜/韭菜/茄子/陈醋）、`RusticDelight`（乡村乐事，青红黄椒/食用油/土豆片）、`CornDelight`（玉米乐事）、`Pineapple Delight`（凤梨乐事）实现双向 Tag 互通与高产联动配方。
+  - **酒茶联动**：`Brewin'AndChewin'`（饮酒作乐，米酒/泡菜）接入东坡肉、三杯鸡与酸菜鱼高产配方；`TeaAroma`（茶韵，竹叶）接入真竹叶包粽子。
+- **联动单一事实源与自动化校验**：新增 `behavior_pack/scripts/data/compatRegistry.js`，并在 `tests/validate.mjs` 中新增全厨具与外部物品 ID 白名单校验。
+
 ## [0.1.0] - 2026-12-19
 
 ### Added

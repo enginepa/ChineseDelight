@@ -1,33 +1,38 @@
 {
-  "format_version": "1.26.0",
-  "minecraft:item": {
-    "description": {
-      "identifier": "chinesedelight:tofu_cube",
-      "menu_category": {
-        "category": "nature",
-        "group": "farmersdelight:itemGroup.name.rawFood"
-      }
-    },
-    "components": {
-      "minecraft:compostable": {
-        "composting_chance": 50
-      },
-      "minecraft:food": {
-        "can_always_eat": false,
-        "nutrition": 2,
-        "saturation_modifier": 0.3
-      },
-      "minecraft:icon": {
-        "textures": {
-          "default": "chinesedelight:tofu_cube"
+    "format_version": "1.26.0",
+    "minecraft:item": {
+        "description": {
+            "identifier": "chinesedelight:tofu_cube",
+            "menu_category": {
+                "category": "nature",
+                "group": "farmersdelight:itemGroup.name.rawFood"
+            }
+        },
+        "components": {
+            "minecraft:compostable": {
+                "composting_chance": 50
+            },
+            "minecraft:food": {
+                "can_always_eat": false,
+                "nutrition": 2,
+                "saturation_modifier": 0.3
+            },
+            "minecraft:icon": {
+                "textures": {
+                    "default": "chinesedelight:tofu_cube"
+                }
+            },
+            "minecraft:max_stack_size": 64,
+            "minecraft:use_animation": "eat",
+            "minecraft:use_modifiers": {
+                "movement_modifier": 0.4,
+                "use_duration": 1.6
+            },
+            "minecraft:tags": {
+                "tags": [
+                    "chinesedelight:is_tofu"
+                ]
+            }
         }
-      },
-      "minecraft:max_stack_size": 64,
-      "minecraft:use_animation": "eat",
-      "minecraft:use_modifiers": {
-        "movement_modifier": 0.4,
-        "use_duration": 1.6
-      }
     }
-  }
 }

@@ -63,3 +63,11 @@ node tests/validate.mjs
 # 产出纯净发行包 dist/ChineseDelight-v0.1.0.mcaddon
 node scripts/pack.mjs
 ```
+
+## 分支策略与广泛生态联动（`feat/addon-compat`）
+
+- **`master` 分支**：纯独立版，仅依赖原版 Minecraft Bedrock `1.26.0+` 与 `FarmersDelight V5.0.5+`，零外部附属前置。
+- **`feat/addon-compat` 分支**：广泛联动版，在保留全量原版兜底的前提下，通过 `compatRegistry.js` + 双向 `farmersdelight:*` Tag 互通 + 厨锅原生数组 OR 匹配，软兼容 9 款 `V5.0.x (1.26.0+)` 兄弟附属（未安装对应附属时零报错）：
+  - **海鲜水产**：蟹农乐事（`crabbersdelight`）、海洋乐事（`oceansdelight`）、海之乐事（`oceanic_delight`）
+  - **高频蔬果油醋**：饺子乐事（`dumplings_delight`）、乡村乐事（`rusticdelight`）、玉米乐事（`corn_delight`）、凤梨乐事（`pineapple_delight`）
+  - **酒水与茶饮**：饮酒作乐（`brewinandchewin`）、茶韵（`tea_aroma`）

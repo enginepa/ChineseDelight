@@ -1,7 +1,7 @@
 /**
  * 中式铁炒锅无 GUI 爆炒配方表（纯数据模块，不依赖运行时 API）。
  * 规则：锅内放入 2-6 种原料，持铁锅铲翻炒 stirCount 次（2 或 3 次）后出锅。
- * 支持精确物品 ID 或分类通配（raw_pork / raw_chicken / raw_beef / raw_mutton / raw_fish / rice）。
+ * feat/addon-compat 分支：分类通配组已软兼容 9 个社区 V5.0.x (1.26.0+) 兄弟附属真实食材，未安装时自动兜底。
  */
 export const WOK_INGREDIENT_GROUPS = {
     raw_pork: ["minecraft:porkchop", "farmersdelight:bacon"],
@@ -9,14 +9,36 @@ export const WOK_INGREDIENT_GROUPS = {
     raw_beef: ["minecraft:beef", "chinesedelight:raw_beef_slice", "farmersdelight:minced_beef"],
     raw_mutton: ["minecraft:mutton", "chinesedelight:raw_mutton_slice", "farmersdelight:mutton_chops"],
     raw_fish: ["minecraft:cod", "minecraft:salmon", "chinesedelight:raw_fish_slice"],
-    rice: ["farmersdelight:rice", "minecraft:wheat"]
+    rice: ["farmersdelight:rice", "minecraft:wheat"],
+    scallion: ["chinesedelight:scallion", "dumplings_delight:greenonion"],
+    crab: [
+        "crabbersdelight:raw_crab",
+        "crabbersdelight:cooked_crab",
+        "crabbersdelight:crab_legs",
+        "minecraft:nautilus_shell"
+    ],
+    shrimp_crayfish: [
+        "crabbersdelight:raw_clawster",
+        "crabbersdelight:raw_shrimp",
+        "oceanic_delight:shrimp",
+        "oceanic_delight:shrimp_slices",
+        "minecraft:salmon"
+    ],
+    bell_pepper: [
+        "rusticdelight:bell_pepper_green",
+        "rusticdelight:bell_pepper_red",
+        "rusticdelight:bell_pepper_yellow"
+    ],
+    potato: ["minecraft:potato", "rusticdelight:potato_slices"],
+    pineapple: ["pineapple_delight:pineapple", "pineapple_delight:pineapple_side"],
+    vinegar: ["dumplings_delight:vinegar"]
 };
 
 export const WOK_RECIPES = [
     {
         id: "chinesedelight:mapo_tofu",
         label: "麻婆豆腐",
-        ingredients: ["chinesedelight:tofu", "#raw_pork", "chinesedelight:chili_oil_sauce", "chinesedelight:scallion"],
+        ingredients: ["chinesedelight:tofu", "#raw_pork", "chinesedelight:chili_oil_sauce", "#scallion"],
         stirCount: 2,
         container: "minecraft:bowl",
         count: 1
@@ -24,7 +46,7 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:kung_pao_chicken",
         label: "宫保鸡丁",
-        ingredients: ["#raw_chicken", "chinesedelight:peanut", "chinesedelight:chili_pepper", "chinesedelight:scallion", "chinesedelight:soy_sauce"],
+        ingredients: ["#raw_chicken", "chinesedelight:peanut", "chinesedelight:chili_pepper", "#scallion", "chinesedelight:soy_sauce"],
         stirCount: 3,
         container: "minecraft:bowl",
         count: 1
@@ -32,10 +54,18 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:twice_cooked_pork",
         label: "回锅肉",
-        ingredients: ["#raw_pork", "chinesedelight:chili_oil_sauce", "chinesedelight:scallion"],
+        ingredients: ["#raw_pork", "chinesedelight:chili_oil_sauce", "#scallion"],
         stirCount: 3,
         container: "minecraft:bowl",
         count: 1
+    },
+    {
+        id: "chinesedelight:twice_cooked_pork",
+        label: "回锅肉（青椒增香版）",
+        ingredients: ["#raw_pork", "chinesedelight:chili_oil_sauce", "#bell_pepper", "#scallion"],
+        stirCount: 3,
+        container: "minecraft:bowl",
+        count: 2
     },
     {
         id: "chinesedelight:guo_bao_rou",
@@ -44,6 +74,22 @@ export const WOK_RECIPES = [
         stirCount: 3,
         container: "minecraft:bowl",
         count: 1
+    },
+    {
+        id: "chinesedelight:guo_bao_rou",
+        label: "锅包肉（菠萝咕咾版）",
+        ingredients: ["#raw_pork", "minecraft:wheat", "minecraft:sugar", "#pineapple"],
+        stirCount: 3,
+        container: "minecraft:bowl",
+        count: 2
+    },
+    {
+        id: "chinesedelight:guo_bao_rou",
+        label: "锅包肉（陈醋正宗版）",
+        ingredients: ["#raw_pork", "minecraft:wheat", "minecraft:sugar", "#vinegar"],
+        stirCount: 3,
+        container: "minecraft:bowl",
+        count: 2
     },
     {
         id: "chinesedelight:laziji",
@@ -56,15 +102,23 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:three_cup_chicken",
         label: "三杯鸡",
-        ingredients: ["#raw_chicken", "chinesedelight:soy_sauce", "minecraft:sugar", "chinesedelight:scallion"],
+        ingredients: ["#raw_chicken", "chinesedelight:soy_sauce", "minecraft:sugar", "#scallion"],
         stirCount: 2,
         container: "minecraft:bowl",
         count: 1
     },
     {
+        id: "chinesedelight:three_cup_chicken",
+        label: "三杯鸡（米酒正宗版）",
+        ingredients: ["#raw_chicken", "chinesedelight:soy_sauce", "brewinandchewin:rice_wine", "#scallion"],
+        stirCount: 2,
+        container: "minecraft:bowl",
+        count: 2
+    },
+    {
         id: "chinesedelight:typhoon_shelter_crab",
         label: "避风塘炒蟹",
-        ingredients: ["minecraft:nautilus_shell", "chinesedelight:chili_pepper", "chinesedelight:scallion", "chinesedelight:peanut"],
+        ingredients: ["#crab", "chinesedelight:chili_pepper", "#scallion", "chinesedelight:peanut"],
         stirCount: 3,
         container: "minecraft:bowl",
         count: 1
@@ -72,7 +126,7 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:braised_crayfish",
         label: "油焖大虾",
-        ingredients: ["minecraft:salmon", "chinesedelight:chili_oil_sauce", "chinesedelight:chili_pepper", "chinesedelight:scallion"],
+        ingredients: ["#shrimp_crayfish", "chinesedelight:chili_oil_sauce", "chinesedelight:chili_pepper", "#scallion"],
         stirCount: 3,
         container: "minecraft:bowl",
         count: 1
@@ -88,7 +142,7 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:arroz_chaufa",
         label: "秘鲁炒饭",
-        ingredients: ["#rice", "#raw_chicken", "minecraft:egg", "chinesedelight:scallion", "chinesedelight:soy_sauce"],
+        ingredients: ["#rice", "#raw_chicken", "minecraft:egg", "#scallion", "chinesedelight:soy_sauce"],
         stirCount: 2,
         container: "minecraft:bowl",
         count: 1
@@ -96,7 +150,7 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:salt_pepper_chips",
         label: "英式椒盐薯条",
-        ingredients: ["minecraft:potato", "minecraft:potato", "chinesedelight:chili_pepper", "chinesedelight:scallion"],
+        ingredients: ["#potato", "#potato", "chinesedelight:chili_pepper", "#scallion"],
         stirCount: 2,
         container: null,
         count: 2
