@@ -89,7 +89,7 @@
         "utensil": "minecraft:bowl"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.chinesedelight_feast_pot_4",
+        "identifier": "geometry.chinesedelight_chaoshan_seafood_porridge",
         "bone_visibility": {
           "vessel": true,
           "serving_1": "query.block_state('farmersdelight:food_block_stage') <= 3",
@@ -101,10 +101,6 @@
       "minecraft:material_instances": {
         "*": {
           "texture": "chaoshan_seafood_porridge",
-          "render_method": "alpha_test"
-        },
-        "vessel": {
-          "texture": "feast_pot_4_vessel",
           "render_method": "alpha_test"
         }
       },

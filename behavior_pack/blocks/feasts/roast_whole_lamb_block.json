@@ -91,7 +91,7 @@
         "utensil": "minecraft:bowl"
       },
       "minecraft:geometry": {
-        "identifier": "geometry.chinesedelight_feast_plate_6",
+        "identifier": "geometry.chinesedelight_roast_whole_lamb",
         "bone_visibility": {
           "vessel": true,
           "serving_1": "query.block_state('farmersdelight:food_block_stage') <= 5",
@@ -105,10 +105,6 @@
       "minecraft:material_instances": {
         "*": {
           "texture": "roast_whole_lamb_block",
-          "render_method": "alpha_test"
-        },
-        "vessel": {
-          "texture": "feast_plate_6_vessel",
           "render_method": "alpha_test"
         }
       },

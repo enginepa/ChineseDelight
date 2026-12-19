@@ -1,8 +1,8 @@
 {
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
-  "version": "0.2.0",
-  "active_milestone": "M4",
+  "version": "0.3.0",
+  "active_milestone": "M5",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -64,6 +64,16 @@
         "水产可选标签兼容与原版回退配方验证",
         "双轨增益与食物饱和度数值平衡",
         "全量资产自检、文档同步与纯净 .mcaddon 打包"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "全量盛宴 3D 定制建模、共享餐具升级与玩家 Wiki",
+      "status": "completed",
+      "tasks": [
+        "升级 4 套共享餐具与桌摆模板（青花瓷盘、雕漆大托盘、双耳砂锅、桌摆小菜瓷盘），采用单模型 bone_visibility + 双 material_instances 架构与 128x128 器皿贴图",
+        "为 10 道多人盛宴制作专属 3D 立体模型与 128x128 像素贴图（北京烤鸭、烤全羊、剁椒鱼头、松鼠桂鱼、白切鸡、新疆大盘鸡、佛跳墙、酸菜鱼、汽锅鸡、潮汕海鲜砂锅粥）",
+        "构建完整玩家向 docs/ Wiki 百科并同步 README、CHANGELOG 与 0.3.0 版本号"
       ]
     }
   ]

@@ -10,9 +10,7 @@
   - 厨锅菜谱 UI（`resource_pack/ui/cooking_pot.json`）复用主包 `cooking_pot.cooking_pot_recipe_cell`（原生支持 `$cell0`–`$cell5` 共 6 槽）。
   - 3D 盛宴方块与切片饼糕优先复用主包 `farmersdelight:dish` 与 `farmersdelight:pastry` 组件。
   - 双轨增益（Comfort 舒适 / Nourishment 滋养）由本包 `@minecraft/server: 2.4.0` 定时循环模拟实现（主包无原生效果 ID）。
-- **双分支定位**：
-  - `master` 分支：纯独立版，仅依赖原版 Minecraft Bedrock `1.26.0+` 与 `FarmersDelight V5.0.5+`，不引入其他外部附属。
-  - `feat/addon-compat` 分支：广泛生态软兼容版，通过 `behavior_pack/scripts/data/compatRegistry.js` 集中维护已核验的社区 `V5.0.x (1.26.0+)` 兄弟附属 ID 与共享 Tag，并由 `tests/validate.mjs` 对外部物品 ID 执行白名单门禁校验；未安装对应附属时自动走原版/主包兜底。
+- **统一主干分支（`master`）**：原 `feat/addon-compat` 已合并入 `master`，默认单包纯独立运行（仅需原版 `1.26.0+` + `FarmersDelight V5.0.5+`），同时通过 `behavior_pack/scripts/data/compatRegistry.js` 软兼容 9 款社区 `V5.0.x (1.26.0+)` 乐事附属，未安装时自动走原版/主包兜底，并由 `tests/validate.mjs` 对外部物品 ID 执行白名单门禁校验。
 - **纯数据模块约束**：`behavior_pack/scripts/data/*.js` 严禁在顶层导入 `@minecraft/server` 或其他游戏运行时模块，以确保 Node 侧校验脚本可直接静态加载。
 
 ## 2. 目录与文档分层

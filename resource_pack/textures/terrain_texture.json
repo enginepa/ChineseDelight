@@ -53,7 +53,7 @@
       "textures": "textures/blocks/chinesedelight/red_bean_stage3"
     },
     "chaoshan_seafood_porridge": {
-      "textures": "textures/blocks/chinesedelight/chaoshan_seafood_porridge"
+      "textures": "textures/blocks/chinesedelight/chaoshan_seafood_porridge_block"
     },
     "buddha_jumps_over_the_wall_block": {
       "textures": "textures/blocks/chinesedelight/buddha_jumps_over_the_wall_block"

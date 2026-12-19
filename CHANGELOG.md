@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] - 2026-12-19
+
+### Added
+- **10 道多人盛宴专属 3D 模型与 128×128 像素贴图**：全部升级为基于 Blockbench 雕刻的独立 3D 模型与单模型 `bone_visibility` 逐份递减架构，覆盖北京烤鸭、烤全羊、剁椒鱼头、松鼠桂鱼、白切鸡、新疆大盘鸡、佛跳墙（绍兴酒坛）、酸菜鱼（深蓝大瓷盆）、汽锅鸡（建水紫陶中空蒸汽嘴）与潮汕海鲜砂锅粥（广式双耳砂锅）。
+- **玩家向 Wiki 百科（`docs/`）**：新增 `docs/Home.md`、`docs/Crops-and-Ingredients.md`、`docs/Cookware-Guide.md`、`docs/Dishes-and-Feasts.md` 与 `docs/Addon-Compatibility.md`，完整收录农作物、三大厨具机制、全量菜品双轨增益表与 9 款乐事附属联动指南。
+
+### Changed
+- **共享餐具模板与桌摆展示升级**：重构 `chinesedelight_feast_plate_4`、`chinesedelight_feast_plate_6`、`chinesedelight_feast_pot_4` 与 `chinesedelight_plated_dish` 为 128×128 器皿贴图 + `"vessel"` / `"*"` 双材质槽架构；全部 14 道潜行摆桌硬菜同步升级为立体青花瓷盘与多层菜丘造型。
+- **盛宴方块状态精简**：10 个盛宴方块由多模型切换迁移为单模型 `bone_visibility`，精简 permutation 数量并移除冗余旧模型 `chaoshan_seafood_porridge.geo.json`。
+
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

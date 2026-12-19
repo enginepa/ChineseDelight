@@ -2,7 +2,7 @@
 
 面向《我的世界》基岩版（Minecraft: Bedrock Edition `1.26.0+`）的 **农夫乐事（Farmer's Delight）** 中式美食扩展附属。
 
-- **当前版本**：`v0.2.0`
+- **当前版本**：`v0.3.0`
 - **适用版本**：Minecraft Bedrock Edition `1.26.0+`
 - **必需前置**：Farmer's Delight（农夫乐事基岩版）`V5.0.5+`
 - **作者**：`Engine`
@@ -37,6 +37,16 @@
 - **海鲜水产**：蟹农乐事（Crabber's Delight）、海洋乐事（Ocean's Delight）、海之乐事（Oceanic Delight）
 - **蔬果油醋**：饺子乐事（Dumplings Delight）、乡村乐事（Rustic Delight）、玉米乐事（Corn Delight）、凤梨乐事（Pineapple Delight）
 - **酒水茶饮**：饮酒作乐（Brewin' and Chewin'）、茶韵（Tea Aroma）
+
+## 百科文档（Wiki）
+
+完整玩法手册与全量菜品增益表见仓库内 Wiki 目录：
+
+- [Wiki 首页](docs/Home.md)
+- [中式农作物与基础调味](docs/Crops-and-Ingredients.md)
+- [三大中式厨具指南（铁炒锅 / 竹蒸笼 / 双态火锅）](docs/Cookware-Guide.md)
+- [全量菜品、3D 盛宴与双轨增益表](docs/Dishes-and-Feasts.md)
+- [可选附属软联动一览（9 款乐事附属）](docs/Addon-Compatibility.md)
 
 ## 安装与加载顺序
 
