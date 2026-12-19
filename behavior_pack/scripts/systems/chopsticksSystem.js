@@ -150,8 +150,8 @@ export function makeRawChopsticks(meatId, label, nutrition) {
     stack.setDynamicProperty("cd:meat_id", meatId || "chinesedelight:raw_beef_slice");
     stack.setDynamicProperty("cd:meat_label", finalLabel);
     stack.setDynamicProperty("cd:nutrition", finalNutrition);
-    stack.nameTag = `§r§f夹着${finalLabel}的竹筷`;
-    stack.setLore(["§7状态：生食", "§e右键沸腾火锅 → 涮熟"]);
+    stack.nameTag = `§r§f竹筷（生${finalLabel}）`;
+    stack.setLore(["§7生食"]);
     return stack;
 }
 
@@ -172,17 +172,14 @@ export function makeCookedChopsticks({ meatId, label, nutrition, brothId, oldBro
     stack.setDynamicProperty("cd:old_broth", finalOld);
     stack.setDynamicProperty("cd:dip_id", finalDip);
 
-    const brothName = BROTH_META_BY_ID[finalBroth]?.label ?? "火锅";
+    const brothName = BROTH_META_BY_ID[finalBroth]?.label ?? "清汤";
     const dipName = DIP_SHORT_LABELS[finalDip] || "";
     stack.nameTag = dipName
-        ? `§r§6夹着${finalLabel}的竹筷 §e[${dipName}]`
-        : `§r§e夹着热${finalLabel}的竹筷`;
+        ? `§r§e竹筷（熟${finalLabel}·${dipName}）`
+        : `§r§f竹筷（熟${finalLabel}）`;
 
-    const lore = [
-        `§a汤底：${brothName}${finalOld ? " §6(浓汤老底+1)" : ""}`,
-        dipName ? `§6蘸料：${dipName}` : "§7未蘸料（右键桌面蘸料碟蘸酱）",
-        "§f长按右键食用 · 右键队友投喂"
-    ];
+    const lore = [`§7${brothName}${finalOld ? " · 浓汤老底" : ""}`];
+    if (dipName) lore.push(`§6蘸料：${dipName}`);
     stack.setLore(lore);
     return stack;
 }
@@ -206,19 +203,19 @@ export function applyDippingBonusById(player, dipKey) {
         if (dipKey === "sesame") {
             player.addEffect("resistance", 300, { amplifier: 0, showParticles: false });
             player.addEffect("saturation", 20, { amplifier: 0, showParticles: false });
-            return "§6[蘸麻酱] 醇厚抗性！";
+            return "§6麻酱 · 抗性提升";
         }
         if (dipKey === "oil") {
             try { player.removeEffect("nausea"); } catch {}
             try { player.removeEffect("slowness"); } catch {}
             try { player.removeEffect("mining_fatigue"); } catch {}
             player.addEffect("speed", 240, { amplifier: 0, showParticles: false });
-            return "§a[蘸油碟] 解腻提速！";
+            return "§a油碟 · 速度提升";
         }
         if (dipKey === "chili") {
             player.addEffect("strength", 200, { amplifier: 0, showParticles: false });
             player.addEffect("haste", 200, { amplifier: 0, showParticles: false });
-            return "§c[蘸干碟] 暴烈提神！";
+            return "§c干碟 · 力量与急迫";
         }
     } catch {
         // 忽略蘸料效果异常
@@ -326,7 +323,7 @@ export function handleShabuPlateInteract(event) {
     // 1. 手持同种生肉：加菜（最多 8 片）
     if (heldId === meatInfo.itemId) {
         if (state.count >= SHABU_PLATE_MAX_SLICES) {
-            showActionBar(player, `§e肉盘已满（${SHABU_PLATE_MAX_SLICES}/${SHABU_PLATE_MAX_SLICES}），持竹筷右键夹取涮锅`);
+            showActionBar(player, `§7肉盘已满（${SHABU_PLATE_MAX_SLICES}/${SHABU_PLATE_MAX_SLICES}）`);
             return;
         }
         state.count += 1;
@@ -334,7 +331,7 @@ export function handleShabuPlateInteract(event) {
         setBlockStateSafe(block, SERVINGS_STATE, slicesToServings(state.count));
         consumeMainhand(player);
         playBlockSound(block, "random.pop", 1.15);
-        showActionBar(player, `§a已加菜：${meatInfo.label}（${state.count}/${SHABU_PLATE_MAX_SLICES}）`);
+        showActionBar(player, `§f${meatInfo.label}（${state.count}/${SHABU_PLATE_MAX_SLICES}）`);
         return;
     }
 
@@ -347,26 +344,20 @@ export function handleShabuPlateInteract(event) {
         if (state.count <= 0) {
             block.setType("minecraft:air");
             deleteBlockState(stateKey);
-            showActionBar(player, `§a已夹起最后一片${meatInfo.label} → 右键沸腾火锅涮熟`);
+            showActionBar(player, `§f夹起：${meatInfo.label}`);
         } else {
             saveBlockState(stateKey, state);
             setBlockStateSafe(block, SERVINGS_STATE, slicesToServings(state.count));
-            showActionBar(player, `§a已夹起${meatInfo.label}（盘中剩 ${state.count} 片）→ 右键沸腾火锅涮熟`);
+            showActionBar(player, `§f夹起：${meatInfo.label}（剩 ${state.count}）`);
         }
         return;
     }
 
-    if (heldId === CHOPSTICKS_RAW) {
-        showActionBar(player, "§e筷子上已经夹着生食了，去右键沸腾火锅涮熟吧！");
+    if (heldId === CHOPSTICKS_RAW || heldId === CHOPSTICKS_COOKED) {
         return;
     }
 
-    if (heldId === CHOPSTICKS_COOKED) {
-        showActionBar(player, "§e筷子上夹着热熟食，右键蘸料碟或长按右键直接吃！");
-        return;
-    }
-
-    showActionBar(player, `§e生菜盘：${meatInfo.label} ×${state.count}/${SHABU_PLATE_MAX_SLICES}｜持竹筷右键夹取，持同种食材右键加菜`);
+    showActionBar(player, `§7${meatInfo.label}（${state.count}/${SHABU_PLATE_MAX_SLICES}）`);
 }
 
 /** 处理桌面蘸料碟方块交互（熟食竹筷蘸酱，每碟 16 次） */
@@ -390,7 +381,6 @@ export function handleDippingBowlInteract(event) {
     if (heldId === CHOPSTICKS_COOKED) {
         const data = readChopsticksData(held);
         if (data.dipId === meta.key) {
-            showActionBar(player, `§e已经蘸过${meta.label}了，长按右键直接开吃！`);
             return;
         }
         const dippedStick = makeCookedChopsticks({
@@ -405,19 +395,19 @@ export function handleDippingBowlInteract(event) {
         const res = consumeDipBowlBlockOnce(block, meta);
         playBlockSound(block, "random.splash", 1.4);
         if (res.depleted) {
-            showActionBar(player, `§6已蘸${meta.label}！蘸料见底已返还空碗，长按右键开吃`);
+            showActionBar(player, `§6已蘸${meta.shortLabel}（蘸料已空）`);
         } else {
-            showActionBar(player, `§6已蘸${meta.label}（剩余 ${res.usesLeft}/${DIP_MAX_USES} 次）→ 长按右键开吃`);
+            showActionBar(player, `§6已蘸${meta.shortLabel}（${res.usesLeft}/${DIP_MAX_USES}）`);
         }
         return;
     }
 
     if (heldId === CHOPSTICKS_RAW) {
-        showActionBar(player, "§e生食还没涮熟呢！先右键沸腾火锅涮熟再蘸料");
+        showActionBar(player, "§7需先涮熟");
         return;
     }
 
-    showActionBar(player, `§e${meta.label}（剩余 ${state.usesLeft}/${DIP_MAX_USES} 次）｜持熟食竹筷右键蘸酱`);
+    showActionBar(player, `§7${meta.label}（${state.usesLeft}/${DIP_MAX_USES}）`);
 }
 
 /** 潜行右键摆生肉盘；右键桌面摆蘸料碟 */
@@ -450,7 +440,7 @@ function handleTablewarePlacement(event) {
                 saveBlockState(stateKey, { meatType: meatInfo.type, count: 1 });
                 consumeMainhand(player);
                 playBlockSound(target, "use.wood", 1.1);
-                showActionBar(player, `§a已摆盘：${meatInfo.label}（1/${SHABU_PLATE_MAX_SLICES}）｜右键继续加菜，竹筷夹取`);
+                showActionBar(player, `§f摆盘：${meatInfo.label}（1/${SHABU_PLATE_MAX_SLICES}）`);
             } catch (err) {
                 console.warn(`[ChineseDelight] place shabu plate failed: ${err}`);
             }
@@ -478,7 +468,7 @@ function handleTablewarePlacement(event) {
                 saveBlockState(stateKey, { usesLeft: DIP_MAX_USES });
                 consumeMainhand(player);
                 playBlockSound(target, "use.stone", 1.2);
-                showActionBar(player, `§a已摆上${meta?.label ?? "蘸料碟"}（可蘸 ${DIP_MAX_USES} 次）`);
+                showActionBar(player, `§f已摆放${meta?.label ?? "蘸料碟"}`);
             } catch (err) {
                 console.warn(`[ChineseDelight] place dipping bowl failed: ${err}`);
             }
@@ -534,9 +524,16 @@ function handleCookedChopsticksEat(event) {
     if (brothMeta) applyFoodBuffs(player, brothMeta);
     const dipTag = data.dipId ? applyDippingBonusById(player, data.dipId) : null;
 
-    const oldTag = data.oldBroth ? " §6(浓汤老底+1)" : "";
-    const dipSuffix = dipTag ? ` ${dipTag}` : "";
-    showActionBar(player, `§a真香！吃了${data.meatLabel}（${brothMeta?.label ?? "火锅"}）${oldTag}${dipSuffix}`);
+    // 创造模式 using_converts_to 不会消耗物品，手动还原为空竹筷避免手感卡死
+    if (isCreative(player)) {
+        replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
+    }
+
+    if (dipTag) {
+        showActionBar(player, dipTag);
+    } else if (data.oldBroth) {
+        showActionBar(player, "§6浓汤老底 +1");
+    }
 }
 
 /** 持夹熟食竹筷右键队友：直接投喂队友并还原为空竹筷 */
@@ -559,13 +556,34 @@ function handleCookedChopsticksFeed(event) {
     try { target.dimension.playSound("random.eat", target.location, { volume: 0.9, pitch: 1.1 }); } catch {}
 
     const dipSuffix = dipTag ? ` ${dipTag}` : "";
-    showActionBar(target, `§a队友喂了你一口热腾腾的${data.meatLabel}${dipSuffix}`);
-    showActionBar(player, `§a已用筷子投喂 ${target.name}：${data.meatLabel}${dipSuffix}`);
+    showActionBar(target, `§f${player.name} 投喂了${data.meatLabel}${dipSuffix}`);
+    showActionBar(player, `§f已投喂 ${target.name}：${data.meatLabel}`);
+}
+
+/** 兼容创造模式中键复制（Pick Block）直接放置生肉盘或蘸料碟，自动补齐状态防止空壳 */
+function handleDirectTablewarePlace(event) {
+    const block = event.block;
+    if (!block) return;
+    if (block.typeId === SHABU_PLATE_BLOCK) {
+        const stateKey = makeBlockKey("shabu_plate", block);
+        const meatType = block.permutation.getState(MEAT_TYPE_STATE) ?? 0;
+        const servings = block.permutation.getState(SERVINGS_STATE) ?? 1;
+        saveBlockState(stateKey, { meatType, count: Math.min(SHABU_PLATE_MAX_SLICES, Math.max(1, servings * 2 - 1)) });
+        return;
+    }
+    if (DIP_BLOCK_TO_META.has(block.typeId)) {
+        const stateKey = makeBlockKey("dip_bowl", block);
+        setBlockStateSafe(block, DIP_LEVEL_STATE, 3);
+        saveBlockState(stateKey, { usesLeft: DIP_MAX_USES });
+    }
 }
 
 export function initChopsticksSystem() {
     world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
         try { handleTablewarePlacement(ev); } catch (err) { console.warn(`[ChineseDelight] tableware placement error: ${err}`); }
+    });
+    world.afterEvents.playerPlaceBlock.subscribe((ev) => {
+        try { handleDirectTablewarePlace(ev); } catch (err) { console.warn(`[ChineseDelight] direct tableware place error: ${err}`); }
     });
     world.afterEvents.playerBreakBlock.subscribe((ev) => {
         try { handleTablewareBreak(ev); } catch (err) { console.warn(`[ChineseDelight] tableware break error: ${err}`); }

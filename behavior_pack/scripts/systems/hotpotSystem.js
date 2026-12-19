@@ -93,6 +93,23 @@ function syncHotpotVisuals(block, state, boiling) {
     const primaryBroth = state.leftBroth || state.rightBroth;
     const visualIdx = primaryBroth ? (BROTH_VISUAL_INDEX[primaryBroth] ?? 1) : 0;
     setBlockStateSafe(block, BROTH_VISUAL_STATE, visualIdx);
+
+    // 2x2 四象限大锅：同步所有 4 格的汤底、沸腾与鸳鸯状态
+    const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+    if (scale === 2) {
+        const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
+        const dim = block.dimension;
+        const { x, y, z } = block.location;
+        for (const [dx, dz] of [[1, 0], [0, 1], [1, 1]]) {
+            try {
+                const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
+                if (!nb || nb.typeId !== block.typeId) continue;
+                setBlockStateSafe(nb, BOILING_STATE, boiling);
+                setBlockStateSafe(nb, BROTH_VISUAL_STATE, visualIdx);
+                setBlockStateSafe(nb, DIVIDED_STATE, divided);
+            } catch {}
+        }
+    }
 }
 
 function hasAnyBroth(state) {
@@ -156,7 +173,7 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
         }
     }
 
-    // 其次检测 2x2
+    // 其次检测 2x2（四象限零漂移：NW=2, NE=4, SW=5, SE=6）
     for (let ox = cx - 2; ox <= cx + 1; ox++) {
         for (let oz = cz - 2; oz <= cz + 1; oz++) {
             if (!isSquareFull(dim, ox, y, oz, 2, typeId)) continue;
@@ -167,13 +184,19 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
                 }
             }
             if (overlap) continue;
+            const quadMap = [[2, 5], [4, 6]]; // quadMap[dx][dz]: (0,0)=2(NW), (1,0)=4(NE), (0,1)=5(SW), (1,1)=6(SE)
             for (let dx = 0; dx < 2; dx++) {
                 for (let dz = 0; dz < 2; dz++) {
                     const bx = ox + dx, bz = oz + dz;
                     assigned.add(keyOf(bx, bz));
                     const b = dim.getBlock({ x: bx, y, z: bz });
-                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, (dx === 0 && dz === 0) ? 2 : 0);
+                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, quadMap[dx][dz]);
                 }
+            }
+            const master = dim.getBlock({ x: ox, y, z: oz });
+            if (master) {
+                const st = loadBlockState(makeBlockKey("hotpot", master), defaultHotpotState);
+                syncHotpotVisuals(master, st, hasClusterHeatSource(master) && hasAnyBroth(st));
             }
         }
     }
@@ -186,13 +209,23 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
     }
 }
 
-/** 若玩家点击的是合并从格 (pot_scale == 0)，自动路由到所属主锅方块 */
+/** 若玩家点击的是合并从格（2x2 的 NE/SW/SE 象限或 3x3 外圈从格），自动路由到所属主锅方块 */
 function resolveMasterHotpot(block) {
     try {
         const scale = block.permutation.getState(POT_SCALE_STATE);
-        if (scale > 0) return block;
         const dim = block.dimension;
         const { x, y, z } = block.location;
+        if (scale === 4) {
+            const m = dim.getBlock({ x: x - 1, y, z });
+            if (m && m.typeId === block.typeId) return m;
+        } else if (scale === 5) {
+            const m = dim.getBlock({ x, y, z: z - 1 });
+            if (m && m.typeId === block.typeId) return m;
+        } else if (scale === 6) {
+            const m = dim.getBlock({ x: x - 1, y, z: z - 1 });
+            if (m && m.typeId === block.typeId) return m;
+        }
+        if (scale > 0) return block;
         for (let dx = -1; dx <= 1; dx++) {
             for (let dz = -1; dz <= 1; dz++) {
                 if (dx === 0 && dz === 0) continue;
@@ -321,8 +354,9 @@ function handleHotpotInteract(event) {
         if (!nextDivided) state.rightBroth = null;
         saveBlockState(stateKey, state);
         registerTrackedBlock(HOTPOT_INDEX_KEY, block);
+        syncHotpotVisuals(block, state, hasHeat && hasAnyBroth(state));
         playBlockSound(block, "random.anvil_land", 1.5);
-        showActionBar(player, nextDivided ? "§a已切换为鸳鸯锅（可分别注入左右双汤底）" : "§e已切换为单锅模式");
+        showActionBar(player, nextDivided ? "§e切换为鸳鸯锅" : "§e切换为单锅");
         return;
     }
 
@@ -342,14 +376,14 @@ function handleHotpotInteract(event) {
         registerTrackedBlock(HOTPOT_INDEX_KEY, block);
         syncHotpotVisuals(block, state, hasHeat);
         playBlockSound(block, "bucket.empty_water", 1.1);
-        showActionBar(player, `§a已注入 ${broth.label}`);
+        showActionBar(player, `§f已注入${broth.label}`);
         return;
     }
 
-    // 3A. 持“夹生食竹筷”右键沸腾火锅：七上八下涮熟 → 转为“夹熟食竹筷”
+    // 3A. 持“夹生食竹筷”右键沸腾火锅：涮熟 → 转为“夹熟食竹筷”
     if (heldId === CHOPSTICKS_RAW) {
         if (!boiling) {
-            showActionBar(player, "§c锅还没沸腾！请先注入汤底并点旺下方热源再涮");
+            showActionBar(player, "§7需先注入汤底并加热");
             return;
         }
         const data = readChopsticksData(event.itemStack);
@@ -375,18 +409,16 @@ function handleHotpotInteract(event) {
             const c = block.center();
             block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
         } catch {}
-        const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
-        showActionBar(player, `§a七上八下涮熟：${data.meatLabel}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
+        showActionBar(player, `§f已涮熟：${data.meatLabel}（${brothLabel(brothId)}）`);
         return;
     }
 
-    // 3B. 持“夹熟食竹筷”再点火锅：提示去蘸料或开吃
+    // 3B. 持“夹熟食竹筷”再点火锅
     if (heldId === CHOPSTICKS_COOKED) {
-        showActionBar(player, "§e筷子上已夹着热熟食！右键桌面蘸料碟蘸酱，或长按右键直接吃");
         return;
     }
 
-    // 3C. 持空竹筷捞食 / 兜底从背包夹肉卷现涮（统一转为夹熟食竹筷，便于继续蘸料或直接吃）
+    // 3C. 持空竹筷捞食 / 兜底从背包夹肉卷现涮
     if (heldId === CHOPSTICKS_ID) {
         if (!state.items || state.items.length === 0) {
             if (boiling) {
@@ -411,12 +443,11 @@ function handleHotpotInteract(event) {
                         const c = block.center();
                         block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
                     } catch {}
-                    const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
-                    showActionBar(player, `§a现涮捞起：${meta.label}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
+                    showActionBar(player, `§f已涮熟：${meta.label}（${brothLabel(brothId)}）`);
                     return;
                 }
             }
-            showActionBar(player, "§7锅里还没有涮菜：可先从桌面生肉盘用竹筷夹肉，或直接右键下菜");
+            showActionBar(player, "§7锅内暂无食材");
             return;
         }
 
@@ -433,10 +464,9 @@ function handleHotpotInteract(event) {
             playBlockSound(block, "random.eat", 0.8);
             if (Math.random() < 0.5) {
                 try { player.addEffect("nausea", 100, { amplifier: 0, showParticles: true }); } catch {}
-                showActionBar(player, "§c锅底已熄火！强行吃冷锅菜引起反胃，请重新生火");
+                showActionBar(player, "§c锅底已凉");
             } else {
                 feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
-                showActionBar(player, "§e冷锅勉强吃下，建议重新点旺锅底热源");
             }
             return;
         }
@@ -447,14 +477,14 @@ function handleHotpotInteract(event) {
                 player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
                 player.addEffect("blindness", 100, { amplifier: 0, showParticles: false });
             } catch {}
-            showActionBar(player, "§d菌子还没煮熟就捞！眼前开始出现小人了……");
+            showActionBar(player, "§d菌子尚未煮熟");
             return;
         }
 
         if (!cooked) {
             playBlockSound(block, "random.eat", 1.0);
             feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
-            showActionBar(player, `§e捞出半熟的 ${picked.label}（再涮一会儿更香）`);
+            showActionBar(player, `§e半熟：${picked.label}`);
             return;
         }
 
@@ -469,8 +499,7 @@ function handleHotpotInteract(event) {
         });
         replaceMainhandChopsticks(player, cookedStick);
         playBlockSound(block, "random.splash", 1.3);
-        const oldHint = oldBroth ? " §6(浓汤老底+1)" : "";
-        showActionBar(player, `§a捞起热腾腾的 ${picked.label}（${brothLabel(brothId)}）${oldHint} → 右键蘸料碟或长按右键开吃`);
+        showActionBar(player, `§f捞起：${picked.label}（${brothLabel(brothId)}）`);
         return;
     }
 
@@ -554,7 +583,7 @@ function tickHotpotBubbles() {
         if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) continue;
 
         const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
-        if (scale === 0) continue;
+        if (scale === 0 || scale >= 4) continue;
 
         const stateKey = makeBlockKey("hotpot", block);
         const state = loadBlockState(stateKey, defaultHotpotState);
@@ -618,7 +647,19 @@ export function initHotpotSystem() {
         const dim = ev.block.dimension;
         const loc = { ...ev.block.location };
         const typeId = ev.block.typeId;
-        system.run(() => refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId));
+        system.run(() => {
+            try {
+                const placed = dim.getBlock(loc);
+                if (placed && placed.typeId === typeId) {
+                    // 防止创造模式中键复制（带状态 NBT）导致新放的空锅残留汤底/沸腾/隐形状态
+                    setBlockStateSafe(placed, BOILING_STATE, false);
+                    setBlockStateSafe(placed, BROTH_VISUAL_STATE, 0);
+                    setBlockStateSafe(placed, DIVIDED_STATE, false);
+                    setBlockStateSafe(placed, POT_SCALE_STATE, 1);
+                }
+            } catch {}
+            refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId);
+        });
     });
     world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
         try { handleHotpotInteract(ev); } catch (err) { console.warn(`[ChineseDelight] hotpot interact error: ${err}`); }
