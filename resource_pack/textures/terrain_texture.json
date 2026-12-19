@@ -153,6 +153,12 @@
     },
     "plated_dish_vessel": {
       "textures": "textures/blocks/chinesedelight/plated_dish_vessel"
+    },
+    "hearth_table_center": {
+      "textures": "textures/blocks/chinesedelight/hearth_table_center"
+    },
+    "hearth_table_edge": {
+      "textures": "textures/blocks/chinesedelight/hearth_table_edge"
     }
   }
 }

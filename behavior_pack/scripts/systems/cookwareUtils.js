@@ -12,7 +12,8 @@ const HEAT_BLOCK_IDS = new Set([
     "minecraft:lit_furnace",
     "minecraft:lit_smoker",
     "minecraft:lit_blast_furnace",
-    "farmersdelight:stove"
+    "farmersdelight:stove",
+    "chinesedelight:hearth_table_center"
 ]);
 
 /** 常见导热方块 ID（其下方再有一格热源时视为有热源） */
