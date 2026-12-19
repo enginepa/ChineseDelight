@@ -24,6 +24,11 @@
         "textures": {
           "default": "chinesedelight:chili_seeds"
         }
+      },
+      "minecraft:tags": {
+        "tags": [
+          "farmersdelight:is_fertilizer.35"
+        ]
       }
     }
   }

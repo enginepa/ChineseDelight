@@ -34,6 +34,12 @@
       "minecraft:use_modifiers": {
         "movement_modifier": 0.4,
         "use_duration": 1.6
+      },
+      "minecraft:tags": {
+        "tags": [
+          "farmersdelight:vegetable",
+          "farmersdelight:is_fertilizer.35"
+        ]
       }
     }
   }

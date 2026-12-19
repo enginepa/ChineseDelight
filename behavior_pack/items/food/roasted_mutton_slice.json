@@ -24,6 +24,13 @@
       "minecraft:use_modifiers": {
         "movement_modifier": 0.55,
         "use_duration": 0.8
+      },
+      "minecraft:tags": {
+        "tags": [
+          "farmersdelight:is_cooked_mutton",
+          "minecraft:is_cooked",
+          "farmersdelight:is_food"
+        ]
       }
     }
   }

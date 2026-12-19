@@ -24,6 +24,11 @@
       "minecraft:use_modifiers": {
         "movement_modifier": 0.45,
         "use_duration": 1.2
+      },
+      "minecraft:tags": {
+        "tags": [
+          "farmersdelight:is_food"
+        ]
       }
     }
   }

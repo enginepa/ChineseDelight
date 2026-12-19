@@ -26,7 +26,12 @@
         "movement_modifier": 0.45,
         "use_duration": 1.2
       },
-      "farmersdelight:remainder": "minecraft:glass_bottle"
+      "farmersdelight:remainder": "minecraft:glass_bottle",
+      "minecraft:tags": {
+        "tags": [
+          "farmersdelight:is_food"
+        ]
+      }
     }
   }
 }
