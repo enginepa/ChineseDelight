@@ -344,6 +344,7 @@ for (const [key, entry] of Object.entries(terrainData)) {
     }
 }
 
+const geoBoundsById = new Map();
 for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(".geo.json"))) {
     const rel = path.relative(rootDir, geoFile);
     const geoJson = parsedJson.get(geoFile);
@@ -352,8 +353,16 @@ for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(
         if (d.texture_width !== d.texture_height || !isPow2(d.texture_width)) {
             errors.push(`${rel}: texture_width/texture_height must be square power-of-2, got ${d.texture_width}x${d.texture_height}`);
         }
+        const min = [Infinity, Infinity, Infinity];
+        const max = [-Infinity, -Infinity, -Infinity];
         for (const bone of g?.bones ?? []) {
             for (const cube of bone?.cubes ?? []) {
+                if (Array.isArray(cube?.origin) && Array.isArray(cube?.size)) {
+                    for (let a = 0; a < 3; a++) {
+                        min[a] = Math.min(min[a], cube.origin[a]);
+                        max[a] = Math.max(max[a], cube.origin[a] + cube.size[a]);
+                    }
+                }
                 if (cube?.uv && !Array.isArray(cube.uv)) {
                     for (const [face, fv] of Object.entries(cube.uv)) {
                         const uv = fv?.uv;
@@ -371,14 +380,45 @@ for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(
                 }
             }
         }
+        if (d.identifier && Number.isFinite(min[0])) {
+            geoBoundsById.set(d.identifier, { min, max });
+        }
     }
 }
 
 for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json"))) {
     const rel = path.relative(rootDir, bpFile).replace(/\\/g, "/");
-    if (rel.includes("/crops/")) continue;
     const j = parsedJson.get(bpFile);
-    const dp = j?.["minecraft:block"]?.components?.["minecraft:destruction_particles"];
+    const blk = j?.["minecraft:block"];
+    const baseGeo = blk?.components?.["minecraft:geometry"];
+    const baseGeoId = typeof baseGeo === "string" ? baseGeo : baseGeo?.identifier;
+    const checkTransformBounds = (geoId, transform, label) => {
+        const gb = geoId ? geoBoundsById.get(geoId) : null;
+        if (!gb) return;
+        const sc = transform?.scale ?? [1, 1, 1];
+        const tr = (transform?.translation ?? [0, 0, 0]).map((v) => v * 16);
+        const tmin = [0, 1, 2].map((a) => gb.min[a] * sc[a] + tr[a]);
+        const tmax = [0, 1, 2].map((a) => gb.max[a] * sc[a] + tr[a]);
+        const span = [0, 1, 2].map((a) => tmax[a] - tmin[a]);
+        if (
+            span.some((s) => s > 30.001) ||
+            tmin[0] < -15.001 || tmax[0] > 15.001 ||
+            tmin[2] < -15.001 || tmax[2] > 15.001 ||
+            tmin[1] < -7.001 || tmax[1] > 23.001
+        ) {
+            errors.push(`${rel} (${label}): transformed geometry exceeds Bedrock 30x30x30 bounds (min=[${tmin.map((v)=>v.toFixed(2))}], max=[${tmax.map((v)=>v.toFixed(2))}])`);
+        }
+    };
+    checkTransformBounds(baseGeoId, blk?.components?.["minecraft:transformation"], "base");
+    for (const perm of blk?.permutations ?? []) {
+        const pg = perm?.components?.["minecraft:geometry"];
+        const pgId = typeof pg === "string" ? pg : (pg?.identifier ?? baseGeoId);
+        if (perm?.components?.["minecraft:transformation"] || pg) {
+            checkTransformBounds(pgId, perm?.components?.["minecraft:transformation"], perm.condition ?? "permutation");
+        }
+    }
+    if (rel.includes("/crops/")) continue;
+    const dp = blk?.components?.["minecraft:destruction_particles"];
     if (!dp?.texture) {
         errors.push(`${rel}: missing minecraft:destruction_particles.texture`);
     } else {
