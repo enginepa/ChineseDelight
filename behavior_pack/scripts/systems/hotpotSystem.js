@@ -8,6 +8,7 @@ import {
     HOTPOT_SHABU_ITEMS
 } from "../data/hotpotRecipes.js";
 import { applyFoodBuffs } from "./buffEngine.js";
+import { applyOffhandDippingBonus } from "./seasoningEffectSystem.js";
 import {
     consumeMainhand,
     deleteBlockState,
@@ -356,7 +357,7 @@ function handleHotpotInteract(event) {
                         const c = block.center();
                         block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
                     } catch {}
-                    const bonusText = oldBonus ? " §6(浓汤老底+1)" : "";
+                    const dipTag = applyOffhandDippingBonus(player); const bonusText = (oldBonus ? " §6(浓汤老底+1)" : "") + (dipTag ? ` ${dipTag}` : "");
                     showActionBar(player, `§a七上八下现涮：${meta.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
                     return;
                 }
@@ -406,7 +407,7 @@ function handleHotpotInteract(event) {
         const oldBonus = (state.shabuCount || 0) >= OLD_BROTH_THRESHOLD ? 1 : 0;
         feedPlayerFromHotpot(player, (picked.nutrition || 5) + oldBonus);
         if (brothMeta) applyFoodBuffs(player, brothMeta);
-        const bonusText = oldBonus ? " §6(浓汤老底+1)" : "";
+        const dipTag = applyOffhandDippingBonus(player); const bonusText = (oldBonus ? " §6(浓汤老底+1)" : "") + (dipTag ? ` ${dipTag}` : "");
         showActionBar(player, `§a捞食热腾腾的 ${picked.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
         return;
     }

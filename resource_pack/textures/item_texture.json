@@ -280,6 +280,21 @@
     },
     "chinesedelight:roasted_fish_slice": {
       "textures": "textures/items/chinesedelight/roasted_fish_slice"
+    },
+    "chinesedelight:dipping_bowl_sesame": {
+      "textures": "textures/items/chinesedelight/dipping_bowl_sesame"
+    },
+    "chinesedelight:dipping_bowl_oil": {
+      "textures": "textures/items/chinesedelight/dipping_bowl_oil"
+    },
+    "chinesedelight:dipping_bowl_chili": {
+      "textures": "textures/items/chinesedelight/dipping_bowl_chili"
+    },
+    "chinesedelight:sesame_bbq_wrap": {
+      "textures": "textures/items/chinesedelight/sesame_bbq_wrap"
+    },
+    "chinesedelight:plum_juice": {
+      "textures": "textures/items/chinesedelight/plum_juice"
     }
   }
 }
