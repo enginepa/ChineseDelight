@@ -231,6 +231,9 @@
     },
     "shabu_plate_tofu": {
       "textures": "textures/blocks/chinesedelight/shabu_plate_tofu"
+    },
+    "steamer_pot": {
+      "textures": "textures/blocks/chinesedelight/steamer_pot"
     }
   }
 }

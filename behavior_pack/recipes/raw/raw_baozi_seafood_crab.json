@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_baozi_seafood_crab_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "item": "crabbersdelight:raw_crab"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "crabbersdelight:raw_crab"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_baozi_seafood",
+      "count": 2
+    }
+  }
+}

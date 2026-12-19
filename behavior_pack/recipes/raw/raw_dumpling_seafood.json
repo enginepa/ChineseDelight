@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_dumpling_seafood_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "item": "minecraft:salmon"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "farmersdelight:wheat_dough"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_dumpling_seafood",
+      "count": 4
+    }
+  }
+}

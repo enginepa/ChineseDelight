@@ -10,7 +10,8 @@
       "states": {
         "chinesedelight:wok_state": [
           "empty",
-          "cooking"
+          "cooking",
+          "tossing"
         ]
       },
       "traits": {
@@ -24,50 +25,74 @@
     },
     "permutations": [
       {
-        "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'north' && query.block_state('chinesedelight:wok_state') != 'tossing'",
         "components": {
           "minecraft:transformation": {
-            "rotation": [
-              0,
-              180,
-              0
-            ]
+            "rotation": [0, 180, 0]
           }
         }
       },
       {
-        "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'south' && query.block_state('chinesedelight:wok_state') != 'tossing'",
         "components": {
           "minecraft:transformation": {
-            "rotation": [
-              0,
-              0,
-              0
-            ]
+            "rotation": [0, 0, 0]
           }
         }
       },
       {
-        "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'west' && query.block_state('chinesedelight:wok_state') != 'tossing'",
         "components": {
           "minecraft:transformation": {
-            "rotation": [
-              0,
-              270,
-              0
-            ]
+            "rotation": [0, 270, 0]
           }
         }
       },
       {
-        "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'east' && query.block_state('chinesedelight:wok_state') != 'tossing'",
         "components": {
           "minecraft:transformation": {
-            "rotation": [
-              0,
-              90,
-              0
-            ]
+            "rotation": [0, 90, 0]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'north' && query.block_state('chinesedelight:wok_state') == 'tossing'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [0, 180, 0],
+            "translation": [0, 0.14, 0],
+            "scale": [1.04, 0.96, 1.04]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'south' && query.block_state('chinesedelight:wok_state') == 'tossing'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [0, 0, 0],
+            "translation": [0, 0.14, 0],
+            "scale": [1.04, 0.96, 1.04]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'west' && query.block_state('chinesedelight:wok_state') == 'tossing'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [0, 270, 0],
+            "translation": [0, 0.14, 0],
+            "scale": [1.04, 0.96, 1.04]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'east' && query.block_state('chinesedelight:wok_state') == 'tossing'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [0, 90, 0],
+            "translation": [0, 0.14, 0],
+            "scale": [1.04, 0.96, 1.04]
           }
         }
       }
@@ -78,7 +103,7 @@
         "identifier": "geometry.chinesedelight_wok",
         "bone_visibility": {
           "wok": true,
-          "food": "query.block_state('chinesedelight:wok_state') == 'cooking'"
+          "food": "query.block_state('chinesedelight:wok_state') != 'empty'"
         }
       },
       "minecraft:material_instances": {
@@ -88,28 +113,12 @@
         }
       },
       "minecraft:collision_box": {
-        "origin": [
-          -7,
-          0,
-          -7
-        ],
-        "size": [
-          14,
-          5,
-          14
-        ]
+        "origin": [-7, 0, -7],
+        "size": [14, 5, 14]
       },
       "minecraft:selection_box": {
-        "origin": [
-          -7,
-          0,
-          -7
-        ],
-        "size": [
-          14,
-          5,
-          14
-        ]
+        "origin": [-7, 0, -7],
+        "size": [14, 5, 14]
       },
       "minecraft:destructible_by_mining": {
         "seconds_to_destroy": 1.2

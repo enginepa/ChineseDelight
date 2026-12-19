@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_dumpling_seafood_clawster_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "item": "crabbersdelight:raw_clawster"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "crabbersdelight:raw_clawster"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_dumpling_seafood",
+      "count": 4
+    }
+  }
+}

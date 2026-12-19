@@ -51,15 +51,44 @@ function matchWokRecipe(items) {
     return null;
 }
 
-function setWokVisualState(block, isCooking) {
+function setWokVisualState(block, targetState) {
     try {
-        const target = isCooking ? "cooking" : "empty";
+        const target = typeof targetState === "boolean" ? (targetState ? "cooking" : "empty") : targetState;
         if (block.permutation.getState(WOK_STATE_PROP) !== target) {
             block.setPermutation(block.permutation.withState(WOK_STATE_PROP, target));
         }
     } catch {
         // 忽略方块状态切换异常
     }
+}
+
+/** 触发铁锅颠勺短时位移动画与锅气火焰粒子（零实体开销） */
+function playWokTossFeedback(block, stirStep) {
+    const dim = block.dimension;
+    const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+    setWokVisualState(block, "tossing");
+    playBlockSound(block, "random.fizz", 1.0 + stirStep * 0.15);
+    playBlockSound(block, "use.copper", 1.3 + stirStep * 0.08);
+    spawnBlockParticle(block, "minecraft:basic_smoke_particle", 0.6);
+    spawnBlockParticle(block, "minecraft:basic_flame_particle", 0.5);
+    try {
+        const c = block.center();
+        dim.spawnParticle("minecraft:basic_flame_particle", { x: c.x + 0.18, y: loc.y + 0.52, z: c.z - 0.14 });
+        dim.spawnParticle("minecraft:basic_smoke_particle", { x: c.x - 0.16, y: loc.y + 0.68, z: c.z + 0.16 });
+    } catch {
+        // 忽略粒子异常
+    }
+    system.runTimeout(() => {
+        try {
+            const cur = dim.getBlock(loc);
+            if (!cur || cur.typeId !== WOK_BLOCK_ID) return;
+            if (cur.permutation.getState(WOK_STATE_PROP) === "tossing") {
+                setWokVisualState(cur, "cooking");
+            }
+        } catch {
+            // 忽略区块卸载异常
+        }
+    }, 4);
 }
 
 function handleWokInteract(event) {
@@ -123,8 +152,7 @@ function handleWokInteract(event) {
             return;
         }
         state.stirs = (state.stirs || 0) + 1;
-        playBlockSound(block, "random.fizz", 1.0 + state.stirs * 0.15);
-        spawnBlockParticle(block, "minecraft:basic_smoke_particle", 0.55);
+        playWokTossFeedback(block, state.stirs);
 
         if (state.stirs >= recipe.stirCount) {
             const bottleCount = (state.items || []).filter(id => BOTTLE_SEASONINGS.has(id)).length;
@@ -136,12 +164,11 @@ function handleWokInteract(event) {
             state.readyContainer = recipe.container;
             state.readyLabel = recipe.label;
             saveBlockState(stateKey, state);
-            setWokVisualState(block, true);
-            spawnBlockParticle(block, "minecraft:campfire_smoke_particle", 0.7);
-            showActionBar(player, `§a爆炒完成！${recipe.label}（${recipe.container ? "持碗出锅" : "空手出锅"}）`);
+            spawnBlockParticle(block, "minecraft:campfire_smoke_particle", 0.75);
+            showActionBar(player, `§a颠勺爆炒完成！${recipe.label}（${recipe.container ? "持碗出锅" : "空手出锅"}）`);
         } else {
             saveBlockState(stateKey, state);
-            showActionBar(player, `§6翻炒中（${state.stirs}/${recipe.stirCount}）· ${recipe.label}`);
+            showActionBar(player, `§6颠勺翻炒中（${state.stirs}/${recipe.stirCount}）· ${recipe.label}`);
         }
         return;
     }

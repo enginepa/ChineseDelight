@@ -2887,5 +2887,59 @@ export const cookingPotRecipes = [
         },
         "time": 260,
         "experience": 1.5
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_dumpling_meat",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_dumpling_meat" }],
+        "result": { "item": "chinesedelight:dumpling_meat", "count": 1, "amount": 1 },
+        "time": 100,
+        "experience": 0.4
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_dumpling_veg",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_dumpling_veg" }],
+        "result": { "item": "chinesedelight:dumpling_veg", "count": 1, "amount": 1 },
+        "time": 100,
+        "experience": 0.4
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_dumpling_sweet",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_dumpling_sweet" }],
+        "result": { "item": "chinesedelight:dumpling_sweet", "count": 1, "amount": 1 },
+        "time": 100,
+        "experience": 0.4
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_dumpling_seafood",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_dumpling_seafood" }],
+        "result": { "item": "chinesedelight:dumpling_seafood", "count": 1, "amount": 1 },
+        "time": 100,
+        "experience": 0.4
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_zongzi_meat",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_zongzi_meat" }],
+        "result": { "item": "chinesedelight:zongzi_meat", "count": 1, "amount": 1 },
+        "time": 140,
+        "experience": 0.5
+    },
+    {
+        "identifer": "chinesedelight:boil_raw_zongzi_veg",
+        "type": "farmersdelight:cooking",
+        "tags": ["cooking_pot"],
+        "ingredients": [{ "item": "chinesedelight:raw_zongzi_veg" }],
+        "result": { "item": "chinesedelight:zongzi_veg", "count": 1, "amount": 1 },
+        "time": 140,
+        "experience": 0.5
     }
 ];

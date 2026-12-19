@@ -4,10 +4,11 @@ import { initPeanutDrops } from "./systems/peanutDrops.js";
 import { initBuffEngine } from "./systems/buffEngine.js";
 import { handlePlatedDishPickup, initTableDisplay } from "./systems/tableDisplay.js";
 import { initWokSystem } from "./systems/wokSystem.js";
-import { handleSteamerInteract, initSteamerSystem } from "./systems/steamerSystem.js";
+import { handleSteamerInteract, handleSteamerPotInteract, initSteamerSystem } from "./systems/steamerSystem.js";
 import { initHotpotSystem } from "./systems/hotpotSystem.js";
 import { initHearthTableSystem } from "./systems/hearthTableSystem.js";
 import { initSeasoningEffectSystem } from "./systems/seasoningEffectSystem.js";
+import { initGuideBookSystem } from "./systems/guideBookSystem.js";
 import {
     DIP_BLOCK_TO_META,
     SHABU_PLATE_BLOCK,
@@ -30,6 +31,8 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
                     handlePlatedDishPickup(synthetic);
                 } else if (block.typeId === "chinesedelight:bamboo_steamer") {
                     handleSteamerInteract(synthetic);
+                } else if (block.typeId === "chinesedelight:steamer_pot") {
+                    handleSteamerPotInteract(synthetic);
                 } else if (block.typeId === SHABU_PLATE_BLOCK) {
                     handleShabuPlateInteract(synthetic);
                 } else if (DIP_BLOCK_TO_META.has(block.typeId)) {
@@ -52,6 +55,7 @@ initHotpotSystem();
 initHearthTableSystem();
 initSeasoningEffectSystem();
 initChopsticksSystem();
+initGuideBookSystem();
 
 /** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

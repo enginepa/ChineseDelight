@@ -1,8 +1,8 @@
 {
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
-  "version": "0.5.1",
-  "active_milestone": "M8",
+  "version": "0.6.0",
+  "active_milestone": "M9",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -107,6 +107,18 @@
         "新增 3D 桌面生肉盘（4 种生涮菜、8 片上限、4 层递减）与 3D 桌面蘸料碟（麻酱/油碟/干碟，16 次蘸取、3 档液面）",
         "实装竹筷三态状态机（空竹筷 → 夹生食竹筷 → 夹熟食竹筷 → 蘸酱 → 食用/联机投喂）与烤肉片附近蘸料碟自动联动",
         "通过 validate、mcbe-lint 校验并打包 dist/ChineseDelight-v0.5.1.mcaddon"
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "v0.6.0 中式蒸锅、8 层叠笼、12 种点心生坯、铁锅颠勺与《中华食谱》",
+      "status": "completed",
+      "tasks": [
+        "新增独立 3D 建模中式蒸锅（水桶一次加水长效产汽、空桶舀水、挖掉水消失、空蒸纯氛围蒸汽）",
+        "竹蒸笼升级 8 层堆叠、仅顶层交互、潜行空手预装搬笼、盖盖统一计时与中途揭盖 2x 耗时冒水蒸气",
+        "新增 12 种 1 步合成生坯（复用农夫乐事面团与联动替代配方），打通生饺子蒸/煮/涮三路与生粽子蒸/煮双路",
+        "实装铁炒锅 4-tick 颠勺抬锅动画与火焰锅气粒子、游戏内《中华食谱》分章图鉴及 MC百科标准 Wiki",
+        "修复 zh_CN.lang 6 处乱码词条，通过 validate 校验并打包 dist/ChineseDelight-v0.6.0.mcaddon"
       ]
     }
   ]

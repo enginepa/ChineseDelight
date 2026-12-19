@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_dumpling_meat_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "farmersdelight:wheat_dough"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_dumpling_meat",
+      "count": 4
+    }
+  }
+}

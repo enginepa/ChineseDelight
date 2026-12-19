@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_steamed_pork_rice_flour_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:bowl"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "tag": "farmersdelight:is_rice"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:porkchop"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_steamed_pork_rice_flour",
+      "count": 1
+    }
+  }
+}

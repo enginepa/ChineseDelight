@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_baozi_veg_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "tag": "farmersdelight:is_cabbage"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "farmersdelight:wheat_dough"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_baozi_veg",
+      "count": 2
+    }
+  }
+}

@@ -301,6 +301,45 @@
     },
     "chinesedelight:chopsticks_cooked": {
       "textures": "textures/items/chinesedelight/chopsticks_cooked"
+    },
+    "chinesedelight:recipe_book": {
+      "textures": "textures/items/chinesedelight/recipe_book"
+    },
+    "chinesedelight:raw_baozi_meat": {
+      "textures": "textures/items/chinesedelight/raw_baozi_meat"
+    },
+    "chinesedelight:raw_baozi_veg": {
+      "textures": "textures/items/chinesedelight/raw_baozi_veg"
+    },
+    "chinesedelight:raw_baozi_sweet": {
+      "textures": "textures/items/chinesedelight/raw_baozi_sweet"
+    },
+    "chinesedelight:raw_baozi_seafood": {
+      "textures": "textures/items/chinesedelight/raw_baozi_seafood"
+    },
+    "chinesedelight:raw_dumpling_meat": {
+      "textures": "textures/items/chinesedelight/raw_dumpling_meat"
+    },
+    "chinesedelight:raw_dumpling_veg": {
+      "textures": "textures/items/chinesedelight/raw_dumpling_veg"
+    },
+    "chinesedelight:raw_dumpling_sweet": {
+      "textures": "textures/items/chinesedelight/raw_dumpling_sweet"
+    },
+    "chinesedelight:raw_dumpling_seafood": {
+      "textures": "textures/items/chinesedelight/raw_dumpling_seafood"
+    },
+    "chinesedelight:raw_siu_mai": {
+      "textures": "textures/items/chinesedelight/raw_siu_mai"
+    },
+    "chinesedelight:raw_zongzi_meat": {
+      "textures": "textures/items/chinesedelight/raw_zongzi_meat"
+    },
+    "chinesedelight:raw_zongzi_veg": {
+      "textures": "textures/items/chinesedelight/raw_zongzi_veg"
+    },
+    "chinesedelight:raw_steamed_pork_rice_flour": {
+      "textures": "textures/items/chinesedelight/raw_steamed_pork_rice_flour"
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:recipe_book"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:book"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "chinesedelight:scallion"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:recipe_book",
+      "count": 1
+    }
+  }
+}

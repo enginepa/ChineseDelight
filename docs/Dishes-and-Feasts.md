@@ -1,135 +1,118 @@
-# 全量菜品、3D 盛宴与饱和增益
+# 全量菜品、3D 盛宴与数值表
 
-[← 返回 Wiki 首页](Home.md)
+[← 返回百科首页](Home.md)
 
-## 10 道独立 3D 多人盛宴
+> **增益说明**：表中的 **舒适（Comfort）** 与 **滋养（Nourishment）** 由中餐乐事脚本引擎提供，映射为原版无粒子饱和持续恢复与实用增益，不刷屏提示。饱食度按 Minecraft 饥饿值单位计（1 点 = 半个鸡腿，20 点 = 满饥饿值）。
 
-所有多人盛宴均在农夫乐事 **厨锅** 中烹制成型，可直接摆放在桌面上，手持 **碗** 右键逐份取食，桌面模型会随剩余份数实时变化：
+## 1. 10 道独立 3D 多人盛宴与月饼礼盒
 
-| 盛宴方块名称 | 取食成品 | 可分份数 | 3D 器皿与菜肴造型 |
-| --- | --- | --- | --- |
-| 北京烤鸭 | 盘装北京烤鸭 | 6 份 | 雕漆描金大托盘 · 整鸭、片皮鸭肉、春饼叠、甜面酱与葱丝黄瓜 |
-| 烤全羊 | 盘装烤全羊 | 6 份 | 雕漆描金大托盘 · 孜然脆皮整羊、四肢带骨、双味蘸料碟与红绸结 |
-| 剁椒鱼头 | 盘装剁椒鱼头 | 4 份 | 青花瓷大圆盘 · 对半大鱼头、红青双色剁椒、蒜蓉与葱花 |
-| 松鼠鳜鱼 | 盘装松鼠鳜鱼 | 4 份 | 青花瓷大圆盘 · 昂首鱼头、高翘鱼尾、花刀鱼瓣、糖醋红汁与青豆松子 |
-| 白切鸡 | 盘装白切鸡 | 4 份 | 青花瓷大圆盘 · 黄皮白肉切块、姜葱蓉蘸料碟与香菜 |
-| 新疆大盘鸡 | 盘装新疆大盘鸡 | 4 份 | 青花瓷大圆盘 · 底层宽拉条皮带面、酱红鸡块、土豆块与青红椒 |
-| 佛跳墙 | 碗装佛跳墙 | 4 份 | 绍兴釉面高身酒坛 · 金汤、鲍鱼、海参、花菇、鹌鹑蛋与荷叶边 |
-| 酸菜鱼 | 盘装酸菜鱼 | 4 份 | 深蓝釉白边大瓷盆 · 金黄酸汤、雪白鱼片、酸菜、干辣椒与金菊瓣 |
-| 云南汽锅鸡 | 碗装云南汽锅鸡 | 4 份 | 建水紫陶汽锅（中空蒸汽嘴）· 清亮鸡汤、鸡块、野菌、红枣与枸杞 |
-| 潮汕海鲜砂锅粥 | 碗装潮汕海鲜砂锅粥 | 4 份 | 广式双耳砂锅 · 绵密白粥、基围虾、红膏蟹钳、花甲与芹菜碎 |
+所有多人盛宴均在农夫乐事 **厨锅** 中烹制成型，可直接摆放在桌面或地面，手持 **碗** 右键逐份取食，3D 模型会随剩余份数实时递减：
 
-此外，**中秋月饼礼盒**（工作台用小麦、鸡蛋、红豆、糖、纸合成）同样拥有独立 3D 模型，放置后可切分出 4 份 **广式甜月饼**。
+| 盛宴方块名称 | 方块 ID | 取食成品 | 可分份数 | 3D 器皿与造型 |
+| --- | --- | --- | --- | --- |
+| **北京烤鸭** | `chinesedelight:peking_duck_block` | 盘装北京烤鸭 | 6 份 | 雕漆描金大托盘 · 整鸭、片皮鸭肉、春饼叠、甜面酱与葱丝黄瓜 |
+| **烤全羊** | `chinesedelight:roast_whole_lamb_block` | 盘装烤全羊 | 6 份 | 雕漆描金大托盘 · 孜然脆皮整羊、四肢带骨、双味蘸料碟与红绸结 |
+| **剁椒鱼头** | `chinesedelight:chopped_chili_fish_head_block` | 盘装剁椒鱼头 | 4 份 | 青花瓷大圆盘 · 对半大鱼头、红青双色剁椒、蒜蓉与葱花 |
+| **松鼠鳜鱼** | `chinesedelight:squirrel_mandarin_fish_block` | 盘装松鼠鳜鱼 | 4 份 | 青花瓷大圆盘 · 昂首鱼头、高翘鱼尾、花刀鱼瓣、糖醋红汁与青豆松子 |
+| **白切鸡** | `chinesedelight:white_cut_chicken_block` | 盘装白切鸡 | 4 份 | 青花瓷大圆盘 · 黄皮白肉切块、姜葱蓉蘸料碟与香菜 |
+| **新疆大盘鸡** | `chinesedelight:xinjiang_big_plate_chicken_block` | 盘装新疆大盘鸡 | 4 份 | 青花瓷大圆盘 · 底层宽拉条皮带面、酱红鸡块、土豆块与青红椒 |
+| **佛跳墙** | `chinesedelight:buddha_jumps_over_the_wall_block` | 碗装佛跳墙 | 4 份 | 绍兴釉面高身酒坛 · 金汤、鲍鱼、海参、花菇、鹌鹑蛋与荷叶边 |
+| **酸菜鱼** | `chinesedelight:sauerkraut_fish_basin_block` | 盘装酸菜鱼 | 4 份 | 深蓝釉白边大瓷盆 · 金黄酸汤、雪白鱼片、酸菜、干辣椒与金菊瓣 |
+| **云南汽锅鸡** | `chinesedelight:steam_pot_chicken_block` | 碗装云南汽锅鸡 | 4 份 | 建水紫陶汽锅（中空蒸汽嘴）· 清亮鸡汤、鸡块、野菌、红枣与枸杞 |
+| **潮汕海鲜砂锅粥** | `chinesedelight:chaoshan_seafood_porridge_block` | 碗装潮汕海鲜砂锅粥 | 4 份 | 广式双耳砂锅 · 绵密白粥、基围虾、红膏蟹钳、花甲与芹菜碎 |
+| **中秋月饼礼盒** | `chinesedelight:mooncake_box_block` | 广式甜月饼 | 4 份 | 工作台（小麦 + 鸡蛋 + 红豆 + 糖 + 纸）合成，放置后可切分出 4 份月饼 |
 
-## 14 道潜行摆桌硬菜
+## 2. 14 道潜行摆桌硬菜
 
-手持以下任意一道碗盘硬菜，**潜行 + 右键** 即可放在桌面以青花瓷盘立体展示，空手再次右键即可收回：
+手持以下任意一道碗盘硬菜，**潜行 + 右键** 即可放在桌面以青花瓷盘立体展示（`chinesedelight:plated_dish_display`），空手再次右键即可收回：
 
-麻婆豆腐、宫保鸡丁、回锅肉、东坡肉、锅包肉、糖醋排骨、辣子鸡、粉蒸肉、臭鳜鱼、三杯鸡、避风塘炒蟹、油焖大虾、广式叉烧、手抓羊肉
+麻婆豆腐、宫保鸡丁、回锅肉、东坡肉、锅包肉、糖醋排骨、辣子鸡、粉蒸肉、臭鳜鱼、三杯鸡、避风塘炒蟹、油焖大虾、广式叉烧、手抓羊肉。
 
-## 全量菜品制作途径与增益（共 73 种）
-
-- **饱和**：食用后施加原版饱和状态效果（无粒子、不刷屏提示），持续恢复并维持饱食度与饱和度。
+## 3. 全量菜品数值与增益总表
 
 ### 中式粥品（7 种）
 
-| 菜品名称 | 获取 / 制作途径 | 食用增益与特殊效果 |
-| --- | --- | --- |
-| 白米粥 | 厨锅 | 饱和 10 秒 |
-| 皮蛋瘦肉粥 | 厨锅 | 饱和 30 秒 |
-| 艇仔粥 | 厨锅 | 饱和 40 秒 |
-| 碗装潮汕海鲜砂锅粥 | 盛宴分装 | 饱和 50 秒 |
-| 腊八粥 | 厨锅 | 饱和 50 秒 |
-| 桂花红豆粥 | 厨锅 | 饱和 30 秒 · 立即回血 +2 |
-| 美龄粥 | 厨锅 | 饱和 40 秒 · 清除中毒、虚弱 |
+| 中文名 | 英文名 | 物品 ID | 饱食度 / 饱和系数 | 制作途径 | 食用增益与特殊效果 |
+| --- | --- | --- | --- | --- | --- |
+| 白米粥 | White Congee | `chinesedelight:white_porridge` | `5` / `0.5` | 厨锅 | 舒适 60 秒（也可直接倒入火锅作毋米粥底） |
+| 皮蛋瘦肉粥 | Century Egg & Pork Congee | `chinesedelight:century_egg_pork_porridge` | `9` / `0.7` | 厨锅 | 舒适 180 秒 |
+| 艇仔粥 | Tingzai Congee | `chinesedelight:tingzai_porridge` | `10` / `0.75` | 厨锅 | 舒适 240 秒 · 快食 `1.0s` |
+| 碗装潮汕海鲜砂锅粥 | Chaoshan Seafood Congee | `chinesedelight:chaoshan_seafood_porridge` | `12` / `0.85` | 盛宴分装 | 舒适 300 秒 + 滋养 120 秒 |
+| 腊八粥 | Laba Porridge | `chinesedelight:laba_porridge` | `11` / `0.9` | 厨锅 | 舒适 300 秒 · 额外饱和 `+4` |
+| 桂花红豆粥 | Osmanthus Red Bean Porridge | `chinesedelight:osmanthus_red_bean_porridge` | `8` / `0.7` | 厨锅 | 舒适 180 秒 · 立即回血 `+2` |
+| 美龄粥 | Meiling Porridge | `chinesedelight:meiling_porridge` | `9` / `0.75` | 厨锅 | 舒适 240 秒 · 清除中毒与虚弱 |
 
 ### 3D 多人盛宴分装（9 种，潮汕海鲜砂锅粥见上方粥品）
 
-| 菜品名称 | 获取 / 制作途径 | 食用增益与特殊效果 |
-| --- | --- | --- |
-| 盘装北京烤鸭 | 盛宴分装 | 饱和 70 秒 |
-| 碗装佛跳墙 | 盛宴分装 | 饱和 80 秒 · 立即回血 +4 |
-| 盘装剁椒鱼头 | 盛宴分装 | 饱和 60 秒 |
-| 盘装松鼠鳜鱼 | 盛宴分装 | 饱和 60 秒 |
-| 盘装新疆大盘鸡 | 盛宴分装 | 饱和 60 秒 |
-| 盘装烤全羊 | 盛宴分装 | 饱和 70 秒 |
-| 盘装白切鸡 | 盛宴分装 / 叠层竹蒸笼 | 饱和 50 秒 |
-| 盘装酸菜鱼 | 盛宴分装 | 饱和 60 秒 |
-| 碗装云南汽锅鸡 | 盛宴分装 | 饱和 60 秒 · 立即回血 +2 |
+| 中文名 | 英文名 | 物品 ID | 饱食度 / 饱和系数 | 制作途径 | 食用增益与特殊效果 |
+| --- | --- | --- | --- | --- | --- |
+| 碗装佛跳墙 | Buddha Jumps Over the Wall | `chinesedelight:buddha_jumps_over_the_wall` | `14` / `0.95` | 盛宴分装 | 滋养 480 秒 + 舒适 360 秒 · 立即回血 `+4` |
+| 盘装烤全羊 | Roast Whole Lamb Serving | `chinesedelight:roast_whole_lamb` | `13` / `0.9` | 盛宴分装 | 滋养 420 秒 + 舒适 240 秒 |
+| 盘装北京烤鸭 | Peking Duck Serving | `chinesedelight:peking_duck` | `12` / `0.85` | 盛宴分装 | 滋养 420 秒 + 舒适 240 秒 |
+| 碗装云南汽锅鸡 | Yunnan Steam Pot Chicken | `chinesedelight:steam_pot_chicken` | `12` / `0.9` | 盛宴分装 | 舒适 360 秒 + 滋养 240 秒 · 立即回血 `+2` |
+| 盘装新疆大盘鸡 | Xinjiang Big Plate Chicken Serving | `chinesedelight:xinjiang_big_plate_chicken` | `12` / `0.85` | 盛宴分装 | 滋养 360 秒 + 舒适 300 秒 |
+| 盘装剁椒鱼头 | Chopped Chili Fish Head Serving | `chinesedelight:chopped_chili_fish_head` | `11` / `0.8` | 盛宴分装 | 滋养 360 秒 + 舒适 240 秒 |
+| 盘装松鼠鳜鱼 | Squirrel-Shaped Mandarin Fish Serving | `chinesedelight:squirrel_mandarin_fish` | `11` / `0.85` | 盛宴分装 | 滋养 360 秒 + 舒适 240 秒 |
+| 盘装酸菜鱼 | Sauerkraut Fish Serving | `chinesedelight:sauerkraut_fish_basin` | `11` / `0.85` | 盛宴分装 | 舒适 360 秒 + 滋养 240 秒 |
+| 盘装白切鸡 | White Cut Chicken Serving | `chinesedelight:white_cut_chicken` | `10` / `0.8` | 盛宴分装 / 叠层竹蒸笼 | 滋养 300 秒 + 舒适 240 秒 |
 
 ### 碗盘硬菜（14 种，均支持潜行摆桌）
 
-| 菜品名称 | 获取 / 制作途径 | 食用增益与特殊效果 |
-| --- | --- | --- |
-| 麻婆豆腐 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 宫保鸡丁 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 回锅肉 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 东坡肉 | 厨锅 | 饱和 50 秒 |
-| 锅包肉 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 糖醋排骨 | 厨锅 | 饱和 40 秒 |
-| 辣子鸡 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 粉蒸肉 | 厨锅 / 叠层竹蒸笼 | 饱和 50 秒 |
-| 臭鳜鱼 | 厨锅 / 叠层竹蒸笼 | 饱和 50 秒 |
-| 三杯鸡 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 避风塘炒蟹 | 厨锅 / 中式铁炒锅 | 饱和 50 秒 |
-| 油焖大虾 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 广式叉烧 | 厨锅 | 饱和 40 秒 |
-| 手抓羊肉 | 厨锅 | 饱和 50 秒 |
+| 中文名 | 英文名 | 物品 ID | 饱食度 / 饱和系数 | 制作途径 | 食用增益 |
+| --- | --- | --- | --- | --- | --- |
+| 手抓羊肉 | Hand-Grabbed Mutton | `chinesedelight:hand_grabbed_mutton` | `13` / `0.9` | 厨锅 | 滋养 300 秒 + 舒适 180 秒 |
+| 东坡肉 | Dongpo Pork | `chinesedelight:dongpo_pork` | `12` / `0.9` | 厨锅 | 滋养 300 秒 + 舒适 120 秒 |
+| 粉蒸肉 | Steamed Pork with Rice Flour | `chinesedelight:steamed_pork_rice_flour` | `12` / `0.85` | 厨锅 / 叠层竹蒸笼 | 滋养 300 秒 + 舒适 120 秒 |
+| 避风塘炒蟹 | Typhoon Shelter Crab | `chinesedelight:typhoon_shelter_crab` | `12` / `0.85` | 厨锅 / 中式铁炒锅 | 滋养 300 秒 |
+| 广式叉烧 | Cantonese Char Siu | `chinesedelight:char_siu` | `12` / `0.85` | 厨锅 | 滋养 240 秒 |
+| 臭鳜鱼 | Stinky Mandarin Fish | `chinesedelight:stinky_mandarin_fish` | `11` / `0.85` | 厨锅 / 叠层竹蒸笼 | 滋养 300 秒 + 舒适 120 秒 |
+| 油焖大虾 | Braised Crayfish | `chinesedelight:braised_crayfish` | `11` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 + 舒适 120 秒 |
+| 三杯鸡 | Three-Cup Chicken | `chinesedelight:three_cup_chicken` | `11` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 + 舒适 120 秒 |
+| 回锅肉 | Twice-Cooked Pork | `chinesedelight:twice_cooked_pork` | `11` / `0.85` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 |
+| 糖醋排骨 | Sweet and Sour Pork Ribs | `chinesedelight:sweet_sour_pork_ribs` | `11` / `0.85` | 厨锅 | 滋养 240 秒 |
+| 锅包肉 | Guo Bao Rou | `chinesedelight:guo_bao_rou` | `11` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 |
+| 麻婆豆腐 | Mapo Tofu | `chinesedelight:mapo_tofu` | `10` / `0.75` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 + 舒适 120 秒 |
+| 辣子鸡 | Chongqing Laziji | `chinesedelight:laziji` | `10` / `0.75` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 + 舒适 120 秒 |
+| 宫保鸡丁 | Kung Pao Chicken | `chinesedelight:kung_pao_chicken` | `10` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 |
 
 ### 主食、面点与节日小吃（22 种）
 
-| 菜品名称 | 获取 / 制作途径 | 食用增益与特殊效果 |
-| --- | --- | --- |
-| 腊汁肉夹馍 | 工作台 | 饱和 30 秒 |
-| 油泼面 | 厨锅 | 饱和 40 秒 |
-| 台湾牛肉面 | 厨锅 | 饱和 50 秒 |
-| 卤肉饭 | 厨锅 | 饱和 30 秒 |
-| 螺蛳粉 | 厨锅 | 饱和 40 秒 |
-| 海蛎煎 | 厨锅 | 饱和 30 秒 |
-| 莲藕排骨汤 | 厨锅 | 饱和 50 秒 · 立即回血 +2 |
-| 广式烧卖 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 狗不理肉包 | 厨锅 / 叠层竹蒸笼 | 饱和 30 秒 |
-| 狗不理素包 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 狗不理甜包 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 狗不理海鲜包 | 厨锅 / 叠层竹蒸笼 | 饱和 30 秒 |
-| 鲜肉饺子 | 厨锅 | 饱和 30 秒 |
-| 素馅饺子 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 甜馅饺子 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 海鲜饺子 | 厨锅 / 叠层竹蒸笼 | 饱和 30 秒 |
-| 鲜肉粽 | 厨锅 / 叠层竹蒸笼 | 饱和 30 秒 |
-| 五谷素粽 | 厨锅 / 叠层竹蒸笼 | 饱和 20 秒 |
-| 豆沙甜粽 | 厨锅 | 饱和 20 秒 |
-| 海鲜粽 | 厨锅 | 饱和 30 秒 |
-| 广式甜月饼 | 中秋月饼礼盒切分 | 饱和 20 秒 |
-| 苏式鲜肉月饼 | 工作台 | 饱和 30 秒 |
+| 中文名 | 英文名 | 物品 ID | 饱食度 / 饱和系数 | 制作途径 | 食用增益与特殊效果 |
+| --- | --- | --- | --- | --- | --- |
+| 台湾牛肉面 | Taiwanese Beef Noodle Soup | `chinesedelight:taiwan_beef_noodles` | `12` / `0.85` | 厨锅 | 舒适 300 秒 + 滋养 180 秒 |
+| 螺蛳粉 | Luosifen | `chinesedelight:luosifen` | `11` / `0.8` | 厨锅 | 舒适 240 秒 + 滋养 180 秒 |
+| 莲藕排骨汤 | Lotus Root & Pork Rib Soup | `chinesedelight:lotus_root_rib_soup` | `10` / `0.8` | 厨锅 | 舒适 300 秒 + 滋养 120 秒 · 立即回血 `+2` |
+| 油泼面 | Oil-Splashed Noodles | `chinesedelight:oil_splashed_noodles` | `10` / `0.75` | 厨锅 | 舒适 240 秒 + 滋养 120 秒 |
+| 卤肉饭 | Braised Pork Rice | `chinesedelight:braised_pork_rice` | `10` / `0.8` | 厨锅 | 滋养 180 秒 + 舒适 120 秒 |
+| 腊汁肉夹馍 | Roujiamo | `chinesedelight:roujiamo` | `9` / `0.7` | 工作台（面包 + 熟猪排 + 酱油 + 大葱） | 滋养 180 秒 |
+| 海蛎煎 | Oyster Omelette | `chinesedelight:oyster_omelette` | `9` / `0.75` | 厨锅 | 滋养 180 秒 |
+| 狗不理肉包 | Meat Goubuli Baozi | `chinesedelight:goubuli_baozi_meat` | `8` / `0.7` | 厨锅 / 叠层竹蒸笼 | 滋养 180 秒 |
+| 狗不理海鲜包 | Seafood Goubuli Baozi | `chinesedelight:goubuli_baozi_seafood` | `8` / `0.75` | 厨锅 / 叠层竹蒸笼 | 滋养 180 秒 |
+| 鲜肉粽 | Meat Zongzi | `chinesedelight:zongzi_meat` | `8` / `0.75` | 厨锅 / 叠层竹蒸笼 | 滋养 180 秒 |
+| 海鲜粽 | Seafood Zongzi | `chinesedelight:zongzi_seafood` | `8` / `0.8` | 厨锅 | 滋养 180 秒 |
+| 狗不理甜包 | Sweet Goubuli Baozi | `chinesedelight:goubuli_baozi_sweet` | `7` / `0.6` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 · 额外饱和 `+2` |
+| 广式烧卖 | Cantonese Siu Mai | `chinesedelight:cantonese_siu_mai` | `7` / `0.65` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 |
+| 鲜肉饺子 | Meat Dumplings | `chinesedelight:dumpling_meat` | `7` / `0.65` | 厨锅 | 滋养 180 秒 |
+| 海鲜饺子 | Seafood Dumplings | `chinesedelight:dumpling_seafood` | `7` / `0.7` | 厨锅 / 叠层竹蒸笼 | 滋养 180 秒 |
+| 苏式鲜肉月饼 | Savory Pork Mooncake | `chinesedelight:mooncake_meat` | `7` / `0.7` | 工作台（小麦 + 鸡蛋 + 熟猪排 + 酱油） | 滋养 180 秒 |
+| 豆沙甜粽 | Sweet Zongzi | `chinesedelight:zongzi_sweet` | `7` / `0.65` | 厨锅 | 滋养 120 秒 · 额外饱和 `+2` |
+| 五谷素粽 | Veggie Zongzi | `chinesedelight:zongzi_veg` | `7` / `0.65` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 + 舒适 60 秒 |
+| 狗不理素包 | Veggie Goubuli Baozi | `chinesedelight:goubuli_baozi_veg` | `6` / `0.6` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 + 舒适 60 秒 |
+| 素馅饺子 | Veggie Dumplings | `chinesedelight:dumpling_veg` | `6` / `0.6` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 + 舒适 60 秒 |
+| 甜馅饺子 | Sweet Dumplings | `chinesedelight:dumpling_sweet` | `6` / `0.55` | 厨锅 / 叠层竹蒸笼 | 滋养 120 秒 · 额外饱和 `+2` |
+| 广式甜月饼 | Sweet Mooncake | `chinesedelight:mooncake_sweet` | `6` / `0.6` | 中秋月饼礼盒切分 | 滋养 120 秒 · 额外饱和 `+2` |
 
-### 海外中餐（8 种）
+### 海外中餐精选（8 种）
 
-| 菜品名称 | 获取 / 制作途径 | 食用增益与特殊效果 |
-| --- | --- | --- |
-| 左宗棠鸡 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 秘鲁炒饭 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 英式脆香鸭卷 | 工作台 | 饱和 30 秒 |
-| 英式椒盐薯条 | 厨锅 / 中式铁炒锅 | 饱和 20 秒 |
-| 澳式蜂蜜鸡 | 厨锅 / 中式铁炒锅 | 饱和 40 秒 |
-| 澳式大号点心 | 厨锅 | 饱和 20 秒 |
-| 韩式炸酱面 | 厨锅 | 饱和 30 秒 |
-| 毛里求斯反扣饭 | 厨锅 | 饱和 40 秒 |
+| 中文名 | 英文名 | 物品 ID | 饱食度 / 饱和系数 | 制作途径 | 食用增益与特殊效果 |
+| --- | --- | --- | --- | --- | --- |
+| 毛里求斯反扣饭 | Bol Renverse | `chinesedelight:bol_renverse` | `11` / `0.85` | 厨锅 | 滋养 240 秒 + 舒适 120 秒 |
+| 左宗棠鸡 | General Tso's Chicken | `chinesedelight:general_tso_chicken` | `11` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 |
+| 韩式炸酱面 | Jajangmyeon | `chinesedelight:jajangmyeon` | `10` / `0.8` | 厨锅 | 滋养 180 秒 + 舒适 120 秒 |
+| 秘鲁炒饭 | Arroz Chaufa | `chinesedelight:arroz_chaufa` | `10` / `0.8` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 |
+| 澳式蜂蜜鸡 | Honey Chicken | `chinesedelight:honey_chicken` | `10` / `0.75` | 厨锅 / 中式铁炒锅 | 滋养 240 秒 · 额外饱和 `+2` |
+| 英式脆香鸭卷 | Crispy Aromatic Duck Wrap | `chinesedelight:crispy_aromatic_duck_wrap` | `9` / `0.75` | 工作台（盘装北京烤鸭 + 大葱 + 小麦，产出 ×2） | 滋养 180 秒 |
+| 澳式大号点心 | Dim Sim | `chinesedelight:dim_sim` | `7` / `0.65` | 厨锅 | 滋养 120 秒 |
+| 英式椒盐薯条 | Salt and Pepper Chips | `chinesedelight:salt_pepper_chips` | `7` / `0.6` | 厨锅 / 中式铁炒锅 | 滋养 120 秒 |
 
-### 饼类、烤肉片、蘸料与调料饮品（13 种）
-
-| 菜品名称 | 获取 / 制作途径 | 食用特点与联动效果 |
-| --- | --- | --- |
-| 麻酱 | 工作台（花生 ×2 + 大豆 + 玻璃瓶） | 可直接食用触发趣味效果，用于合成麻酱烧饼、蘸料碗与卷饼 |
-| 香油 | 工作台（花生 ×3 + 玻璃瓶） | 可直接食用触发趣味效果，用于合成香油蒜泥碟 |
-| 冰镇酸梅汤 | 工作台（甜浆果 + 苹果 + 糖 + 玻璃瓶） | 饮用返还空玻璃瓶，与麻酱/香油及火锅解腻联动 |
-| 麻酱烧饼 | 工作台（小麦 + 麻酱） | 合成返还空玻璃瓶 |
-| 酱香饼 | 工作台 | 香酥主食饼类 |
-| 葱花饼 | 工作台 | 香葱主食饼类，用于合成麻酱烤肉卷饼 |
-| 麻酱烤肉卷饼 | 工作台（烤肥牛片 + 麻酱 + 葱花饼） | 合成返还空玻璃瓶 |
-| 烤肥牛片 | 烧炼 / 厨具 | 食用耗时减半（0.8 秒），可配合副手蘸料碟增味 |
-| 烤羊肉片 | 烧炼 / 厨具 | 食用耗时减半（0.8 秒），可配合副手蘸料碟增味 |
-| 烤鱼片 | 烧炼 / 厨具 | 食用耗时减半（0.8 秒），可配合副手蘸料碟增味 |
-| 麻酱蘸料碗 | 工作台（大葱 + 麻酱 + 碗） | 副手携带与烤肉片/火锅涮食联动，合成返还空玻璃瓶 |
-| 香油蒜泥碟 | 工作台（大葱 + 香油 + 碗） | 副手携带与烤肉片/火锅涮食联动，合成返还空玻璃瓶 |
-| 辣椒干碟 | 工作台 | 副手携带与烤肉片/火锅涮食联动 |
+> **注**：农作物（5 种）、基础调味料与生切片（10 种）、饼类/烤肉片/饮品（8 种）及夹熟食竹筷（1 种）的详细数值与配方见 [农作物、调味料与基础食材](Crops-and-Ingredients.md) 与 [厨具、火锅与围炉餐桌指南](Cookware-Guide.md)，全包可食用物品总计 **84 种**。

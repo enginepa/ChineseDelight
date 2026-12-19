@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:raw_siu_mai_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "tag": "farmersdelight:is_dough"
+      },
+      {
+        "tag": "farmersdelight:is_rice"
+      },
+      {
+        "item": "minecraft:porkchop"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "farmersdelight:wheat_dough"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:raw_siu_mai",
+      "count": 2
+    }
+  }
+}
