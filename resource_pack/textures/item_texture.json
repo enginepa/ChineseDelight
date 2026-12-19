@@ -229,6 +229,33 @@
     },
     "chinesedelight:zongzi_veg": {
       "textures": "textures/items/chinesedelight/zongzi_veg"
+    },
+    "chinesedelight:broth_clear": {
+      "textures": "textures/items/chinesedelight/broth_clear"
+    },
+    "chinesedelight:broth_kaili_sour": {
+      "textures": "textures/items/chinesedelight/broth_kaili_sour"
+    },
+    "chinesedelight:broth_sauerkraut_pork": {
+      "textures": "textures/items/chinesedelight/broth_sauerkraut_pork"
+    },
+    "chinesedelight:broth_shunde_porridge": {
+      "textures": "textures/items/chinesedelight/broth_shunde_porridge"
+    },
+    "chinesedelight:broth_spicy_butter": {
+      "textures": "textures/items/chinesedelight/broth_spicy_butter"
+    },
+    "chinesedelight:broth_yunnan_mushroom": {
+      "textures": "textures/items/chinesedelight/broth_yunnan_mushroom"
+    },
+    "chinesedelight:bamboo_chopsticks": {
+      "textures": "textures/items/chinesedelight/bamboo_chopsticks"
+    },
+    "chinesedelight:bamboo_steamer_lid": {
+      "textures": "textures/items/chinesedelight/bamboo_steamer_lid"
+    },
+    "chinesedelight:iron_spatula": {
+      "textures": "textures/items/chinesedelight/iron_spatula"
     }
   }
 }

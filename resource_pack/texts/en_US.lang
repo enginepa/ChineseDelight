@@ -104,3 +104,18 @@ tile.chinesedelight:sauerkraut_fish_basin_block.name=Sauerkraut Fish Basin
 tile.chinesedelight:steam_pot_chicken_block.name=Yunnan Steam Pot Chicken Pot
 tile.chinesedelight:plated_dish_display.name=Plated Dish Display
 tile.chinesedelight:mooncake_box_block.name=Mooncake Gift Box
+
+# M3 Chinese Cookware, Tools & Hotpot Broths
+tile.chinesedelight:wok_block.name=Chinese Iron Wok
+tile.chinesedelight:bamboo_steamer.name=Stackable Bamboo Steamer
+tile.chinesedelight:copper_hotpot.name=Beijing Copper Hotpot
+tile.chinesedelight:iron_hotpot.name=Chongqing Iron Hotpot
+item.chinesedelight:iron_spatula=Iron Wok Spatula
+item.chinesedelight:bamboo_steamer_lid=Bamboo Steamer Lid
+item.chinesedelight:bamboo_chopsticks=Bamboo Chopsticks
+item.chinesedelight:broth_clear=Clear Hotpot Broth
+item.chinesedelight:broth_spicy_butter=Spicy Beef Tallow Broth
+item.chinesedelight:broth_kaili_sour=Kaili Red Sour Broth
+item.chinesedelight:broth_shunde_porridge=Shunde Congee Broth
+item.chinesedelight:broth_yunnan_mushroom=Yunnan Wild Mushroom Broth
+item.chinesedelight:broth_sauerkraut_pork=Northeastern Sauerkraut Pork Broth

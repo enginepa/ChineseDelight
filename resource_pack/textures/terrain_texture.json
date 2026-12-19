@@ -129,6 +129,18 @@
     },
     "xinjiang_big_plate_chicken_block": {
       "textures": "textures/blocks/chinesedelight/xinjiang_big_plate_chicken_block"
+    },
+    "wok_block": {
+      "textures": "textures/blocks/chinesedelight/wok_block"
+    },
+    "bamboo_steamer": {
+      "textures": "textures/blocks/chinesedelight/bamboo_steamer"
+    },
+    "copper_hotpot": {
+      "textures": "textures/blocks/chinesedelight/copper_hotpot"
+    },
+    "iron_hotpot": {
+      "textures": "textures/blocks/chinesedelight/iron_hotpot"
     }
   }
 }

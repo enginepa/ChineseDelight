@@ -104,3 +104,18 @@ tile.chinesedelight:sauerkraut_fish_basin_block.name=酸菜鱼（整盆）
 tile.chinesedelight:steam_pot_chicken_block.name=云南汽锅鸡（整锅）
 tile.chinesedelight:plated_dish_display.name=摆桌菜品
 tile.chinesedelight:mooncake_box_block.name=中秋月饼礼盒
+
+# M3 三大中式功能方块与配套工具、汤底
+tile.chinesedelight:wok_block.name=中式铁炒锅
+tile.chinesedelight:bamboo_steamer.name=叠层竹蒸笼
+tile.chinesedelight:copper_hotpot.name=老北京铜火锅
+tile.chinesedelight:iron_hotpot.name=重庆铸铁火锅
+item.chinesedelight:iron_spatula=铁锅铲
+item.chinesedelight:bamboo_steamer_lid=竹蒸笼盖
+item.chinesedelight:bamboo_chopsticks=竹筷
+item.chinesedelight:broth_clear=清汤火锅底料
+item.chinesedelight:broth_spicy_butter=麻辣牛油火锅底料
+item.chinesedelight:broth_kaili_sour=凯里红酸汤底料
+item.chinesedelight:broth_shunde_porridge=顺德毋米粥底料
+item.chinesedelight:broth_yunnan_mushroom=云南野生菌汤底料
+item.chinesedelight:broth_sauerkraut_pork=东北酸菜白肉底料

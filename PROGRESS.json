@@ -2,7 +2,7 @@
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
   "version": "0.1.0",
-  "active_milestone": "M3",
+  "active_milestone": "M4",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
   "milestones": [
@@ -47,7 +47,7 @@
     {
       "id": "M3",
       "title": "三大中式功能方块（铁炒锅、4层竹蒸笼、双态火锅）",
-      "status": "pending",
+      "status": "completed",
       "tasks": [
         "实现中式铁炒锅与铁锅铲（无 GUI 投料、翻炒 2-3 次、出锅）",
         "实现叠层竹蒸笼与竹盖（4 层上限、加盖提速 2x、actionbar 状态预览）",

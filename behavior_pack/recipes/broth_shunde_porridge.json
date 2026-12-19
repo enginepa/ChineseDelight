@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:broth_shunde_porridge_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:bowl"
+      },
+      {
+        "item": "chinesedelight:white_porridge"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "chinesedelight:white_porridge"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:broth_shunde_porridge",
+      "count": 1
+    }
+  }
+}

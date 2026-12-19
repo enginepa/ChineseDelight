@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "chinesedelight:bamboo_chopsticks_craft"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B ",
+      " B"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bamboo"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:bamboo"
+      }
+    ],
+    "result": {
+      "item": "chinesedelight:bamboo_chopsticks",
+      "count": 2
+    }
+  }
+}
