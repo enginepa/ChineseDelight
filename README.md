@@ -3,10 +3,10 @@
 面向《Minecraft: Bedrock Edition》（1.26.0+）的农夫乐事（`FarmersDelight V5.0.5+`）中华料理附属 Add-On。
 
 - **命名空间**：`chinesedelight`
-- **版本**：`0.1.0`
+- **版本**：`0.2.0`
 - **引擎基线**：`min_engine_version: [1, 26, 0]`、`@minecraft/server: 2.4.0`
 - **作者**：`Engine`
-- **加载顺序**：请在游戏内将本附属的 **行为包与资源包置于 `FarmersDelight V5.0.5+` 主包上方加载**。
+- **加载顺序**：请在游戏内将本附属的 **资源包置于 `FarmersDelight V5.0.5+` 主包上方**（以保证厨锅 UI 菜谱书正常追加显示；行为包加载顺序已通过 11 包 5 组乱序实机验证，任意排序均可正常运行）。
 
 ## 核心内容
 
@@ -60,7 +60,7 @@ ChineseDelight/
 # 全量静态校验（JSON/UUID/脚本语法/配方ID与粒子贴图闭环）
 node tests/validate.mjs
 
-# 产出纯净发行包 dist/ChineseDelight-v0.1.0.mcaddon
+# 产出纯净发行包 dist/ChineseDelight-v0.2.0.mcaddon
 node scripts/pack.mjs
 ```
 

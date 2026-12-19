@@ -63,9 +63,9 @@ export const WOK_RECIPES = [
         id: "chinesedelight:twice_cooked_pork",
         label: "回锅肉（青椒增香版）",
         ingredients: ["#raw_pork", "chinesedelight:chili_oil_sauce", "#bell_pepper", "#scallion"],
-        stirCount: 3,
+        stirCount: 2,
         container: "minecraft:bowl",
-        count: 2
+        count: 1
     },
     {
         id: "chinesedelight:guo_bao_rou",
@@ -79,17 +79,17 @@ export const WOK_RECIPES = [
         id: "chinesedelight:guo_bao_rou",
         label: "锅包肉（菠萝咕咾版）",
         ingredients: ["#raw_pork", "minecraft:wheat", "minecraft:sugar", "#pineapple"],
-        stirCount: 3,
+        stirCount: 2,
         container: "minecraft:bowl",
-        count: 2
+        count: 1
     },
     {
         id: "chinesedelight:guo_bao_rou",
         label: "锅包肉（陈醋正宗版）",
         ingredients: ["#raw_pork", "minecraft:wheat", "minecraft:sugar", "#vinegar"],
-        stirCount: 3,
+        stirCount: 2,
         container: "minecraft:bowl",
-        count: 2
+        count: 1
     },
     {
         id: "chinesedelight:laziji",
@@ -111,9 +111,9 @@ export const WOK_RECIPES = [
         id: "chinesedelight:three_cup_chicken",
         label: "三杯鸡（米酒正宗版）",
         ingredients: ["#raw_chicken", "chinesedelight:soy_sauce", "brewinandchewin:rice_wine", "#scallion"],
-        stirCount: 2,
+        stirCount: 1,
         container: "minecraft:bowl",
-        count: 2
+        count: 1
     },
     {
         id: "chinesedelight:typhoon_shelter_crab",

@@ -26,7 +26,10 @@ function parseArgs(argv) {
         fdBp: process.env.FD_BP_DIR || "",
         fdRp: process.env.FD_RP_DIR || "",
         timeoutSec: 180,
-        keepWorld: false
+        keepWorld: false,
+        reverseOrder: false,
+        packConfig: "",
+        summaryJson: ""
     };
     for (let i = 2; i < argv.length; i++) {
         const arg = argv[i];
@@ -35,6 +38,9 @@ function parseArgs(argv) {
         else if (arg === "--fd-rp" && argv[i + 1]) out.fdRp = argv[++i];
         else if (arg === "--timeout" && argv[i + 1]) out.timeoutSec = Number(argv[++i]) || 180;
         else if (arg === "--keep-world") out.keepWorld = true;
+        else if (arg === "--reverse-order") out.reverseOrder = true;
+        else if (arg === "--pack-config" && argv[i + 1]) out.packConfig = argv[++i];
+        else if (arg === "--summary-json" && argv[i + 1]) out.summaryJson = argv[++i];
     }
     return out;
 }
@@ -728,7 +734,7 @@ async function bootstrapWorldLevelDat(bdsDir) {
                 try { proc.stdin.write("stop\n"); } catch {}
                 setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} }, 3000);
             }
-        }, 25000);
+        }, 90000);
         proc.stdout.on("data", (chunk) => {
             if (!stopping && chunk.toString("utf8").includes("Server started.")) {
                 stopping = true;
@@ -777,7 +783,7 @@ function patchServerProperties(bdsDir) {
     fs.writeFileSync(propsPath, lines.join("\n") + "\n", "utf8");
 }
 
-function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld) {
+function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld, reverseOrder = false, packConfigPath = "") {
     const bpRoot = path.join(bdsDir, "behavior_packs");
     const rpRoot = path.join(bdsDir, "resource_packs");
     fs.mkdirSync(bpRoot, { recursive: true });
@@ -791,6 +797,22 @@ function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld) {
     copyDirSync(fdBpDir, path.join(bpRoot, "FarmersDelight_BP"));
     if (fdRpDir && fs.existsSync(fdRpDir)) {
         copyDirSync(fdRpDir, path.join(rpRoot, "FarmersDelight_RP"));
+    }
+
+    // 2.5 可选：部署外部 packConfig 中的额外附属包（矩阵排序测试）
+    let customPackConfig = null;
+    if (packConfigPath && fs.existsSync(packConfigPath)) {
+        customPackConfig = readJson(packConfigPath);
+        for (const bp of customPackConfig.extraBps || []) {
+            if (bp.dir && fs.existsSync(bp.dir)) {
+                copyDirSync(bp.dir, path.join(bpRoot, bp.folderName));
+            }
+        }
+        for (const rp of customPackConfig.extraRps || []) {
+            if (rp.dir && fs.existsSync(rp.dir)) {
+                copyDirSync(rp.dir, path.join(rpRoot, rp.folderName));
+            }
+        }
     }
 
     // 3. 生成测试专用 Harness BP
@@ -832,20 +854,41 @@ function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld) {
     const cdRpManifest = readJson(path.join(CD_RP_DIR, "manifest.json"));
     const fdBpManifest = readJson(path.join(fdBpDir, "manifest.json"));
 
-    const worldBps = [
-        { pack_id: HARNESS_UUID_HEADER, version: [1, 0, 0] },
-        { pack_id: cdBpManifest.header.uuid, version: cdBpManifest.header.version },
-        { pack_id: fdBpManifest.header.uuid, version: fdBpManifest.header.version }
-    ];
+    const worldBps = customPackConfig?.worldBps
+        ? [{ pack_id: HARNESS_UUID_HEADER, version: [1, 0, 0] }, ...customPackConfig.worldBps]
+        : reverseOrder
+            ? [
+                { pack_id: HARNESS_UUID_HEADER, version: [1, 0, 0] },
+                { pack_id: fdBpManifest.header.uuid, version: fdBpManifest.header.version },
+                { pack_id: cdBpManifest.header.uuid, version: cdBpManifest.header.version }
+            ]
+            : [
+                { pack_id: HARNESS_UUID_HEADER, version: [1, 0, 0] },
+                { pack_id: cdBpManifest.header.uuid, version: cdBpManifest.header.version },
+                { pack_id: fdBpManifest.header.uuid, version: fdBpManifest.header.version }
+            ];
     fs.writeFileSync(path.join(worldDir, "world_behavior_packs.json"), JSON.stringify(worldBps, null, 2), "utf8");
 
-    const worldRps = [
-        { pack_id: cdRpManifest.header.uuid, version: cdRpManifest.header.version }
-    ];
-    if (fdRpDir && fs.existsSync(path.join(fdRpDir, "manifest.json"))) {
-        const fdRpManifest = readJson(path.join(fdRpDir, "manifest.json"));
-        worldRps.push({ pack_id: fdRpManifest.header.uuid, version: fdRpManifest.header.version });
-    }
+    const worldRps = customPackConfig?.worldRps
+        ? [...customPackConfig.worldRps]
+        : (() => {
+            const list = [];
+            const fdRpEntry = (fdRpDir && fs.existsSync(path.join(fdRpDir, "manifest.json")))
+                ? (() => {
+                    const m = readJson(path.join(fdRpDir, "manifest.json"));
+                    return { pack_id: m.header.uuid, version: m.header.version };
+                })()
+                : null;
+            const cdRpEntry = { pack_id: cdRpManifest.header.uuid, version: cdRpManifest.header.version };
+            if (reverseOrder) {
+                if (fdRpEntry) list.push(fdRpEntry);
+                list.push(cdRpEntry);
+            } else {
+                list.push(cdRpEntry);
+                if (fdRpEntry) list.push(fdRpEntry);
+            }
+            return list;
+        })();
     fs.writeFileSync(path.join(worldDir, "world_resource_packs.json"), JSON.stringify(worldRps, null, 2), "utf8");
 }
 
@@ -986,8 +1029,9 @@ async function main() {
     const inventory = await collectAddonInventory();
     console.log(`[E2E] Discovered ${inventory.items.length} items, ${inventory.blocks.length} blocks, ${inventory.cookingPotRecipeCount} cooking pot recipes.`);
 
+    console.log(`[E2E] Pack load order: ${args.packConfig ? `CUSTOM (${args.packConfig})` : (args.reverseOrder ? "REVERSED (FarmersDelight ABOVE ChineseDelight)" : "NORMAL (ChineseDelight ABOVE FarmersDelight)")}`);
     patchServerProperties(args.bds);
-    deployPacksToBds(args.bds, args.fdBp, args.fdRp, inventory, args.keepWorld);
+    deployPacksToBds(args.bds, args.fdBp, args.fdRp, inventory, args.keepWorld, args.reverseOrder, args.packConfig);
 
     const levelDatPath = path.join(args.bds, "worlds", "cd_e2e_world", "level.dat");
     if (!fs.existsSync(levelDatPath)) {
@@ -1002,6 +1046,13 @@ async function main() {
     const logDumpPath = path.join(args.bds, "e2e-last-run.log");
     fs.writeFileSync(logDumpPath, rawLogs.join("\n"), "utf8");
 
+    const packStackLines = rawLogs.filter((l) => l.includes("Pack Stack - ["));
+    const potLoadedMatches = rawLogs
+        .map((l) => l.match(/已加载\s*§4(\d+)§f\s*个厨锅配方/))
+        .filter(Boolean)
+        .map((m) => Number(m[1]));
+    const totalPotRecipesLoaded = potLoadedMatches.length ? Math.max(...potLoadedMatches) : 0;
+
     console.log("\n================ ChineseDelight BDS E2E Summary ================");
     let allPassed = !timedOut && contentErrors.length === 0 && results.size === 5;
     for (const [name, res] of results.entries()) {
@@ -1011,9 +1062,28 @@ async function main() {
     if (results.size < 5) {
         console.log(`- Incomplete suites: ${results.size}/5 (timedOut=${timedOut})`);
     }
+    console.log(`- Active BP Pack Stack count: ${packStackLines.length}, Total CookingPot recipes registered: ${totalPotRecipesLoaded}`);
     console.log(`- Content/Script Errors: ${contentErrors.length}`);
     for (const err of contentErrors.slice(0, 20)) console.log(`  ! ${err}`);
     console.log(`- Full log saved to: ${logDumpPath}`);
+
+    if (args.summaryJson) {
+        const cdErrors = contentErrors.filter((e) => /ChineseDelight|chinesedelight/i.test(e));
+        const otherErrors = contentErrors.filter((e) => !/ChineseDelight|chinesedelight/i.test(e));
+        fs.writeFileSync(args.summaryJson, JSON.stringify({
+            allPassed,
+            timedOut,
+            activePackStackCount: packStackLines.length,
+            packStack: packStackLines.map((l) => l.slice(l.indexOf("Pack Stack - "))),
+            totalPotRecipesLoaded,
+            suitesPassed: [...results.values()].filter((r) => r.ok).length,
+            suitesTotal: 5,
+            suites: Object.fromEntries(results.entries()),
+            contentErrorsTotal: contentErrors.length,
+            cdErrors,
+            otherErrors
+        }, null, 2), "utf8");
+    }
 
     process.exit(allPassed ? 0 : 1);
 }

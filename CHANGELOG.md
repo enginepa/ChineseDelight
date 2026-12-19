@@ -1,13 +1,27 @@
 # Changelog
 
-## [0.1.0-compat] - 2026-12-19 (`feat/addon-compat` 分支)
+## [0.2.0] - 2026-12-19
 
 ### Added
-- **广泛生态软兼容分支策略**：保留 `master` 主分支的纯独立性（仅依赖原版 + 农夫乐事），在 `feat/addon-compat` 分支实装对「我要玩乐事」群内 9 款 `V5.0.x (1.26.0+)` 兄弟附属的全面软联动（未安装对应附属时自动走原版/农夫乐事兜底，零报错）：
-  - **海鲜三联**：`CrabbersDelight`（蟹农乐事）、`OceansDelight`（海洋乐事）、`Oceanic Delight`（海之乐事）全面接管 8 道海鲜菜、佛跳墙、潮汕砂锅粥、竹蒸笼直蒸海鲜及鸳鸯火锅海鲜涮品。
-  - **蔬果油醋互通**：`Dumplings Delight`（饺子乐事，大葱/大白菜/韭菜/茄子/陈醋）、`RusticDelight`（乡村乐事，青红黄椒/食用油/土豆片）、`CornDelight`（玉米乐事）、`Pineapple Delight`（凤梨乐事）实现双向 Tag 互通与高产联动配方。
-  - **酒茶联动**：`Brewin'AndChewin'`（饮酒作乐，米酒/泡菜）接入东坡肉、三杯鸡与酸菜鱼高产配方；`TeaAroma`（茶韵，竹叶）接入真竹叶包粽子。
-- **联动单一事实源与自动化校验**：新增 `behavior_pack/scripts/data/compatRegistry.js`，并在 `tests/validate.mjs` 中新增全厨具与外部物品 ID 白名单校验。
+- **9 款兄弟附属软兼容体系（`feat/addon-compat`）**：保留纯原版 + `FarmersDelight V5.0.5+` 兜底，无前置硬依赖、未安装时零报错，实装对 9 款 `V5.0.x (1.26.0+)` 乐事兄弟附属的双向软联动：
+  - **海鲜三联**：`CrabbersDelight`（蟹农乐事）、`OceansDelight`（海洋乐事）、`Oceanic Delight`（海之乐事）接入海鲜菜、佛跳墙、潮汕砂锅粥、竹蒸笼海鲜点心及鸳鸯火锅涮品。
+  - **蔬果油醋互通**：`Dumplings Delight`（饺子乐事）、`RusticDelight`（乡村乐事）、`CornDelight`（玉米乐事）、`Pineapple Delight`（凤梨乐事）实现双向 Tag 互通与正宗配料提速配方。
+  - **酒茶联动**：`Brewin'AndChewin'`（饮酒作乐，米酒/泡菜）与 `TeaAroma`（茶韵，竹叶）接入厨锅/铁炒锅/蒸笼联动。
+- **无头 BDS 端到端与 11 包多排序矩阵测试基建**：新增 `tests/e2e-bds.mjs`（85 物品握持与食用/双轨 Buff、20 方块放置、盛宴取食、摆桌/收盘、铁炒锅、叠层蒸笼、双态火锅及农夫乐事厨锅全链路实机验证）与 `tests/e2e-compat-matrix.mjs`（11 包静态冲突分析 + 5 组典型加载顺序实机矩阵回归）。
+- **联动单一事实源与静态校验**：新增 `behavior_pack/scripts/data/compatRegistry.js`，并在 `tests/validate.mjs` 扩展外部物品白名单与全厨具校验。
+
+### Changed
+- **兼容数值平衡与防刷菜加固**：
+  - 厨锅（`cookingPotRecipes.js`）与铁炒锅（`wokRecipes.js`）正宗配料联动配方统一收口为 `count: 1`，将正宗调料/配菜的收益调整为缩短烹饪时间、提升经验或减少翻炒次数（避免单份主肉凭空翻倍产出）。
+  - 竹蒸笼（`steamerRecipes.js`）修正 `tea_aroma:bamboo_leaves` 为 `竹叶素粽`（杜绝树叶直接变肉粽）；`raw_crab` / `raw_clawster` 蒸笼单格直蒸改为海鲜蒸点（不再绕过多原料硬菜配方直接白嫖避风塘炒蟹与油焖大虾）。
+  - 双态火锅（`hotpotRecipes.js`）将蟹/小龙虾涮菜饱食度上限对齐基础天花板 `7`。
+
+### Fixed
+- 修复 `tableDisplay.js` 与 `steamerSystem.js` 误订阅不存在的 `world.beforeEvents.itemUseOn` 导致脚本加载异常的问题，迁移至 `playerInteractWithBlock` + `event.player`。
+- 补齐 4 个作物方块基础 `minecraft:material_instances` 定义，消除 BDS Content Log 报错。
+- 修复 `bamboo_chopsticks.json` 合成产出 `count: 2` 与 `max_stack_size: 1` 冲突的问题。
+- 修复 `iron_spatula`、`wok_block`、`iron_hotpot` 与原版工作台合成表冲突的问题。
+- 在 `main.js` 正式注册 `chinesedelight:interact` 自定义方块组件并绑定至 5 个厨具/摆桌方块。
 
 ## [0.1.0] - 2026-12-19
 

@@ -2475,11 +2475,11 @@ export const cookingPotRecipes = [
         },
         "result": {
             "item": "chinesedelight:dongpo_pork",
-            "count": 2,
-            "amount": 2
+            "count": 1,
+            "amount": 1
         },
-        "time": 220,
-        "experience": 1
+        "time": 180,
+        "experience": 1.2
     },
     {
         "identifer": "chinesedelight:three_cup_chicken_compat_rice_wine",
@@ -2514,11 +2514,11 @@ export const cookingPotRecipes = [
         },
         "result": {
             "item": "chinesedelight:three_cup_chicken",
-            "count": 2,
-            "amount": 2
+            "count": 1,
+            "amount": 1
         },
-        "time": 200,
-        "experience": 1
+        "time": 160,
+        "experience": 1.2
     },
     {
         "identifer": "chinesedelight:sweet_sour_pork_ribs_compat_vinegar",
@@ -2553,11 +2553,11 @@ export const cookingPotRecipes = [
         },
         "result": {
             "item": "chinesedelight:sweet_sour_pork_ribs",
-            "count": 2,
-            "amount": 2
+            "count": 1,
+            "amount": 1
         },
-        "time": 200,
-        "experience": 1
+        "time": 160,
+        "experience": 1.2
     },
     {
         "identifer": "chinesedelight:guo_bao_rou_compat_pineapple",
@@ -2592,11 +2592,11 @@ export const cookingPotRecipes = [
         },
         "result": {
             "item": "chinesedelight:guo_bao_rou",
-            "count": 2,
-            "amount": 2
+            "count": 1,
+            "amount": 1
         },
-        "time": 200,
-        "experience": 1
+        "time": 160,
+        "experience": 1.2
     },
     {
         "identifer": "chinesedelight:xinjiang_big_plate_chicken_compat_pepper",

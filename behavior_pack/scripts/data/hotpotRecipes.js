@@ -82,8 +82,8 @@ export const HOTPOT_SHABU_ITEMS = {
     "minecraft:red_mushroom": { label: "野生红伞菇", cookTicks: 160, nutrition: 7, isMushroom: true },
 
     // === 兄弟附属软联动涮菜（feat/addon-compat） ===
-    "crabbersdelight:raw_crab": { label: "涮大闸蟹", cookTicks: 110, nutrition: 8, isMushroom: false },
-    "crabbersdelight:raw_clawster": { label: "涮小龙虾", cookTicks: 100, nutrition: 8, isMushroom: false },
+    "crabbersdelight:raw_crab": { label: "涮大闸蟹", cookTicks: 110, nutrition: 7, isMushroom: false },
+    "crabbersdelight:raw_clawster": { label: "涮小龙虾", cookTicks: 100, nutrition: 7, isMushroom: false },
     "crabbersdelight:raw_shrimp": { label: "涮基围虾", cookTicks: 70, nutrition: 6, isMushroom: false },
     "crabbersdelight:raw_clam_meat": { label: "涮蛤蜊肉", cookTicks: 60, nutrition: 5, isMushroom: false },
     "crabbersdelight:raw_squid_tentacles": { label: "涮鱿鱼须", cookTicks: 75, nutrition: 6, isMushroom: false },

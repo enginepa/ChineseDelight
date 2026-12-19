@@ -1,7 +1,7 @@
 {
   "project": "ChineseDelight",
   "namespace": "chinesedelight",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "active_milestone": "M4",
   "verify_command": "node tests/validate.mjs",
   "pack_command": "node scripts/pack.mjs",
