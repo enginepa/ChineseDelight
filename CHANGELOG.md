@@ -3,7 +3,11 @@
 ## [0.1.0] - 2026-12-19
 
 ### Added
-- 初始化中餐乐事（`chinesedelight`）Add-On 基础骨架，对齐 `FarmersDelight V5.0.5`（`min_engine_version: [1, 26, 0]`、`@minecraft/server: 2.4.0`、`pack_scope: "world"`、`capabilities: ["pbr"]`）。
-- 接入原生 `world.afterEvents.worldLoad` + `scriptevent` 三类配方注册通道（支持单条异常隔离与 `system.sendScriptEvent` 优先派发）。
-- 新增 `tests/validate.mjs` 全量自动化校验脚本（JSON UTF-8 无 BOM、UUID 唯一性与双向依赖、脚本语法、乐事配方字段及 `chinesedelight:*` ID/粒子/贴图闭环校验）。
-- 新增 `scripts/pack.mjs` 纯净 `.mcaddon` 打包脚本、项目级 `AGENTS.md`、`PROGRESS.json` 与 `.githooks/pre-commit` 提交前门禁。
+- **M0 基建与自动化校验**：初始化 `chinesedelight` Add-On 骨架，对齐 `FarmersDelight V5.0.5+`（`min_engine_version: [1, 26, 0]`、`@minecraft/server: 2.4.0`），接入 `world.afterEvents.worldLoad` + `scriptevent` 异常隔离注册通道、全量静态校验 `tests/validate.mjs` 与纯净打包脚本 `scripts/pack.mjs`。
+- **M1 作物、中间食材、双轨增益与 7 款粥品**：实装辣椒、大豆、大葱、红豆 4 种作物与花生掉落，豆腐/豆浆/酱油/红油辣酱/红酸汤底/粗陶砂锅中间节点，Script API 舒适/滋养双轨增益引擎，以及 7 款中式粥品与首批厨锅 UI 注入。
+- **M2 43 道核心名菜与 9 道 3D 盛宴**：实装 9 道多人 3D 盛宴方块、14 道可潜行摆桌的碗盘硬菜、12 道主食/小吃（含 4 大馅料标签压缩与月饼礼盒）及 8 道海外中餐变式精选。
+- **M3 三大中式功能厨具**：实装中式铁炒锅与铁锅铲、4 层叠放竹蒸笼与竹盖、铜/铁双态火锅（清汤/鸳鸯原位切换、6 汤底、竹筷捞食与 6 格围炉光环）。
+- **M4 3D 精修模型、全量像素图标与发行收口**：
+  - 通过 Blockbench 升级 5 套旗舰 3D 模型与贴图（铁炒锅、竹蒸笼、铜火锅、铁火锅、月饼礼盒）。
+  - 升级全量 85 张 `16×16` 物品图标为农夫乐事统一像素风格。
+  - 完成 8 道水产菜品原版回退配方验证与 60 道熟食双轨增益/饱食度梯度审计，产出纯净发行包 `dist/ChineseDelight-v0.1.0.mcaddon`。
