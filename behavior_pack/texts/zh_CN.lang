@@ -1,4 +1,2 @@
 pack.name=中餐乐事
 pack.description=适配 1.26.0+，请置于农夫乐事主包上方加载。为农夫乐事扩展中华料理与食谱。
-tile.chinesedelight:hearth_table_center.name=围炉炉膛桌
-tile.chinesedelight:hearth_table_edge.name=红木餐桌
