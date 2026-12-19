@@ -1,0 +1,38 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "chinesedelight:scallion_pancake"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      },
+      {
+        "item": "chinesedelight:scallion"
+      },
+      {
+        "item": "chinesedelight:sesame_oil"
+      }
+    ],
+    "result": [
+      {
+        "item": "chinesedelight:scallion_pancake",
+        "count": 2
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ]
+  }
+}

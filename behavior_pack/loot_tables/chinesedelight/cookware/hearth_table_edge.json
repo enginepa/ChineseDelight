@@ -1,3 +1,13 @@
 {
-  "pools": []
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "chinesedelight:hearth_table_edge"
+        }
+      ]
+    }
+  ]
 }

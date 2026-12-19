@@ -256,6 +256,30 @@
     },
     "chinesedelight:iron_spatula": {
       "textures": "textures/items/chinesedelight/iron_spatula"
+    },
+    "chinesedelight:sesame_paste": {
+      "textures": "textures/items/chinesedelight/sesame_paste"
+    },
+    "chinesedelight:sesame_oil": {
+      "textures": "textures/items/chinesedelight/sesame_oil"
+    },
+    "chinesedelight:sesame_paste_shaobing": {
+      "textures": "textures/items/chinesedelight/sesame_paste_shaobing"
+    },
+    "chinesedelight:jiangxiang_bing": {
+      "textures": "textures/items/chinesedelight/jiangxiang_bing"
+    },
+    "chinesedelight:scallion_pancake": {
+      "textures": "textures/items/chinesedelight/scallion_pancake"
+    },
+    "chinesedelight:roasted_beef_slice": {
+      "textures": "textures/items/chinesedelight/roasted_beef_slice"
+    },
+    "chinesedelight:roasted_mutton_slice": {
+      "textures": "textures/items/chinesedelight/roasted_mutton_slice"
+    },
+    "chinesedelight:roasted_fish_slice": {
+      "textures": "textures/items/chinesedelight/roasted_fish_slice"
     }
   }
 }

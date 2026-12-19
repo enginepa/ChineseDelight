@@ -118,7 +118,11 @@
         "explosion_resistance": 3
       },
       "minecraft:light_dampening": 0,
-      "minecraft:loot": "loot_tables/chinesedelight/cookware/wok_block.json"
+      "minecraft:loot": "loot_tables/chinesedelight/cookware/wok_block.json",
+      "minecraft:destruction_particles": {
+        "texture": "particle_cast_iron",
+        "particle_count": 80
+      }
     }
   }
 }

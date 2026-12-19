@@ -312,6 +312,85 @@ for (const inputId of Object.keys(HOTPOT_SHABU_ITEMS)) {
     assertExternalCompatItemVerified(inputId, `HOTPOT_SHABU_ITEMS[${inputId}]`);
 }
 
+// 8. Validate block geometries, square power-of-2 block textures, and destruction particles
+function isPow2(n) {
+    return Number.isInteger(n) && n > 0 && (n & (n - 1)) === 0;
+}
+function readPngDims(pngPath) {
+    const b = fs.readFileSync(pngPath);
+    if (b.length < 24 || b[0] !== 0x89 || b[1] !== 0x50 || b[2] !== 0x4e || b[3] !== 0x47) return null;
+    return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+}
+
+const terrainData = parsedJson.get(path.join(rpDir, "textures/terrain_texture.json"))?.texture_data ?? {};
+const terrainPngDims = new Map();
+for (const [key, entry] of Object.entries(terrainData)) {
+    const raw = entry?.textures;
+    const list = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : [];
+    for (const item of list) {
+        const rel = typeof item === "string" ? item : item?.path;
+        if (typeof rel !== "string") continue;
+        const png = path.join(rpDir, `${rel}.png`);
+        if (!fs.existsSync(png)) continue;
+        const dims = readPngDims(png);
+        if (!dims) {
+            errors.push(`Invalid PNG header for terrain texture '${key}': ${rel}.png`);
+            continue;
+        }
+        terrainPngDims.set(key, dims);
+        if (dims.w !== dims.h || !isPow2(dims.w)) {
+            errors.push(`Block texture '${key}' (${rel}.png) must be square power-of-2, got ${dims.w}x${dims.h}`);
+        }
+    }
+}
+
+for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(".geo.json"))) {
+    const rel = path.relative(rootDir, geoFile);
+    const geoJson = parsedJson.get(geoFile);
+    for (const g of geoJson?.["minecraft:geometry"] ?? []) {
+        const d = g?.description ?? {};
+        if (d.texture_width !== d.texture_height || !isPow2(d.texture_width)) {
+            errors.push(`${rel}: texture_width/texture_height must be square power-of-2, got ${d.texture_width}x${d.texture_height}`);
+        }
+        for (const bone of g?.bones ?? []) {
+            for (const cube of bone?.cubes ?? []) {
+                if (cube?.uv && !Array.isArray(cube.uv)) {
+                    for (const [face, fv] of Object.entries(cube.uv)) {
+                        const uv = fv?.uv;
+                        const sz = fv?.uv_size;
+                        if (!Array.isArray(uv) || !Array.isArray(sz)) continue;
+                        if (sz[0] < 0 || sz[1] < 0) {
+                            errors.push(`${rel} (${bone.name}.${face}): negative uv_size [${sz[0]}, ${sz[1]}] is forbidden`);
+                            break;
+                        }
+                        if (uv[0] < -0.01 || uv[1] < -0.01 || uv[0] + sz[0] > d.texture_width + 0.01 || uv[1] + sz[1] > d.texture_height + 0.01) {
+                            errors.push(`${rel} (${bone.name}.${face}): UV out of bounds [${uv[0]},${uv[1]}]+[${sz[0]},${sz[1]}] for ${d.texture_width}x${d.texture_height}`);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, bpFile).replace(/\\/g, "/");
+    if (rel.includes("/crops/")) continue;
+    const j = parsedJson.get(bpFile);
+    const dp = j?.["minecraft:block"]?.components?.["minecraft:destruction_particles"];
+    if (!dp?.texture) {
+        errors.push(`${rel}: missing minecraft:destruction_particles.texture`);
+    } else {
+        const dims = terrainPngDims.get(dp.texture);
+        if (!dims) {
+            errors.push(`${rel}: destruction_particles texture '${dp.texture}' not found in terrain_texture.json`);
+        } else if (dims.w !== 16 || dims.h !== 16) {
+            errors.push(`${rel}: destruction_particles texture '${dp.texture}' should be 16x16, got ${dims.w}x${dims.h}`);
+        }
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);

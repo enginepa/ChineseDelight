@@ -7,6 +7,7 @@ import { initWokSystem } from "./systems/wokSystem.js";
 import { handleSteamerInteract, initSteamerSystem } from "./systems/steamerSystem.js";
 import { initHotpotSystem } from "./systems/hotpotSystem.js";
 import { initHearthTableSystem } from "./systems/hearthTableSystem.js";
+import { initSeasoningEffectSystem } from "./systems/seasoningEffectSystem.js";
 
 /** 注册自定义交互标记组件，确保厨具与摆桌方块在 1.26+ 可响应空手及手持物品右键交互 */
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
@@ -38,6 +39,7 @@ initWokSystem();
 initSteamerSystem();
 initHotpotSystem();
 initHearthTableSystem();
+initSeasoningEffectSystem();
 
 /** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

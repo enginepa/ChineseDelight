@@ -4,13 +4,43 @@
     "description": {
       "identifier": "chinesedelight:hearth_table_center",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.cooker"
+        "category": "construction",
+        "group": "minecraft:itemGroup.name.planks"
+      },
+      "states": {
+        "chinesedelight:conn_n": [
+          false,
+          true
+        ],
+        "chinesedelight:conn_s": [
+          false,
+          true
+        ],
+        "chinesedelight:conn_e": [
+          false,
+          true
+        ],
+        "chinesedelight:conn_w": [
+          false,
+          true
+        ]
       }
     },
     "components": {
-      "tag:farmersdelight:heat_source": {},
-      "minecraft:geometry": "geometry.chinesedelight_hearth_table_center",
+      "minecraft:geometry": {
+        "identifier": "geometry.chinesedelight_hearth_table_center",
+        "bone_visibility": {
+          "tabletop": true,
+          "trim_n": "query.block_state('chinesedelight:conn_n') == false",
+          "trim_s": "query.block_state('chinesedelight:conn_s') == false",
+          "trim_e": "query.block_state('chinesedelight:conn_e') == false",
+          "trim_w": "query.block_state('chinesedelight:conn_w') == false",
+          "leg_nw": "query.block_state('chinesedelight:conn_n') == false && query.block_state('chinesedelight:conn_w') == false",
+          "leg_ne": "query.block_state('chinesedelight:conn_n') == false && query.block_state('chinesedelight:conn_e') == false",
+          "leg_sw": "query.block_state('chinesedelight:conn_s') == false && query.block_state('chinesedelight:conn_w') == false",
+          "leg_se": "query.block_state('chinesedelight:conn_s') == false && query.block_state('chinesedelight:conn_e') == false"
+        }
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "hearth_table_center",
@@ -42,14 +72,19 @@
         ]
       },
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 1.5
+        "seconds_to_destroy": 1.4
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 4
       },
-      "minecraft:light_emission": 10,
       "minecraft:light_dampening": 0,
-      "minecraft:loot": "loot_tables/chinesedelight/cookware/hearth_table_center.json"
+      "minecraft:loot": "loot_tables/chinesedelight/cookware/hearth_table_center.json",
+      "minecraft:destruction_particles": {
+        "texture": "particle_mahogany",
+        "particle_count": 80
+      },
+      "minecraft:light_emission": 10,
+      "tag:farmersdelight:heat_source": {}
     }
   }
 }

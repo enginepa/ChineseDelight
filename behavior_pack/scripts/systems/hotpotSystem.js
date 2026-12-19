@@ -1,4 +1,4 @@
-import { ItemStack, system, world } from "@minecraft/server";
+import { EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import {
     BROTH_META_BY_ID,
     HOTPOT_AURA_INTERVAL,
@@ -21,7 +21,6 @@ import {
     registerTrackedBlock,
     saveBlockState,
     showActionBar,
-    spawnBlockParticle,
     unregisterTrackedBlock
 } from "./cookwareUtils.js";
 
@@ -29,37 +28,61 @@ const HOTPOT_BLOCK_IDS = new Set(["chinesedelight:copper_hotpot", "chinesedeligh
 const CHOPSTICKS_ID = "chinesedelight:bamboo_chopsticks";
 const DIVIDED_STATE = "chinesedelight:is_divided";
 const BOILING_STATE = "chinesedelight:boiling";
+const BROTH_VISUAL_STATE = "chinesedelight:broth_visual";
+const POT_SCALE_STATE = "chinesedelight:pot_scale";
 const HOTPOT_INDEX_KEY = "chinesedelight:hotpot_index";
 const DIVIDER_ITEMS = new Set(["minecraft:iron_ingot", "minecraft:copper_ingot"]);
+const QUICK_SHABU_SLICES = new Set([
+    "chinesedelight:raw_mutton_slice",
+    "chinesedelight:raw_beef_slice",
+    "chinesedelight:raw_fish_slice"
+]);
 
+const BROTH_VISUAL_INDEX = {
+    clear: 1,
+    spicy_butter: 2,
+    kaili_sour: 3,
+    shunde_porridge: 4,
+    yunnan_mushroom: 5,
+    sauerkraut_pork: 6
+};
+
+const BROTH_BUBBLE_PARTICLE = {
+    clear: "chinesedelight:hotpot_bubble_clear",
+    spicy_butter: "chinesedelight:hotpot_bubble_spicy",
+    kaili_sour: "chinesedelight:hotpot_bubble_sour",
+    shunde_porridge: "chinesedelight:hotpot_bubble_clear",
+    yunnan_mushroom: "chinesedelight:hotpot_bubble_mushroom",
+    sauerkraut_pork: "chinesedelight:hotpot_bubble_clear"
+};
+
+const OLD_BROTH_THRESHOLD = 16;
 const lastInteractTick = new Map();
 
 function defaultHotpotState() {
     return {
         leftBroth: null,
         rightBroth: null,
-        items: []
+        items: [],
+        shabuCount: 0
     };
 }
 
-function setHotpotBoiling(block, boiling) {
+function setBlockStateSafe(block, stateName, value) {
     try {
-        if (block.permutation.getState(BOILING_STATE) !== boiling) {
-            block.setPermutation(block.permutation.withState(BOILING_STATE, boiling));
+        if (block.permutation.getState(stateName) !== value) {
+            block.setPermutation(block.permutation.withState(stateName, value));
         }
     } catch {
         // 忽略状态写入异常
     }
 }
 
-function setHotpotDivided(block, divided) {
-    try {
-        if (block.permutation.getState(DIVIDED_STATE) !== divided) {
-            block.setPermutation(block.permutation.withState(DIVIDED_STATE, divided));
-        }
-    } catch {
-        // 忽略状态写入异常
-    }
+function syncHotpotVisuals(block, state, boiling) {
+    setBlockStateSafe(block, BOILING_STATE, boiling);
+    const primaryBroth = state.leftBroth || state.rightBroth;
+    const visualIdx = primaryBroth ? (BROTH_VISUAL_INDEX[primaryBroth] ?? 1) : 0;
+    setBlockStateSafe(block, BROTH_VISUAL_STATE, visualIdx);
 }
 
 function hasAnyBroth(state) {
@@ -68,6 +91,165 @@ function hasAnyBroth(state) {
 
 function brothLabel(brothId) {
     return brothId ? (BROTH_META_BY_ID[brothId]?.label ?? brothId) : "空锅";
+}
+
+function isSamePot(dim, x, y, z, typeId) {
+    try {
+        const b = dim.getBlock({ x, y, z });
+        return Boolean(b && b.typeId === typeId);
+    } catch {
+        return false;
+    }
+}
+
+function isSquareFull(dim, x0, y, z0, size, typeId) {
+    for (let dx = 0; dx < size; dx++) {
+        for (let dz = 0; dz < size; dz++) {
+            if (!isSamePot(dim, x0 + dx, y, z0 + dz, typeId)) return false;
+        }
+    }
+    return true;
+}
+
+/** 扫描并自动合并 3x3 / 2x2 同类火锅簇，其余恢复 1x1 */
+function refreshHotpotCluster(dim, cx, y, cz, typeId) {
+    const cells = [];
+    for (let dx = -2; dx <= 2; dx++) {
+        for (let dz = -2; dz <= 2; dz++) {
+            if (isSamePot(dim, cx + dx, y, cz + dz, typeId)) {
+                cells.push({ x: cx + dx, z: cz + dz });
+            }
+        }
+    }
+    const assigned = new Set();
+    const keyOf = (x, z) => `${x},${z}`;
+
+    // 优先检测 3x3
+    for (let ox = cx - 2; ox <= cx; ox++) {
+        for (let oz = cz - 2; oz <= cz; oz++) {
+            if (!isSquareFull(dim, ox, y, oz, 3, typeId)) continue;
+            let overlap = false;
+            for (let dx = 0; dx < 3 && !overlap; dx++) {
+                for (let dz = 0; dz < 3; dz++) {
+                    if (assigned.has(keyOf(ox + dx, oz + dz))) { overlap = true; break; }
+                }
+            }
+            if (overlap) continue;
+            for (let dx = 0; dx < 3; dx++) {
+                for (let dz = 0; dz < 3; dz++) {
+                    const bx = ox + dx, bz = oz + dz;
+                    assigned.add(keyOf(bx, bz));
+                    const b = dim.getBlock({ x: bx, y, z: bz });
+                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, (dx === 1 && dz === 1) ? 3 : 0);
+                }
+            }
+        }
+    }
+
+    // 其次检测 2x2
+    for (let ox = cx - 2; ox <= cx + 1; ox++) {
+        for (let oz = cz - 2; oz <= cz + 1; oz++) {
+            if (!isSquareFull(dim, ox, y, oz, 2, typeId)) continue;
+            let overlap = false;
+            for (let dx = 0; dx < 2 && !overlap; dx++) {
+                for (let dz = 0; dz < 2; dz++) {
+                    if (assigned.has(keyOf(ox + dx, oz + dz))) { overlap = true; break; }
+                }
+            }
+            if (overlap) continue;
+            for (let dx = 0; dx < 2; dx++) {
+                for (let dz = 0; dz < 2; dz++) {
+                    const bx = ox + dx, bz = oz + dz;
+                    assigned.add(keyOf(bx, bz));
+                    const b = dim.getBlock({ x: bx, y, z: bz });
+                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, (dx === 0 && dz === 0) ? 2 : 0);
+                }
+            }
+        }
+    }
+
+    // 剩余未归属的全部恢复为 1x1
+    for (const c of cells) {
+        if (assigned.has(keyOf(c.x, c.z))) continue;
+        const b = dim.getBlock({ x: c.x, y, z: c.z });
+        if (b) setBlockStateSafe(b, POT_SCALE_STATE, 1);
+    }
+}
+
+/** 若玩家点击的是合并从格 (pot_scale == 0)，自动路由到所属主锅方块 */
+function resolveMasterHotpot(block) {
+    try {
+        const scale = block.permutation.getState(POT_SCALE_STATE);
+        if (scale > 0) return block;
+        const dim = block.dimension;
+        const { x, y, z } = block.location;
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dz = -1; dz <= 1; dz++) {
+                if (dx === 0 && dz === 0) continue;
+                const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
+                if (nb && nb.typeId === block.typeId) {
+                    const ns = nb.permutation.getState(POT_SCALE_STATE);
+                    if (ns === 2 || ns === 3) return nb;
+                }
+            }
+        }
+    } catch {
+        // 忽略查找异常
+    }
+    return block;
+}
+
+/** 检查簇下任意格是否存在热源（支持 2x2 / 3x3 中心或边缘炉膛供热） */
+function hasClusterHeatSource(masterBlock) {
+    if (hasHeatSourceBelow(masterBlock)) return true;
+    const scale = masterBlock.permutation.getState(POT_SCALE_STATE) ?? 1;
+    if (scale <= 1) return false;
+    const dim = masterBlock.dimension;
+    const { x, y, z } = masterBlock.location;
+    const offsets = scale === 3
+        ? [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]
+        : [[1,0],[0,1],[1,1]];
+    for (const [dx, dz] of offsets) {
+        const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
+        if (nb && hasHeatSourceBelow(nb)) return true;
+    }
+    return false;
+}
+
+/** 尝试消耗玩家副手或背包中的 1 片生肉卷（用于筷子直接涮肉吃） */
+function takeQuickShabuSlice(player) {
+    try {
+        const eq = player.getComponent("minecraft:equippable");
+        const off = eq?.getEquipment(EquipmentSlot.Offhand);
+        if (off && QUICK_SHABU_SLICES.has(off.typeId)) {
+            const id = off.typeId;
+            if (off.amount > 1) {
+                off.amount -= 1;
+                eq.setEquipment(EquipmentSlot.Offhand, off);
+            } else {
+                eq.setEquipment(EquipmentSlot.Offhand, undefined);
+            }
+            return id;
+        }
+        const inv = player.getComponent("minecraft:inventory")?.container;
+        if (!inv) return null;
+        for (let i = 0; i < inv.size; i++) {
+            const item = inv.getItem(i);
+            if (item && QUICK_SHABU_SLICES.has(item.typeId)) {
+                const id = item.typeId;
+                if (item.amount > 1) {
+                    item.amount -= 1;
+                    inv.setItem(i, item);
+                } else {
+                    inv.setItem(i, undefined);
+                }
+                return id;
+            }
+        }
+    } catch {
+        // 忽略背包操作异常
+    }
+    return null;
 }
 
 function feedPlayerFromHotpot(player, nutrition) {
@@ -89,22 +271,26 @@ function feedPlayerFromHotpot(player, nutrition) {
 
 function formatHotpotHud(block, state, boiling) {
     const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
-    const potName = block.typeId === "chinesedelight:copper_hotpot" ? "铜火锅" : "铁火锅";
+    const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+    const sizeTag = scale === 3 ? "3×3宴席" : (scale === 2 ? "2×2大" : "");
+    const potName = block.typeId === "chinesedelight:copper_hotpot" ? `${sizeTag}铜火锅` : `${sizeTag}铁火锅`;
     const modeTag = divided ? "鸳鸯锅" : "单锅";
     const brothDesc = divided
         ? `左:${brothLabel(state.leftBroth)} / 右:${brothLabel(state.rightBroth)}`
         : brothLabel(state.leftBroth);
+    const oldTag = (state.shabuCount || 0) >= OLD_BROTH_THRESHOLD ? "§6[浓汤老底]" : "";
     const heatTag = boiling ? "§6[沸腾]" : "§7[冷锅]";
     const now = system.currentTick;
     const readyCount = (state.items || []).filter((it) => now >= it.readyTick).length;
-    return `§e${potName}(${modeTag}) ${heatTag} §f${brothDesc} §7| 食材 ${state.items.length}/${HOTPOT_MAX_SLOTS}（熟 ${readyCount}）`;
+    return `§e${potName}(${modeTag}) ${heatTag}${oldTag} §f${brothDesc} §7| 食材 ${state.items.length}/${HOTPOT_MAX_SLOTS}（熟 ${readyCount}）`;
 }
 
 function handleHotpotInteract(event) {
-    const block = event.block;
+    const rawBlock = event.block;
     const player = event.player;
-    if (!block || !player || !HOTPOT_BLOCK_IDS.has(block.typeId)) return;
+    if (!rawBlock || !player || !HOTPOT_BLOCK_IDS.has(rawBlock.typeId)) return;
 
+    const block = resolveMasterHotpot(rawBlock);
     const now = system.currentTick;
     const cdKey = `${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
     if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
@@ -114,17 +300,15 @@ function handleHotpotInteract(event) {
     const state = loadBlockState(stateKey, defaultHotpotState);
     const heldId = event.itemStack?.typeId ?? null;
     const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
-    const hasHeat = hasHeatSourceBelow(block);
+    const hasHeat = hasClusterHeatSource(block);
     const boiling = hasHeat && hasAnyBroth(state);
-    setHotpotBoiling(block, boiling);
+    syncHotpotVisuals(block, state, boiling);
 
     // 1. 持铁锭/铜锭潜行右键：原位切换单锅 / 鸳鸯锅
     if (player.isSneaking && heldId && DIVIDER_ITEMS.has(heldId)) {
         const nextDivided = !divided;
-        setHotpotDivided(block, nextDivided);
-        if (!nextDivided) {
-            state.rightBroth = null;
-        }
+        setBlockStateSafe(block, DIVIDED_STATE, nextDivided);
+        if (!nextDivided) state.rightBroth = null;
         saveBlockState(stateKey, state);
         registerTrackedBlock(HOTPOT_INDEX_KEY, block);
         playBlockSound(block, "random.anvil_land", 1.5);
@@ -139,45 +323,61 @@ function handleHotpotInteract(event) {
             state.leftBroth = broth.id;
         } else if (!state.leftBroth) {
             state.leftBroth = broth.id;
-        } else if (!state.rightBroth) {
-            state.rightBroth = broth.id;
         } else {
-            // 鸳鸯锅已满时轮换覆盖右侧，便于更换口味
             state.rightBroth = broth.id;
         }
+        state.shabuCount = 0;
         consumeMainhand(player, broth.returnItem);
         saveBlockState(stateKey, state);
         registerTrackedBlock(HOTPOT_INDEX_KEY, block);
-        setHotpotBoiling(block, hasHeat);
+        syncHotpotVisuals(block, state, hasHeat);
         playBlockSound(block, "bucket.empty_water", 1.1);
         showActionBar(player, `§a已注入 ${broth.label}`);
         return;
     }
 
-    // 3. 持竹筷捞食（含云南菌汤未熟彩蛋 & 冷锅 50% 恶心边界）
+    // 3. 持竹筷捞食 / 直接夹肉卷现涮现吃
     if (heldId === CHOPSTICKS_ID) {
         if (!state.items || state.items.length === 0) {
-            showActionBar(player, "§7锅里还没有涮菜，右键放入肉片/豆腐/蔬菜/蘑菇");
+            if (boiling) {
+                const sliceId = takeQuickShabuSlice(player);
+                if (sliceId && HOTPOT_SHABU_ITEMS[sliceId]) {
+                    const meta = HOTPOT_SHABU_ITEMS[sliceId];
+                    const brothId = state.leftBroth || state.rightBroth;
+                    const brothMeta = BROTH_META_BY_ID[brothId];
+                    state.shabuCount = (state.shabuCount || 0) + 1;
+                    const oldBonus = state.shabuCount >= OLD_BROTH_THRESHOLD ? 1 : 0;
+                    saveBlockState(stateKey, state);
+                    feedPlayerFromHotpot(player, (meta.nutrition || 6) + oldBonus);
+                    if (brothMeta) applyFoodBuffs(player, brothMeta);
+                    playBlockSound(block, "random.fizz", 1.25);
+                    playBlockSound(block, "random.eat", 1.1);
+                    try {
+                        const c = block.center();
+                        block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
+                    } catch {}
+                    const bonusText = oldBonus ? " §6(浓汤老底+1)" : "";
+                    showActionBar(player, `§a七上八下现涮：${meta.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
+                    return;
+                }
+            }
+            showActionBar(player, "§7锅里还没有涮菜，右键下菜或副手持肉卷直接用筷子现涮");
             return;
         }
-        // 优先捞已熟食材，否则捞最早下锅的食材
+
         let idx = state.items.findIndex((it) => now >= it.readyTick);
         if (idx === -1) idx = 0;
         const picked = state.items.splice(idx, 1)[0];
+        const cooked = now >= picked.readyTick;
+        if (cooked && hasHeat) state.shabuCount = (state.shabuCount || 0) + 1;
         saveBlockState(stateKey, state);
 
-        const cooked = now >= picked.readyTick;
         const brothMeta = BROTH_META_BY_ID[picked.brothId] ?? BROTH_META_BY_ID[state.leftBroth];
 
-        // 边界 1：冷锅强行捞食 -> 50% 概率施加 5 秒 nausea 并提示重新生火
         if (!hasHeat) {
             playBlockSound(block, "random.eat", 0.8);
             if (Math.random() < 0.5) {
-                try {
-                    player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
-                } catch {
-                    // 忽略效果异常
-                }
+                try { player.addEffect("nausea", 100, { amplifier: 0, showParticles: true }); } catch {}
                 showActionBar(player, "§c锅底已熄火！强行吃冷锅菜引起反胃，请重新生火");
             } else {
                 feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
@@ -186,20 +386,16 @@ function handleHotpotInteract(event) {
             return;
         }
 
-        // 边界 2：云南野生菌汤底未满熟化时间即捞食蘑菇 -> 5 秒 nausea + blindness 彩蛋
         if (picked.brothId === "yunnan_mushroom" && picked.isMushroom && !cooked) {
             playBlockSound(block, "random.burp", 0.7);
             try {
                 player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
                 player.addEffect("blindness", 100, { amplifier: 0, showParticles: false });
-            } catch {
-                // 忽略效果异常
-            }
+            } catch {}
             showActionBar(player, "§d菌子还没煮熟就捞！眼前开始出现小人了……");
             return;
         }
 
-        // 正常捞食：未熟只给少量饱食，熟透给满额饱食 + 汤底双轨增益
         playBlockSound(block, "random.eat", 1.1);
         if (!cooked) {
             feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
@@ -207,11 +403,11 @@ function handleHotpotInteract(event) {
             return;
         }
 
-        feedPlayerFromHotpot(player, picked.nutrition || 5);
-        if (brothMeta) {
-            applyFoodBuffs(player, brothMeta);
-        }
-        showActionBar(player, `§a捞食热腾腾的 ${picked.label}（${brothMeta?.label ?? "火锅"}）`);
+        const oldBonus = (state.shabuCount || 0) >= OLD_BROTH_THRESHOLD ? 1 : 0;
+        feedPlayerFromHotpot(player, (picked.nutrition || 5) + oldBonus);
+        if (brothMeta) applyFoodBuffs(player, brothMeta);
+        const bonusText = oldBonus ? " §6(浓汤老底+1)" : "";
+        showActionBar(player, `§a捞食热腾腾的 ${picked.label}（${brothMeta?.label ?? "火锅"}）${bonusText}`);
         return;
     }
 
@@ -221,9 +417,7 @@ function handleHotpotInteract(event) {
             showActionBar(player, formatHotpotHud(block, state, boiling));
             return;
         }
-        for (const it of state.items) {
-            giveOrDropItem(player, it.itemId, 1);
-        }
+        for (const it of state.items) giveOrDropItem(player, it.itemId, 1);
         state.items = [];
         saveBlockState(stateKey, state);
         playBlockSound(block, "random.pop", 0.9);
@@ -270,43 +464,75 @@ function handleHotpotBreak(event) {
     const perm = event.brokenBlockPermutation;
     if (!perm || !HOTPOT_BLOCK_IDS.has(perm.type.id)) return;
     const block = event.block;
+    const dim = block.dimension;
+    const loc = { ...block.location };
+    const typeId = perm.type.id;
+
     const stateKey = makeBlockKey("hotpot", block);
     const state = loadBlockState(stateKey, defaultHotpotState);
     const dropLoc = block.center();
     for (const it of state.items || []) {
-        try {
-            block.dimension.spawnItem(new ItemStack(it.itemId, 1), dropLoc);
-        } catch {
-            // 忽略掉落异常
-        }
+        try { dim.spawnItem(new ItemStack(it.itemId, 1), dropLoc); } catch {}
     }
     deleteBlockState(stateKey);
     unregisterTrackedBlock(HOTPOT_INDEX_KEY, block);
+
+    system.run(() => refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId));
 }
 
-/** 每 80 tick（4 秒）检查沸腾火锅：同步沸腾状态、播蒸汽粒子、向周围 6 格玩家施加生命恢复 I（5 秒） */
+/** 每 12 tick（0.6 秒）在沸腾火锅液面生成按汤底染色的沸腾气泡与柔和白汽 */
+function tickHotpotBubbles() {
+    const tracked = listTrackedBlocks(HOTPOT_INDEX_KEY);
+    for (const entry of tracked) {
+        const pos = parseTrackedEntry(entry);
+        if (!pos) continue;
+        let block;
+        try { block = pos.dimension.getBlock(pos.location); } catch { continue; }
+        if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) continue;
+
+        const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+        if (scale === 0) continue;
+
+        const stateKey = makeBlockKey("hotpot", block);
+        const state = loadBlockState(stateKey, defaultHotpotState);
+        const boiling = hasClusterHeatSource(block) && hasAnyBroth(state);
+        syncHotpotVisuals(block, state, boiling);
+        if (!boiling) continue;
+
+        const primaryBroth = state.leftBroth || state.rightBroth;
+        const bubbleId = BROTH_BUBBLE_PARTICLE[primaryBroth] ?? "chinesedelight:hotpot_bubble_clear";
+        const cx = block.location.x + (scale === 2 ? 1.0 : 0.5);
+        const cz = block.location.z + (scale === 2 ? 1.0 : 0.5);
+        const cy = block.location.y + (scale === 3 ? 0.46 : (scale === 2 ? 0.40 : 0.35));
+
+        try {
+            pos.dimension.spawnParticle(bubbleId, { x: cx, y: cy, z: cz });
+            if (Math.random() < 0.65) {
+                pos.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: cx, y: cy + 0.06, z: cz });
+            }
+        } catch {
+            // 忽略粒子异常
+        }
+    }
+}
+
+/** 每 80 tick（4 秒）向沸腾火锅周围 6 格玩家施加生命恢复 I（5 秒） */
 function tickHotpotAura() {
     const tracked = listTrackedBlocks(HOTPOT_INDEX_KEY);
     for (const entry of tracked) {
         const pos = parseTrackedEntry(entry);
         if (!pos) continue;
         let block;
-        try {
-            block = pos.dimension.getBlock(pos.location);
-        } catch {
-            continue;
-        }
+        try { block = pos.dimension.getBlock(pos.location); } catch { continue; }
         if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) {
             unregisterTrackedBlock(HOTPOT_INDEX_KEY, { dimension: pos.dimension, location: pos.location });
             continue;
         }
         const stateKey = makeBlockKey("hotpot", block);
         const state = loadBlockState(stateKey, defaultHotpotState);
-        const boiling = hasHeatSourceBelow(block) && hasAnyBroth(state);
-        setHotpotBoiling(block, boiling);
+        const boiling = hasClusterHeatSource(block) && hasAnyBroth(state);
         if (!boiling) continue;
 
-        spawnBlockParticle(block, "minecraft:campfire_smoke_particle", 0.85);
         try {
             const players = pos.dimension.getPlayers({
                 location: block.center(),
@@ -324,27 +550,25 @@ function tickHotpotAura() {
 
 /** 初始化双态中式火锅系统 */
 export function initHotpotSystem() {
+    world.afterEvents.playerPlaceBlock.subscribe((ev) => {
+        if (!ev.block || !HOTPOT_BLOCK_IDS.has(ev.block.typeId)) return;
+        const dim = ev.block.dimension;
+        const loc = { ...ev.block.location };
+        const typeId = ev.block.typeId;
+        system.run(() => refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId));
+    });
     world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
-        try {
-            handleHotpotInteract(ev);
-        } catch (err) {
-            console.warn(`[ChineseDelight] hotpot interact error: ${err}`);
-        }
+        try { handleHotpotInteract(ev); } catch (err) { console.warn(`[ChineseDelight] hotpot interact error: ${err}`); }
     });
     world.afterEvents.playerBreakBlock.subscribe((ev) => {
-        try {
-            handleHotpotBreak(ev);
-        } catch (err) {
-            console.warn(`[ChineseDelight] hotpot break error: ${err}`);
-        }
+        try { handleHotpotBreak(ev); } catch (err) { console.warn(`[ChineseDelight] hotpot break error: ${err}`); }
     });
     world.afterEvents.worldLoad.subscribe(() => {
         system.runInterval(() => {
-            try {
-                tickHotpotAura();
-            } catch (err) {
-                console.warn(`[ChineseDelight] hotpot aura tick error: ${err}`);
-            }
+            try { tickHotpotBubbles(); } catch (err) { console.warn(`[ChineseDelight] hotpot bubble tick error: ${err}`); }
+        }, 12);
+        system.runInterval(() => {
+            try { tickHotpotAura(); } catch (err) { console.warn(`[ChineseDelight] hotpot aura tick error: ${err}`); }
         }, HOTPOT_AURA_INTERVAL);
     });
 }
