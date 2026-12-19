@@ -71,3 +71,7 @@ node scripts/pack.mjs
   - **海鲜水产**：蟹农乐事（`crabbersdelight`）、海洋乐事（`oceansdelight`）、海之乐事（`oceanic_delight`）
   - **高频蔬果油醋**：饺子乐事（`dumplings_delight`）、乡村乐事（`rusticdelight`）、玉米乐事（`corn_delight`）、凤梨乐事（`pineapple_delight`）
   - **酒水与茶饮**：饮酒作乐（`brewinandchewin`）、茶韵（`tea_aroma`）
+
+## 许可证（License）
+
+本项目采用 [GNU General Public License v3.0](LICENSE)（GPL-3.0）开源协议。
