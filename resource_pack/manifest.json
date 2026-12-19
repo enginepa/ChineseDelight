@@ -1,39 +1,51 @@
 {
-    "format_version": 2,
-    "header": {
-        "name": "pack.name",
-        "description": "pack.description",
-        "uuid": "0a364e42-a66f-437a-a409-3ee1f27c59ef",
-        "pack_scope": "world",
-        "version": [0, 3, 1],
-        "min_engine_version": [
-            1,
-            26,
-            0
-        ]
-    },
-    "modules": [
-        {
-            "description": "中餐乐事资源包",
-            "type": "resources",
-            "uuid": "210f7bb9-335a-40ce-8606-a64efe4759cc",
-            "version": [0, 3, 1]
-        }
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "0a364e42-a66f-437a-a409-3ee1f27c59ef",
+    "pack_scope": "world",
+    "version": [
+      0,
+      3,
+      2
     ],
-    "dependencies": [
-        {
-            "uuid": "3a0bf14d-e078-4b0b-864a-b3334b16f7ac",
-            "version": [0, 3, 1]
-        }
-    ],
-    "capabilities": [
-        "pbr"
-    ],
-    "metadata": {
-        "authors": [
-            "Engine"
-        ],
-        "product_type": "addon",
-        "license": "GPL-3.0"
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "中餐乐事资源包",
+      "type": "resources",
+      "uuid": "210f7bb9-335a-40ce-8606-a64efe4759cc",
+      "version": [
+        0,
+        3,
+        2
+      ]
     }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3a0bf14d-e078-4b0b-864a-b3334b16f7ac",
+      "version": [
+        0,
+        3,
+        2
+      ]
+    }
+  ],
+  "capabilities": [
+    "pbr"
+  ],
+  "metadata": {
+    "authors": [
+      "Engine"
+    ],
+    "product_type": "addon",
+    "license": "GPL-3.0"
+  }
 }

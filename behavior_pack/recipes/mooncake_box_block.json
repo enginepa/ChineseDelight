@@ -17,7 +17,7 @@
         "item": "minecraft:wheat"
       },
       "E": {
-        "item": "minecraft:egg"
+        "tag": "minecraft:egg"
       },
       "R": {
         "item": "chinesedelight:red_bean"

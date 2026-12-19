@@ -4,6 +4,7 @@
  * feat/addon-compat 分支：分类通配组已软兼容 9 个社区 V5.0.x (1.26.0+) 兄弟附属真实食材，未安装时自动兜底。
  */
 export const WOK_INGREDIENT_GROUPS = {
+    egg: ["minecraft:egg", "minecraft:brown_egg", "minecraft:blue_egg"],
     raw_pork: ["minecraft:porkchop", "farmersdelight:bacon"],
     raw_chicken: ["minecraft:chicken", "farmersdelight:chicken_cuts"],
     raw_beef: ["minecraft:beef", "chinesedelight:raw_beef_slice", "farmersdelight:minced_beef"],
@@ -142,7 +143,7 @@ export const WOK_RECIPES = [
     {
         id: "chinesedelight:arroz_chaufa",
         label: "秘鲁炒饭",
-        ingredients: ["#rice", "#raw_chicken", "minecraft:egg", "#scallion", "chinesedelight:soy_sauce"],
+        ingredients: ["#rice", "#raw_chicken", "#egg", "#scallion", "chinesedelight:soy_sauce"],
         stirCount: 2,
         container: "minecraft:bowl",
         count: 1

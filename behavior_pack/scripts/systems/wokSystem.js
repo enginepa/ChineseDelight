@@ -17,6 +17,7 @@ const WOK_BLOCK_ID = "chinesedelight:wok_block";
 const SPATULA_ID = "chinesedelight:iron_spatula";
 const WOK_STATE_PROP = "chinesedelight:wok_state";
 const MAX_WOK_SLOTS = 6;
+const BOTTLE_SEASONINGS = new Set(["chinesedelight:soy_sauce", "chinesedelight:chili_oil_sauce", "chinesedelight:soy_milk"]);
 
 /** 防止单次右键重复触发的冷却表 */
 const lastInteractTick = new Map();
@@ -126,6 +127,8 @@ function handleWokInteract(event) {
         spawnBlockParticle(block, "minecraft:basic_smoke_particle", 0.55);
 
         if (state.stirs >= recipe.stirCount) {
+            const bottleCount = (state.items || []).filter(id => BOTTLE_SEASONINGS.has(id)).length;
+            if (bottleCount > 0) giveOrDropItem(player, "minecraft:glass_bottle", bottleCount);
             state.items = [];
             state.stirs = 0;
             state.readyId = recipe.id;

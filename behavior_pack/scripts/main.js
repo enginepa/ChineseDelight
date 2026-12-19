@@ -1,4 +1,4 @@
-import { EquipmentSlot, system } from "@minecraft/server";
+import { EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import { registerAllRecipes } from "./register/recipeRegister.js";
 import { initPeanutDrops } from "./systems/peanutDrops.js";
 import { initBuffEngine } from "./systems/buffEngine.js";
@@ -36,3 +36,23 @@ initTableDisplay();
 initWokSystem();
 initSteamerSystem();
 initHotpotSystem();
+
+/** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
+world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
+    try {
+        const block = event.block;
+        if (!block || block.typeId !== "chinesedelight:mooncake_box_block") return;
+        const stage = block.permutation.getState("farmersdelight:food_block_stage");
+        if (stage !== 3) return;
+        const dim = block.dimension;
+        const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+        system.runTimeout(() => {
+            try {
+                const after = dim.getBlock(loc);
+                if (!after || after.typeId === "minecraft:air") {
+                    dim.spawnItem(new ItemStack("minecraft:paper", 1), { x: loc.x + 0.5, y: loc.y + 0.25, z: loc.z + 0.5 });
+                }
+            } catch {}
+        }, 1);
+    } catch {}
+});

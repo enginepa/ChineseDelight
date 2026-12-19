@@ -18,7 +18,7 @@
         "item": "chinesedelight:soy_sauce"
       },
       {
-        "item": "minecraft:egg"
+        "tag": "minecraft:egg"
       }
     ],
     "unlock": [
@@ -26,9 +26,15 @@
         "item": "chinesedelight:soy_sauce"
       }
     ],
-    "result": {
-      "item": "chinesedelight:mooncake_meat",
-      "count": 2
-    }
+    "result": [
+      {
+        "item": "chinesedelight:mooncake_meat",
+        "count": 2
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ]
   }
 }

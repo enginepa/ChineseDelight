@@ -30,7 +30,8 @@
       "minecraft:use_modifiers": {
         "movement_modifier": 0.4,
         "use_duration": 1.6
-      }
+      },
+      "farmersdelight:remainder": "minecraft:glass_bottle"
     }
   }
 }

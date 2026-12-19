@@ -18,7 +18,7 @@
           "enabled_states": [
             "minecraft:cardinal_direction"
           ],
-          "y_rotation_offset": 0.0
+          "y_rotation_offset": 180
         }
       }
     },
@@ -115,7 +115,7 @@
         "seconds_to_destroy": 1.2
       },
       "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 3.0
+        "explosion_resistance": 3
       },
       "minecraft:light_dampening": 0,
       "minecraft:loot": "loot_tables/chinesedelight/cookware/wok_block.json"
