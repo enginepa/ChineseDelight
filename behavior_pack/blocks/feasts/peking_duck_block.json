@@ -1,0 +1,183 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "chinesedelight:peking_duck_block",
+      "menu_category": {
+        "category": "equipment",
+        "group": "farmersdelight:itemGroup.name.miscFood"
+      },
+      "states": {
+        "farmersdelight:food_block_stage": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 0.0
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage0"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage1",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage2",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage3",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage4",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage5",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage6",
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_leftover.json"
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "components": {
+      "farmersdelight:dish": {
+        "servings": 6,
+        "has_leftovers": true,
+        "contents": "chinesedelight:peking_duck",
+        "utensil": "minecraft:bowl"
+      },
+      "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "peking_duck_block",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:loot": "loot_tables/chinesedelight/feasts/peking_duck_block.json",
+      "minecraft:collision_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          8,
+          12
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          8,
+          12
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.8
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0.25
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:connection_rule": {
+        "accepts_connections_from": "none"
+      },
+      "minecraft:redstone_conductivity": {
+        "allows_wire_to_step_down": false
+      },
+      "tag:farmersdelight:blockfood": {}
+    }
+  }
+}
