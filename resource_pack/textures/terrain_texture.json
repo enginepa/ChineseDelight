@@ -141,6 +141,18 @@
     },
     "iron_hotpot": {
       "textures": "textures/blocks/chinesedelight/iron_hotpot"
+    },
+    "feast_plate_4_vessel": {
+      "textures": "textures/blocks/chinesedelight/feast_plate_4_vessel"
+    },
+    "feast_plate_6_vessel": {
+      "textures": "textures/blocks/chinesedelight/feast_plate_6_vessel"
+    },
+    "feast_pot_4_vessel": {
+      "textures": "textures/blocks/chinesedelight/feast_pot_4_vessel"
+    },
+    "plated_dish_vessel": {
+      "textures": "textures/blocks/chinesedelight/plated_dish_vessel"
     }
   }
 }

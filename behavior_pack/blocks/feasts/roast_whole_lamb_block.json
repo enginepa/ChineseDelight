@@ -23,56 +23,14 @@
           "enabled_states": [
             "minecraft:cardinal_direction"
           ],
-          "y_rotation_offset": 0.0
+          "y_rotation_offset": 0
         }
       }
     },
     "permutations": [
       {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 0",
+        "condition": "query.block_state('farmersdelight:food_block_stage') >= 1",
         "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage0"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 1",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage1",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 2",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage2",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 3",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage3",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 4",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage4",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 5",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage5",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 6",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage6",
           "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_leftover.json"
         }
       },
@@ -132,10 +90,25 @@
         "contents": "chinesedelight:roast_whole_lamb",
         "utensil": "minecraft:bowl"
       },
-      "minecraft:geometry": "geometry.chinesedelight_feast_plate_6_stage0",
+      "minecraft:geometry": {
+        "identifier": "geometry.chinesedelight_feast_plate_6",
+        "bone_visibility": {
+          "vessel": true,
+          "serving_1": "query.block_state('farmersdelight:food_block_stage') <= 5",
+          "serving_2": "query.block_state('farmersdelight:food_block_stage') <= 4",
+          "serving_3": "query.block_state('farmersdelight:food_block_stage') <= 3",
+          "serving_4": "query.block_state('farmersdelight:food_block_stage') <= 2",
+          "serving_5": "query.block_state('farmersdelight:food_block_stage') <= 1",
+          "serving_6": "query.block_state('farmersdelight:food_block_stage') == 0"
+        }
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "roast_whole_lamb_block",
+          "render_method": "alpha_test"
+        },
+        "vessel": {
+          "texture": "feast_plate_6_vessel",
           "render_method": "alpha_test"
         }
       },

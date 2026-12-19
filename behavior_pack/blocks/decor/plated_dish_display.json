@@ -29,7 +29,7 @@
           "enabled_states": [
             "minecraft:cardinal_direction"
           ],
-          "y_rotation_offset": 0.0
+          "y_rotation_offset": 0
         }
       }
     },
@@ -40,6 +40,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_mapo_tofu",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -53,6 +57,10 @@
             "*": {
               "texture": "dish_kung_pao_chicken",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/kung_pao_chicken.json"
@@ -64,6 +72,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_twice_cooked_pork",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -77,6 +89,10 @@
             "*": {
               "texture": "dish_dongpo_pork",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/dongpo_pork.json"
@@ -88,6 +104,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_guo_bao_rou",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -101,6 +121,10 @@
             "*": {
               "texture": "dish_sweet_sour_pork_ribs",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/sweet_sour_pork_ribs.json"
@@ -112,6 +136,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_laziji",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -125,6 +153,10 @@
             "*": {
               "texture": "dish_steamed_pork_rice_flour",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/steamed_pork_rice_flour.json"
@@ -136,6 +168,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_stinky_mandarin_fish",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -149,6 +185,10 @@
             "*": {
               "texture": "dish_three_cup_chicken",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/three_cup_chicken.json"
@@ -160,6 +200,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_typhoon_shelter_crab",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -173,6 +217,10 @@
             "*": {
               "texture": "dish_braised_crayfish",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/braised_crayfish.json"
@@ -185,6 +233,10 @@
             "*": {
               "texture": "dish_char_siu",
               "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
+              "render_method": "alpha_test"
             }
           },
           "minecraft:loot": "loot_tables/chinesedelight/dishes/char_siu.json"
@@ -196,6 +248,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "dish_hand_grabbed_mutton",
+              "render_method": "alpha_test"
+            },
+            "vessel": {
+              "texture": "plated_dish_vessel",
               "render_method": "alpha_test"
             }
           },
@@ -257,6 +313,10 @@
       "minecraft:material_instances": {
         "*": {
           "texture": "plated_dish_default",
+          "render_method": "alpha_test"
+        },
+        "vessel": {
+          "texture": "plated_dish_vessel",
           "render_method": "alpha_test"
         }
       },

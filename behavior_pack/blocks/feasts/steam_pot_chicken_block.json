@@ -21,42 +21,14 @@
           "enabled_states": [
             "minecraft:cardinal_direction"
           ],
-          "y_rotation_offset": 0.0
+          "y_rotation_offset": 0
         }
       }
     },
     "permutations": [
       {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 0",
+        "condition": "query.block_state('farmersdelight:food_block_stage') >= 1",
         "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage0"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 1",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage1",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/steam_pot_chicken_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 2",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage2",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/steam_pot_chicken_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 3",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage3",
-          "minecraft:loot": "loot_tables/chinesedelight/feasts/steam_pot_chicken_leftover.json"
-        }
-      },
-      {
-        "condition": "query.block_state('farmersdelight:food_block_stage') == 4",
-        "components": {
-          "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage4",
           "minecraft:loot": "loot_tables/chinesedelight/feasts/steam_pot_chicken_leftover.json"
         }
       },
@@ -116,10 +88,23 @@
         "contents": "chinesedelight:steam_pot_chicken",
         "utensil": "minecraft:bowl"
       },
-      "minecraft:geometry": "geometry.chinesedelight_feast_pot_4_stage0",
+      "minecraft:geometry": {
+        "identifier": "geometry.chinesedelight_feast_pot_4",
+        "bone_visibility": {
+          "vessel": true,
+          "serving_1": "query.block_state('farmersdelight:food_block_stage') <= 3",
+          "serving_2": "query.block_state('farmersdelight:food_block_stage') <= 2",
+          "serving_3": "query.block_state('farmersdelight:food_block_stage') <= 1",
+          "serving_4": "query.block_state('farmersdelight:food_block_stage') == 0"
+        }
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "steam_pot_chicken_block",
+          "render_method": "alpha_test"
+        },
+        "vessel": {
+          "texture": "feast_pot_4_vessel",
           "render_method": "alpha_test"
         }
       },
