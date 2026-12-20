@@ -4,19 +4,19 @@
     {
       "description": {
         "identifier": "geometry.chinesedelight_bamboo_chopsticks",
-        "texture_width": 64,
-        "texture_height": 64,
+        "texture_width": 32,
+        "texture_height": 32,
         "visible_bounds_width": 2,
-        "visible_bounds_height": 1.5,
+        "visible_bounds_height": 2.5,
         "visible_bounds_offset": [
           0,
-          0.25,
+          0.75,
           0
         ]
       },
       "bones": [
         {
-          "name": "bamboo_chopsticks",
+          "name": "chopsticks",
           "pivot": [
             0,
             0,
@@ -25,107 +25,161 @@
           "cubes": [
             {
               "origin": [
-                -0.1,
                 0,
-                -7
+                0,
+                -0.5
               ],
               "size": [
-                0.6,
-                0.6,
-                10
+                1,
+                12,
+                1
               ],
-              "pivot": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                3,
-                0
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    2,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    1,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    3,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    9,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
             },
             {
               "origin": [
-                -0.15,
-                -0.05,
-                3
+                -1.5,
+                0,
+                -0.5
               ],
               "size": [
-                0.7,
-                0.7,
-                3.8
+                1,
+                12,
+                1
               ],
               "pivot": [
-                0,
-                0,
-                0
-              ],
-              "rotation": [
-                0,
-                3,
-                0
-              ],
-              "uv": [
-                0,
-                0
-              ]
-            },
-            {
-              "origin": [
                 -1,
-                0.7,
-                -7
-              ],
-              "size": [
-                0.6,
-                0.6,
-                10
-              ],
-              "pivot": [
-                0,
                 0,
                 0
               ],
               "rotation": [
-                4,
-                -4,
-                0
-              ],
-              "uv": [
-                0,
-                0
-              ]
-            },
-            {
-              "origin": [
-                -1.05,
-                0.65,
-                3
-              ],
-              "size": [
-                0.7,
-                0.7,
-                3.8
-              ],
-              "pivot": [
                 0,
                 0,
-                0
+                -22.5
               ],
-              "rotation": [
-                4,
-                -4,
-                0
-              ],
-              "uv": [
-                0,
-                0
-              ]
+              "uv": {
+                "north": {
+                  "uv": [
+                    4,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    6,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    5,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    10,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    11,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
             }
           ],
           "binding": "q.item_slot_to_bone_name(c.item_slot)"
