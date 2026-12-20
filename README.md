@@ -2,7 +2,7 @@
 
 面向《我的世界》基岩版（Minecraft: Bedrock Edition `1.26.0+`）的 **农夫乐事（Farmer's Delight）** 中式美食扩展附属。
 
-- **当前版本**：`v0.6.0`
+- **当前版本**：`v0.7.0`
 - **适用版本**：Minecraft Bedrock Edition `1.26.0+`
 - **必需前置**：Farmer's Delight（农夫乐事基岩版）`V5.0.5+`
 - **作者**：`Engine`

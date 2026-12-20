@@ -7,7 +7,7 @@
     "pack_scope": "world",
     "version": [
       0,
-      6,
+      7,
       0
     ],
     "min_engine_version": [
@@ -23,7 +23,7 @@
       "uuid": "210f7bb9-335a-40ce-8606-a64efe4759cc",
       "version": [
         0,
-        6,
+        7,
         0
       ]
     }
@@ -33,7 +33,7 @@
       "uuid": "3a0bf14d-e078-4b0b-864a-b3334b16f7ac",
       "version": [
         0,
-        6,
+        7,
         0
       ]
     }

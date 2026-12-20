@@ -22,6 +22,6 @@
 
 ## 3. 验收、打包与 Git 纪律
 - **默认验收命令**：`node tests/validate.mjs`（必须返回退出码 `0`）。
-- **纯净打包命令**：`node scripts/pack.mjs`（产出 `dist/ChineseDelight-v<version>.mcaddon`）。
+- **纯净打包命令**：`node scripts/pack.mjs`（按 `<ModName>-v<ModVersion>-<GameVersion>.mcaddon` 产出，如 `dist/ChineseDelight-v0.7.0-1.26.0.mcaddon`，末尾为游戏版本 `min_engine_version` 而非支持包版本）。
 - **Git 提交前门禁**：仓库已配置 `.githooks/pre-commit`，自动拦截 `.local/`、本机绝对路径与疑似密钥，并执行 `node tests/validate.mjs`。
 - **Worker 派单边界**：使用 OpenCode 批量落盘 JSON/贴图索引/配方数据或脚本样板时，严格限定文件白名单与 `.local/SPEC.md` 冻结 ID，禁止 Worker 执行 `git commit` 或触碰 `.local/`，退出后由主模型审查 `git diff` 并运行 `node tests/validate.mjs` 验收。

@@ -8,6 +8,7 @@ const rootDir = path.resolve(__dirname, "..");
 const bpManifestPath = path.join(rootDir, "behavior_pack", "manifest.json");
 const bpManifest = JSON.parse(fs.readFileSync(bpManifestPath, "utf8"));
 const version = (bpManifest.header?.version ?? [0, 1, 0]).join(".");
+const gameVersion = (bpManifest.header?.min_engine_version ?? [1, 26, 0]).join(".");
 
 // Run validation first
 execFileSync(process.execPath, [path.join(rootDir, "tests", "validate.mjs")], {
@@ -16,7 +17,7 @@ execFileSync(process.execPath, [path.join(rootDir, "tests", "validate.mjs")], {
 
 const distDir = path.join(rootDir, "dist");
 fs.mkdirSync(distDir, { recursive: true });
-const outFile = path.join(distDir, `ChineseDelight-v${version}.mcaddon`);
+const outFile = path.join(distDir, `ChineseDelight-v${version}-${gameVersion}.mcaddon`);
 if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
 
 // Use .NET ZipFile with forward slashes strictly packaging behavior_pack and resource_pack
