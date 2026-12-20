@@ -8,6 +8,10 @@
         "group": "farmersdelight:itemGroup.name.miscFood"
       },
       "states": {
+        "chinesedelight:layers": [
+          1,
+          2
+        ],
         "chinesedelight:has_lid": [
           false,
           true
@@ -74,6 +78,64 @@
             ]
           }
         }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:layers') == 1",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              8,
+              14
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              8,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:layers') == 2",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              16,
+              14
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              16,
+              14
+            ]
+          }
+        }
       }
     ],
     "components": {
@@ -81,8 +143,10 @@
       "minecraft:geometry": {
         "identifier": "geometry.chinesedelight_bamboo_steamer",
         "bone_visibility": {
-          "basket": true,
-          "lid": "query.block_state('chinesedelight:has_lid') == true"
+          "tier1": true,
+          "tier2": "query.block_state('chinesedelight:layers') == 2",
+          "lid_low": "query.block_state('chinesedelight:layers') == 1 && query.block_state('chinesedelight:has_lid') == true",
+          "lid_high": "query.block_state('chinesedelight:layers') == 2 && query.block_state('chinesedelight:has_lid') == true"
         }
       },
       "minecraft:material_instances": {

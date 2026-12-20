@@ -473,10 +473,14 @@ gametest.register("cd_e2e", "cookware_steamer_hotpot", async (test) => {
     }
     await waitTicks(4);
 
-    // 顶层放生肉包（baseTicks=160）并加竹盖，假人站在另一侧石台避免干扰主假人
+    // 顶层持竹蒸笼右键原位合笼（半砖式 1 格 2 笼：layers 1 -> 2），再放生肉包并加竹盖
     test.getBlock({ x: 3, y: 3, z: 5 }).setType("minecraft:stone");
     const topPlayer = test.spawnSimulatedPlayer({ x: 3, y: 4, z: 5 }, "cd_steamer_top", GameMode.Survival);
     await waitTicks(2);
+    await useHeldOnBlock(topPlayer, "chinesedelight:bamboo_steamer", { x: 4, y: 5, z: 5 }, Direction.West, 1);
+    const mergedLayers = test.getBlock({ x: 4, y: 5, z: 5 }).permutation.getState("chinesedelight:layers");
+    if (mergedLayers !== 2) failures.push(\`steamer half-slab merge failed: layers=\${mergedLayers}\`);
+
     await useHeldOnBlock(topPlayer, "chinesedelight:raw_baozi_meat", { x: 4, y: 5, z: 5 }, Direction.West, 1);
     await useHeldOnBlock(topPlayer, "chinesedelight:bamboo_steamer_lid", { x: 4, y: 5, z: 5 }, Direction.West, 1);
 

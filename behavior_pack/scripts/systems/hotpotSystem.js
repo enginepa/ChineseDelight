@@ -88,27 +88,52 @@ function setBlockStateSafe(block, stateName, value) {
     }
 }
 
+function setBlockStatesSafe(block, updates) {
+    try {
+        let perm = block.permutation;
+        let changed = false;
+        for (const [k, v] of Object.entries(updates)) {
+            if (perm.getState(k) !== v) {
+                perm = perm.withState(k, v);
+                changed = true;
+            }
+        }
+        if (changed) block.setPermutation(perm);
+    } catch {
+        // 忽略状态写入异常
+    }
+}
+
+function getClusterBlocks(masterBlock) {
+    const out = [masterBlock];
+    try {
+        const scale = masterBlock.permutation.getState(POT_SCALE_STATE) ?? 1;
+        if (scale !== 2 && scale !== 3) return out;
+        const dim = masterBlock.dimension;
+        const { x, y, z } = masterBlock.location;
+        const offsets = scale === 3
+            ? [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]
+            : [[1,0],[0,1],[1,1]];
+        for (const [dx, dz] of offsets) {
+            const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
+            if (nb && nb.typeId === masterBlock.typeId) out.push(nb);
+        }
+    } catch {
+        // 忽略区块读取异常
+    }
+    return out;
+}
+
 function syncHotpotVisuals(block, state, boiling) {
-    setBlockStateSafe(block, BOILING_STATE, boiling);
     const primaryBroth = state.leftBroth || state.rightBroth;
     const visualIdx = primaryBroth ? (BROTH_VISUAL_INDEX[primaryBroth] ?? 1) : 0;
-    setBlockStateSafe(block, BROTH_VISUAL_STATE, visualIdx);
-
-    // 2x2 四象限大锅：同步所有 4 格的汤底、沸腾与鸳鸯状态
-    const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
-    if (scale === 2) {
-        const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
-        const dim = block.dimension;
-        const { x, y, z } = block.location;
-        for (const [dx, dz] of [[1, 0], [0, 1], [1, 1]]) {
-            try {
-                const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
-                if (!nb || nb.typeId !== block.typeId) continue;
-                setBlockStateSafe(nb, BOILING_STATE, boiling);
-                setBlockStateSafe(nb, BROTH_VISUAL_STATE, visualIdx);
-                setBlockStateSafe(nb, DIVIDED_STATE, divided);
-            } catch {}
-        }
+    const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
+    for (const member of getClusterBlocks(block)) {
+        setBlockStatesSafe(member, {
+            [BOILING_STATE]: boiling,
+            [BROTH_VISUAL_STATE]: visualIdx,
+            [DIVIDED_STATE]: divided
+        });
     }
 }
 
@@ -138,66 +163,104 @@ function isSquareFull(dim, x0, y, z0, size, typeId) {
     return true;
 }
 
-/** 扫描并自动合并 3x3 / 2x2 同类火锅簇，其余恢复 1x1 */
+/** 8 邻域 BFS 扫描整片相连同类火锅，优先合并 3x3、其次 2x2，其余全部还原 1x1，杜绝隐形占位格残留 */
 function refreshHotpotCluster(dim, cx, y, cz, typeId) {
-    const cells = [];
-    for (let dx = -2; dx <= 2; dx++) {
-        for (let dz = -2; dz <= 2; dz++) {
-            if (isSamePot(dim, cx + dx, y, cz + dz, typeId)) {
-                cells.push({ x: cx + dx, z: cz + dz });
-            }
-        }
-    }
-    const assigned = new Set();
     const keyOf = (x, z) => `${x},${z}`;
+    const visited = new Set();
+    const cells = [];
+    const queue = [];
 
-    // 优先检测 3x3
-    for (let ox = cx - 2; ox <= cx; ox++) {
-        for (let oz = cz - 2; oz <= cz; oz++) {
-            if (!isSquareFull(dim, ox, y, oz, 3, typeId)) continue;
-            let overlap = false;
-            for (let dx = 0; dx < 3 && !overlap; dx++) {
-                for (let dz = 0; dz < 3; dz++) {
-                    if (assigned.has(keyOf(ox + dx, oz + dz))) { overlap = true; break; }
-                }
+    // 起点与 8 邻域入队（支持拆掉中心或边缘一格后仍能扫到整片相邻火锅）
+    for (let dx = -1; dx <= 1; dx++) {
+        for (let dz = -1; dz <= 1; dz++) {
+            const nx = cx + dx;
+            const nz = cz + dz;
+            const k = keyOf(nx, nz);
+            if (visited.has(k)) continue;
+            if (isSamePot(dim, nx, y, nz, typeId)) {
+                visited.add(k);
+                queue.push({ x: nx, z: nz });
             }
-            if (overlap) continue;
-            for (let dx = 0; dx < 3; dx++) {
-                for (let dz = 0; dz < 3; dz++) {
-                    const bx = ox + dx, bz = oz + dz;
-                    assigned.add(keyOf(bx, bz));
-                    const b = dim.getBlock({ x: bx, y, z: bz });
-                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, (dx === 1 && dz === 1) ? 3 : 0);
+        }
+    }
+
+    const MAX_SCAN = 64;
+    while (queue.length > 0 && cells.length < MAX_SCAN) {
+        const cur = queue.shift();
+        cells.push(cur);
+        for (let dx = -1; dx <= 1; dx++) {
+            for (let dz = -1; dz <= 1; dz++) {
+                if (dx === 0 && dz === 0) continue;
+                const nx = cur.x + dx;
+                const nz = cur.z + dz;
+                const k = keyOf(nx, nz);
+                if (visited.has(k)) continue;
+                if (isSamePot(dim, nx, y, nz, typeId)) {
+                    visited.add(k);
+                    queue.push({ x: nx, z: nz });
                 }
             }
         }
     }
 
-    // 其次检测 2x2（四象限零漂移：NW=2, NE=4, SW=5, SE=6）
-    for (let ox = cx - 2; ox <= cx + 1; ox++) {
-        for (let oz = cz - 2; oz <= cz + 1; oz++) {
-            if (!isSquareFull(dim, ox, y, oz, 2, typeId)) continue;
-            let overlap = false;
-            for (let dx = 0; dx < 2 && !overlap; dx++) {
-                for (let dz = 0; dz < 2; dz++) {
-                    if (assigned.has(keyOf(ox + dx, oz + dz))) { overlap = true; break; }
-                }
+    if (cells.length === 0) return;
+
+    // 稳定按 (x, z) 升序排序，保证多方块划分确定且不抖动
+    cells.sort((a, b) => (a.x - b.x) || (a.z - b.z));
+    const cellSet = new Set(cells.map((c) => keyOf(c.x, c.z)));
+    const assigned = new Set();
+
+    const hasSquare = (ox, oz, size) => {
+        for (let dx = 0; dx < size; dx++) {
+            for (let dz = 0; dz < size; dz++) {
+                const k = keyOf(ox + dx, oz + dz);
+                if (!cellSet.has(k) || assigned.has(k)) return false;
             }
-            if (overlap) continue;
-            const quadMap = [[2, 5], [4, 6]]; // quadMap[dx][dz]: (0,0)=2(NW), (1,0)=4(NE), (0,1)=5(SW), (1,1)=6(SE)
-            for (let dx = 0; dx < 2; dx++) {
-                for (let dz = 0; dz < 2; dz++) {
-                    const bx = ox + dx, bz = oz + dz;
-                    assigned.add(keyOf(bx, bz));
-                    const b = dim.getBlock({ x: bx, y, z: bz });
-                    if (b) setBlockStateSafe(b, POT_SCALE_STATE, quadMap[dx][dz]);
-                }
-            }
-            const master = dim.getBlock({ x: ox, y, z: oz });
-            if (master) {
-                const st = loadBlockState(makeBlockKey("hotpot", master), defaultHotpotState);
-                syncHotpotVisuals(master, st, hasClusterHeatSource(master) && hasAnyBroth(st));
-            }
+        }
+        return true;
+    };
+
+    // 优先检测 3x3：中心格 pot_scale=3，四边 pot_scale=4，四角 pot_scale=5（全实体拼合 48x48，无隐形格）
+    const DIR_STATE = "minecraft:cardinal_direction";
+    const CELL_3X3 = [
+        [0, 0, 5, "north"], [1, 0, 4, "north"], [2, 0, 5, "east"],
+        [0, 1, 4, "west"],  [1, 1, 3, "north"], [2, 1, 4, "east"],
+        [0, 2, 5, "west"],  [1, 2, 4, "south"], [2, 2, 5, "south"]
+    ];
+    for (const c of cells) {
+        if (!hasSquare(c.x, c.z, 3)) continue;
+        for (const [dx, dz, sc, dir] of CELL_3X3) {
+            const bx = c.x + dx;
+            const bz = c.z + dz;
+            assigned.add(keyOf(bx, bz));
+            const b = dim.getBlock({ x: bx, y, z: bz });
+            if (b) setBlockStatesSafe(b, { [POT_SCALE_STATE]: sc, [DIR_STATE]: dir });
+        }
+        const center = dim.getBlock({ x: c.x + 1, y, z: c.z + 1 });
+        if (center) {
+            const st = loadBlockState(makeBlockKey("hotpot", center), defaultHotpotState);
+            syncHotpotVisuals(center, st, hasClusterHeatSource(center) && hasAnyBroth(st));
+        }
+    }
+
+    // 其次检测 2x2：四角无缝拼合 pot_scale=2（32x32 全实体，西北角为主格）
+    const CELL_2X2 = [
+        [0, 0, "north"], [1, 0, "east"],
+        [0, 1, "west"],  [1, 1, "south"]
+    ];
+    for (const c of cells) {
+        if (!hasSquare(c.x, c.z, 2)) continue;
+        for (const [dx, dz, dir] of CELL_2X2) {
+            const bx = c.x + dx;
+            const bz = c.z + dz;
+            assigned.add(keyOf(bx, bz));
+            const b = dim.getBlock({ x: bx, y, z: bz });
+            if (b) setBlockStatesSafe(b, { [POT_SCALE_STATE]: 2, [DIR_STATE]: dir });
+        }
+        const master = dim.getBlock({ x: c.x, y, z: c.z });
+        if (master) {
+            const st = loadBlockState(makeBlockKey("hotpot", master), defaultHotpotState);
+            syncHotpotVisuals(master, st, hasClusterHeatSource(master) && hasAnyBroth(st));
         }
     }
 
@@ -205,36 +268,47 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
     for (const c of cells) {
         if (assigned.has(keyOf(c.x, c.z))) continue;
         const b = dim.getBlock({ x: c.x, y, z: c.z });
-        if (b) setBlockStateSafe(b, POT_SCALE_STATE, 1);
+        if (b) {
+            setBlockStateSafe(b, POT_SCALE_STATE, 1);
+            const st = loadBlockState(makeBlockKey("hotpot", b), defaultHotpotState);
+            syncHotpotVisuals(b, st, hasHeatSourceBelow(b) && hasAnyBroth(st));
+        }
     }
 }
 
-/** 若玩家点击的是合并从格（2x2 的 NE/SW/SE 象限或 3x3 外圈从格），自动路由到所属主锅方块 */
+/** 若玩家点击的是 2x2 / 3x3 从格，路由到所属主锅方块；若孤立则自动自愈回 1x1 */
 function resolveMasterHotpot(block) {
     try {
-        const scale = block.permutation.getState(POT_SCALE_STATE);
+        const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+        if (scale === 1 || scale === 3) return block;
+        const dir = block.permutation.getState("minecraft:cardinal_direction") ?? "north";
         const dim = block.dimension;
         const { x, y, z } = block.location;
-        if (scale === 4) {
-            const m = dim.getBlock({ x: x - 1, y, z });
-            if (m && m.typeId === block.typeId) return m;
-        } else if (scale === 5) {
-            const m = dim.getBlock({ x, y, z: z - 1 });
-            if (m && m.typeId === block.typeId) return m;
-        } else if (scale === 6) {
-            const m = dim.getBlock({ x: x - 1, y, z: z - 1 });
-            if (m && m.typeId === block.typeId) return m;
+
+        if (scale === 2) {
+            if (dir === "north") return block;
+            const off = dir === "east" ? [-1, 0] : dir === "south" ? [-1, -1] : [0, -1];
+            const nb = dim.getBlock({ x: x + off[0], y, z: z + off[1] });
+            if (nb && nb.typeId === block.typeId && nb.permutation.getState(POT_SCALE_STATE) === 2
+                && nb.permutation.getState("minecraft:cardinal_direction") === "north") {
+                return nb;
+            }
+            setBlockStateSafe(block, POT_SCALE_STATE, 1);
+            return block;
         }
-        if (scale > 0) return block;
-        for (let dx = -1; dx <= 1; dx++) {
-            for (let dz = -1; dz <= 1; dz++) {
-                if (dx === 0 && dz === 0) continue;
-                const nb = dim.getBlock({ x: x + dx, y, z: z + dz });
-                if (nb && nb.typeId === block.typeId) {
-                    const ns = nb.permutation.getState(POT_SCALE_STATE);
-                    if (ns === 2 || ns === 3) return nb;
+
+        if (scale === 4 || scale === 5) {
+            const offMap4 = { north: [0, 1], east: [-1, 0], south: [0, -1], west: [1, 0] };
+            const offMap5 = { north: [1, 1], east: [-1, 1], south: [-1, -1], west: [1, -1] };
+            const off = (scale === 4 ? offMap4 : offMap5)[dir];
+            if (off) {
+                const nb = dim.getBlock({ x: x + off[0], y, z: z + off[1] });
+                if (nb && nb.typeId === block.typeId && nb.permutation.getState(POT_SCALE_STATE) === 3) {
+                    return nb;
                 }
             }
+            setBlockStateSafe(block, POT_SCALE_STATE, 1);
+            return block;
         }
     } catch {
         // 忽略查找异常

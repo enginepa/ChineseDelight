@@ -27,12 +27,10 @@
         ],
         "chinesedelight:pot_scale": [
           1,
-          0,
           2,
           3,
           4,
-          5,
-          6
+          5
         ]
       },
       "traits": {
@@ -46,19 +44,7 @@
     },
     "permutations": [
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 1 && query.block_state('minecraft:cardinal_direction') == 'north'",
-        "components": {
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 1 && query.block_state('minecraft:cardinal_direction') == 'south'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -70,7 +56,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 1 && query.block_state('minecraft:cardinal_direction') == 'west'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'east'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -82,7 +68,19 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 1 && query.block_state('minecraft:cardinal_direction') == 'east'",
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('minecraft:cardinal_direction') == 'west'",
         "components": {
           "minecraft:transformation": {
             "rotation": [
@@ -97,19 +95,12 @@
         "condition": "query.block_state('chinesedelight:pot_scale') == 2",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.chinesedelight_iron_hotpot_q",
+            "identifier": "geometry.chinesedelight_iron_hotpot_corner",
             "bone_visibility": {
               "pot": true,
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 6)",
-              "broth": "query.block_state('chinesedelight:broth_visual') > 0"
+              "broth": "query.block_state('chinesedelight:broth_visual') > 0",
+              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')"
             }
-          },
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              0,
-              0
-            ]
           },
           "minecraft:collision_box": {
             "origin": [
@@ -119,7 +110,7 @@
             ],
             "size": [
               16,
-              7,
+              8,
               16
             ]
           },
@@ -131,7 +122,44 @@
             ],
             "size": [
               16,
-              7,
+              8,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:pot_scale') == 3",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.chinesedelight_iron_hotpot_center",
+            "bone_visibility": {
+              "pot": true,
+              "broth": "query.block_state('chinesedelight:broth_visual') > 0",
+              "divider": "query.block_state('chinesedelight:is_divided') == true"
+            }
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              8,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              8,
               16
             ]
           }
@@ -141,19 +169,12 @@
         "condition": "query.block_state('chinesedelight:pot_scale') == 4",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.chinesedelight_iron_hotpot_q",
+            "identifier": "geometry.chinesedelight_iron_hotpot_edge",
             "bone_visibility": {
               "pot": true,
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 6)",
-              "broth": "query.block_state('chinesedelight:broth_visual') > 0"
+              "broth": "query.block_state('chinesedelight:broth_visual') > 0",
+              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')"
             }
-          },
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              270,
-              0
-            ]
           },
           "minecraft:collision_box": {
             "origin": [
@@ -163,7 +184,7 @@
             ],
             "size": [
               16,
-              7,
+              8,
               16
             ]
           },
@@ -175,7 +196,7 @@
             ],
             "size": [
               16,
-              7,
+              8,
               16
             ]
           }
@@ -185,20 +206,13 @@
         "condition": "query.block_state('chinesedelight:pot_scale') == 5",
         "components": {
           "minecraft:geometry": {
-            "identifier": "geometry.chinesedelight_iron_hotpot_q",
+            "identifier": "geometry.chinesedelight_iron_hotpot_corner",
             "bone_visibility": {
               "pot": true,
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 6)",
-              "broth": "query.block_state('chinesedelight:broth_visual') > 0"
+              "broth": "query.block_state('chinesedelight:broth_visual') > 0",
+              "divider": false
             }
           },
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              90,
-              0
-            ]
-          },
           "minecraft:collision_box": {
             "origin": [
               -8,
@@ -207,7 +221,7 @@
             ],
             "size": [
               16,
-              7,
+              8,
               16
             ]
           },
@@ -219,97 +233,7 @@
             ],
             "size": [
               16,
-              7,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 6",
-        "components": {
-          "minecraft:geometry": {
-            "identifier": "geometry.chinesedelight_iron_hotpot_q",
-            "bone_visibility": {
-              "pot": true,
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 6)",
-              "broth": "query.block_state('chinesedelight:broth_visual') > 0"
-            }
-          },
-          "minecraft:transformation": {
-            "rotation": [
-              0,
-              180,
-              0
-            ]
-          },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              7,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              7,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 3",
-        "components": {
-          "minecraft:transformation": {
-            "scale": [
-              1.8,
-              1.2,
-              1.8
-            ],
-            "translation": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 0",
-        "components": {
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              6,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              6,
+              8,
               16
             ]
           }
@@ -411,9 +335,9 @@
       "minecraft:geometry": {
         "identifier": "geometry.chinesedelight_iron_hotpot",
         "bone_visibility": {
-          "pot": "query.block_state('chinesedelight:pot_scale') > 0",
-          "divider": "query.block_state('chinesedelight:pot_scale') > 0 && query.block_state('chinesedelight:is_divided') == true",
-          "broth": "query.block_state('chinesedelight:pot_scale') > 0 && query.block_state('chinesedelight:broth_visual') > 0"
+          "pot": true,
+          "divider": "query.block_state('chinesedelight:is_divided') == true",
+          "broth": "query.block_state('chinesedelight:broth_visual') > 0"
         }
       },
       "minecraft:material_instances": {
