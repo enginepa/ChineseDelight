@@ -442,11 +442,16 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
         }
     };
     checkTransformBounds(baseGeoId, blk?.components?.["minecraft:transformation"], "base");
+    const baseMatKeys = Object.keys(blk?.components?.["minecraft:material_instances"] ?? {});
     for (const perm of blk?.permutations ?? []) {
         const pg = perm?.components?.["minecraft:geometry"];
         const pgId = typeof pg === "string" ? pg : (pg?.identifier ?? baseGeoId);
         if (perm?.components?.["minecraft:transformation"] || pg) {
             checkTransformBounds(pgId, perm?.components?.["minecraft:transformation"], perm.condition ?? "permutation");
+        }
+        const pMat = perm?.components?.["minecraft:material_instances"];
+        if (pMat && baseMatKeys.includes("*") && !Object.prototype.hasOwnProperty.call(pMat, "*")) {
+            errors.push(`${rel} (${perm.condition ?? "permutation"}): minecraft:material_instances overrides base without '*' slot (Bedrock replaces entire component)`);
         }
     }
     if (rel.includes("/crops/")) continue;
@@ -476,6 +481,61 @@ for (const rf of walk(path.join(bpDir, "recipes"), (f) => f.endsWith(".json"))) 
     if (j?.["minecraft:recipe_shaped"]) {
         const r = j["minecraft:recipe_shaped"];
         if (fv >= 1.2 && !r.unlock) errors.push(`${rel}: 1.20+ recipe_shaped requires unlock`);
+    }
+}
+
+// 10. Validate attachables <-> entity geometry <-> animation bone bindings
+const entityGeoBones = new Map();
+for (const geoFile of [
+    ...walk(path.join(rpDir, "models/entity"), (f) => f.endsWith(".geo.json")),
+    ...walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(".geo.json")),
+]) {
+    const geoJson = parsedJson.get(geoFile);
+    for (const g of geoJson?.["minecraft:geometry"] ?? []) {
+        const id = g?.description?.identifier;
+        if (!id) continue;
+        const bones = new Set((g.bones ?? []).map((b) => b?.name).filter(Boolean));
+        entityGeoBones.set(id, bones);
+    }
+}
+
+const animationBones = new Map();
+for (const animFile of walk(path.join(rpDir, "animations"), (f) => f.endsWith(".json"))) {
+    const animJson = parsedJson.get(animFile);
+    for (const [animId, animDef] of Object.entries(animJson?.animations ?? {})) {
+        const bones = new Set(Object.keys(animDef?.bones ?? {}));
+        animationBones.set(animId, bones);
+    }
+}
+
+for (const attFile of walk(path.join(rpDir, "attachables"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, attFile).replace(/\\/g, "/");
+    const desc = parsedJson.get(attFile)?.["minecraft:attachable"]?.description;
+    if (!desc) continue;
+    const boundGeoIds = Object.values(desc.geometry ?? {}).filter((v) => typeof v === "string");
+    const unionBones = new Set();
+    for (const gid of boundGeoIds) {
+        const bset = entityGeoBones.get(gid);
+        if (!bset) {
+            errors.push(`${rel}: attachable geometry '${gid}' not found in resource_pack/models/`);
+        } else {
+            for (const b of bset) unionBones.add(b);
+        }
+    }
+    for (const [alias, animId] of Object.entries(desc.animations ?? {})) {
+        if (typeof animId !== "string" || !animId.startsWith("animation.")) continue;
+        const reqBones = animationBones.get(animId);
+        if (!reqBones) {
+            errors.push(`${rel}: attachable animation '${alias}' -> '${animId}' not found in resource_pack/animations/`);
+            continue;
+        }
+        if (boundGeoIds.length > 0) {
+            for (const boneName of reqBones) {
+                if (!unionBones.has(boneName)) {
+                    errors.push(`${rel}: animation '${animId}' targets bone '${boneName}', missing from bound geometry [${boundGeoIds.join(", ")}]`);
+                }
+            }
+        }
     }
 }
 

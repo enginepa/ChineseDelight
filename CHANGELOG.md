@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1] - 2026-12-20
+
+### 实机问题修复与静态门禁增强
+- **火锅倒汤紫黑修复**：补齐 `copper_hotpot` 与 `iron_hotpot` 全部 24 组 `(pot_scale × broth_visual)` permutation 的 `"*"` 锅身材质槽，解决 Bedrock 1.26 中 `minecraft:material_instances` 整块覆盖导致的锅身缺贴图问题。
+- **蒸锅高度与竹蒸笼无缝贴合**：将 `chinesedelight_steamer_pot.geo.json` 抬高至完整 16px（与碰撞箱齐平），消除上方叠放竹蒸笼的半格悬空。
+- **3D 手持模型骨骼与第三人称高度修复**：恢复 `wok_hand`、`steamer_lid`、`bamboo_chopsticks`、`chopsticks_raw`、`chopsticks_cooked` 精确骨骼名以重新绑定手持动画，并校准筷子与菜盘第三人称手部高度（`y=18..19`）。
+- **火锅鸳鸯切换交互优化**：持铁锭/铜锭右键火锅取消强制潜行前置，直接右键即可切换单锅/鸳鸯锅。
+- **静态校验门禁增强（`tests/validate.mjs`）**：新增 permutation `minecraft:material_instances` 基础 `"*"` 槽完整性检查与 `attachables` 几何体-动画骨骼名交叉校验。
+
 ## [0.7.0] - 2026-12-20
 
 ### 原版 16×16 像素风全量重构与打包规范升级
