@@ -16,7 +16,7 @@
       },
       "bones": [
         {
-          "name": "lid",
+          "name": "steamer_lid",
           "pivot": [
             0,
             0,

@@ -16,7 +16,7 @@
       },
       "bones": [
         {
-          "name": "chopsticks",
+          "name": "chopsticks_raw",
           "pivot": [
             0,
             0,

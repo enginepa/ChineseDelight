@@ -421,8 +421,8 @@ function handleHotpotInteract(event) {
     const boiling = hasHeat && hasAnyBroth(state);
     syncHotpotVisuals(block, state, boiling);
 
-    // 1. 持铁锭/铜锭潜行右键：原位切换单锅 / 鸳鸯锅
-    if (player.isSneaking && heldId && DIVIDER_ITEMS.has(heldId)) {
+    // 1. 持铁锭/铜锭右键（潜行与否皆可）：原位切换单锅 / 鸳鸯锅
+    if (heldId && DIVIDER_ITEMS.has(heldId)) {
         const nextDivided = !divided;
         setBlockStateSafe(block, DIVIDED_STATE, nextDivided);
         if (!nextDivided) state.rightBroth = null;
