@@ -109,13 +109,6 @@ function handleItemCompleteUse(event) {
     if (itemId === "chinesedelight:chili_oil_sauce") {
         try {
             player.addEffect("speed", 80, { amplifier: 1, showParticles: true });
-            const head = player.getHeadLocation();
-            const view = player.getViewDirection();
-            player.dimension.spawnParticle("minecraft:basic_flame_particle", {
-                x: head.x + view.x * 0.6,
-                y: head.y - 0.1,
-                z: head.z + view.z * 0.6
-            });
             try { player.applyDamage(1); } catch {}
             showActionBar(player, "§c嘶哈！直接干辣椒油，辣得原地窜出去！");
         } catch {}

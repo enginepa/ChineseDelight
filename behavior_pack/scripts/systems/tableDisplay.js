@@ -7,12 +7,8 @@ import {
     system,
     world
 } from "@minecraft/server";
-import { PLATED_DISH_INDEX_BY_ID, PLATED_DISH_VARIANTS } from "../data/platedDishes.js";
+import { PLATED_DISH_BLOCK_BY_ITEM, PLATED_DISH_ITEM_BY_BLOCK } from "../data/platedDishes.js";
 
-/** 通用摆桌装饰方块 ID */
-const DISPLAY_BLOCK_ID = "chinesedelight:plated_dish_display";
-/** 菜品变体状态名 */
-const DISH_VARIANT_STATE = "chinesedelight:dish_variant";
 /** 朝向状态名 */
 const CARDINAL_STATE = "minecraft:cardinal_direction";
 /** 摆桌音效 ID */
@@ -90,10 +86,9 @@ export function handlePlatedDishPickup(event) {
     if (event.itemStack !== undefined) return;
 
     const block = event.block;
-    if (!block || block.typeId !== DISPLAY_BLOCK_ID) return;
+    if (!block) return;
 
-    const variant = block.permutation.getState(DISH_VARIANT_STATE);
-    const itemId = PLATED_DISH_VARIANTS[variant];
+    const itemId = PLATED_DISH_ITEM_BY_BLOCK[block.typeId];
     if (typeof itemId !== "string") return;
 
     const dimension = block.dimension;
@@ -115,8 +110,8 @@ function handlePlatedDishPlacement(event) {
 
     const dishId = event.itemStack?.typeId;
     if (typeof dishId !== "string") return;
-    const variantIndex = PLATED_DISH_INDEX_BY_ID[dishId];
-    if (typeof variantIndex !== "number") return;
+    const targetBlockId = PLATED_DISH_BLOCK_BY_ITEM[dishId];
+    if (typeof targetBlockId !== "string") return;
 
     const block = event.block;
     if (!block) return;
@@ -137,8 +132,7 @@ function handlePlatedDishPlacement(event) {
             const target = dimension.getBlock(targetLocation);
             if (!target || target.typeId !== "minecraft:air") return;
 
-            const permutation = BlockPermutation.resolve(DISPLAY_BLOCK_ID, {
-                [DISH_VARIANT_STATE]: variantIndex,
+            const permutation = BlockPermutation.resolve(targetBlockId, {
                 [CARDINAL_STATE]: readCardinalFacing(player)
             });
             target.setPermutation(permutation);

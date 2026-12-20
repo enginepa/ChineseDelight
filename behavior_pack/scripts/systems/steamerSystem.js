@@ -653,19 +653,8 @@ function formatSteamerHud(state, layers, tower) {
     return `${header} §7· ${parts.join(" ")}`;
 }
 
-/** 揭盖时从顶层冒出明显的原版水蒸气粒子 */
-function spawnOpenLidSteam(topBlock, topLayers) {
-    try {
-        const dim = topBlock.dimension;
-        const c = topBlock.center();
-        const y = topBlock.location.y + (topLayers === 2 ? 0.95 : 0.55);
-        dim.spawnParticle("minecraft:campfire_smoke_particle", { x: c.x, y, z: c.z });
-        dim.spawnParticle("minecraft:campfire_smoke_particle", { x: c.x + 0.16, y: y + 0.08, z: c.z - 0.14 });
-        dim.spawnParticle("minecraft:basic_smoke_particle", { x: c.x - 0.15, y, z: c.z + 0.15 });
-        dim.spawnParticle("minecraft:basic_smoke_particle", { x: c.x + 0.12, y: y + 0.12, z: c.z + 0.12 });
-    } catch {
-        // 忽略粒子异常
-    }
+/** 粒子已全量移除，保留空函数 */
+function spawnOpenLidSteam() {
 }
 
 /** 每 20 tick 推进全部活跃竹蒸笼进度，处理纯氛围空蒸与玩家准星 HUD */

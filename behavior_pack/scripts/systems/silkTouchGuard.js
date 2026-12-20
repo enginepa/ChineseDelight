@@ -1,5 +1,5 @@
 import { ItemStack, system, world } from "@minecraft/server";
-import { PLATED_DISH_VARIANTS } from "../data/platedDishes.js";
+import { PLATED_DISH_ITEM_BY_BLOCK } from "../data/platedDishes.js";
 import {
     DIP_BLOCK_TO_META,
     DIP_MAX_USES,
@@ -13,7 +13,6 @@ import {
     makeBlockKey
 } from "./cookwareUtils.js";
 
-const DISPLAY_BLOCK_ID = "chinesedelight:plated_dish_display";
 const MOONCAKE_BOX_BLOCK_ID = "chinesedelight:mooncake_box_block";
 
 const CROP_BLOCK_IDS = new Set([
@@ -57,17 +56,14 @@ function handleSilkTouchBreak(event) {
     };
 
     // 1. 摆桌菜品装饰方块
-    if (typeId === DISPLAY_BLOCK_ID) {
-        const variant = block.permutation.getState("chinesedelight:dish_variant") ?? 0;
-        const dishId = PLATED_DISH_VARIANTS[variant] ?? PLATED_DISH_VARIANTS[0];
+    const dishId = PLATED_DISH_ITEM_BY_BLOCK[typeId];
+    if (typeof dishId === "string") {
         event.cancel = true;
         system.run(() => {
             try {
-                if (!block.isValid || block.typeId !== DISPLAY_BLOCK_ID) return;
+                if (!block.isValid || block.typeId !== typeId) return;
                 block.setType("minecraft:air");
-                if (typeof dishId === "string") {
-                    dim.spawnItem(new ItemStack(dishId, 1), dropLoc);
-                }
+                dim.spawnItem(new ItemStack(dishId, 1), dropLoc);
             } catch (err) {
                 console.warn(`[ChineseDelight] silk touch plated dish break failed: ${err}`);
             }

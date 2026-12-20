@@ -69,15 +69,6 @@ function playWokTossFeedback(block, stirStep) {
     setWokVisualState(block, "tossing");
     playBlockSound(block, "random.fizz", 1.0 + stirStep * 0.15);
     playBlockSound(block, "use.copper", 1.3 + stirStep * 0.08);
-    spawnBlockParticle(block, "minecraft:basic_smoke_particle", 0.6);
-    spawnBlockParticle(block, "minecraft:basic_flame_particle", 0.5);
-    try {
-        const c = block.center();
-        dim.spawnParticle("minecraft:basic_flame_particle", { x: c.x + 0.18, y: loc.y + 0.52, z: c.z - 0.14 });
-        dim.spawnParticle("minecraft:basic_smoke_particle", { x: c.x - 0.16, y: loc.y + 0.68, z: c.z + 0.16 });
-    } catch {
-        // 忽略粒子异常
-    }
     system.runTimeout(() => {
         try {
             const cur = dim.getBlock(loc);

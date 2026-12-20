@@ -85,6 +85,33 @@ if (!bpManifest || !rpManifest) {
     const rpDependsOnBp = (rpManifest.dependencies ?? []).some((d) => d.uuid === bpManifest.header?.uuid);
     if (!bpDependsOnRp) errors.push("BP manifest dependencies missing RP header.uuid");
     if (!rpDependsOnBp) errors.push("RP manifest dependencies missing BP header.uuid");
+
+    const verStr = (v) => (Array.isArray(v) ? v.join(".") : String(v ?? ""));
+    const bpVer = verStr(bpManifest.header?.version);
+    const rpVer = verStr(rpManifest.header?.version);
+    if (bpVer !== rpVer) {
+        errors.push(`BP/RP manifest header.version mismatch: BP=${bpVer}, RP=${rpVer}`);
+    }
+    for (const [i, m] of (bpManifest.modules ?? []).entries()) {
+        if (verStr(m.version) !== bpVer) {
+            errors.push(`BP.modules[${i}].version (${verStr(m.version)}) must match BP.header.version (${bpVer})`);
+        }
+    }
+    for (const [i, m] of (rpManifest.modules ?? []).entries()) {
+        if (verStr(m.version) !== rpVer) {
+            errors.push(`RP.modules[${i}].version (${verStr(m.version)}) must match RP.header.version (${rpVer})`);
+        }
+    }
+    for (const [i, d] of (bpManifest.dependencies ?? []).entries()) {
+        if (d.uuid === rpManifest.header?.uuid && verStr(d.version) !== rpVer) {
+            errors.push(`BP.dependencies[${i}].version (${verStr(d.version)}) must match RP.header.version (${rpVer})`);
+        }
+    }
+    for (const [i, d] of (rpManifest.dependencies ?? []).entries()) {
+        if (d.uuid === bpManifest.header?.uuid && verStr(d.version) !== bpVer) {
+            errors.push(`RP.dependencies[${i}].version (${verStr(d.version)}) must match BP.header.version (${bpVer})`);
+        }
+    }
 }
 
 // 3. Index all local item, block, and particle identifiers
@@ -199,9 +226,6 @@ for (const [i, r] of cuttingBoardRecipes.entries()) {
         for (const ing of ings) {
             if (ing?.item) {
                 assertLocalIdExists(ing.item, `${label}.ingredients`);
-                if (r.is_block_type === false && ing.item.startsWith(`${NAMESPACE}:`) && !definedParticles.has(ing.item)) {
-                    errors.push(`${label} missing cutting board particle '${ing.item}' in resource_pack/particles/`);
-                }
             }
         }
     }
@@ -443,7 +467,18 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
     };
     checkTransformBounds(baseGeoId, blk?.components?.["minecraft:transformation"], "base");
     const baseMatKeys = Object.keys(blk?.components?.["minecraft:material_instances"] ?? {});
-    for (const perm of blk?.permutations ?? []) {
+    const perms = blk?.permutations ?? [];
+    if (perms.length > 32) {
+        errors.push(`${rel}: permutations count (${perms.length}) exceeds budget of 32 (merge identical material/condition states)`);
+    }
+    const yRotOffset = blk?.description?.traits?.["minecraft:placement_direction"]?.y_rotation_offset ?? 0;
+    const hasManualCardinalRot = perms.some(
+        (p) => typeof p?.condition === "string" && p.condition.includes("cardinal_direction") && p?.components?.["minecraft:transformation"]?.rotation
+    );
+    if (yRotOffset !== 0 && hasManualCardinalRot) {
+        errors.push(`${rel}: y_rotation_offset (${yRotOffset}) conflicts with manual cardinal_direction rotation permutations (must be 0)`);
+    }
+    for (const perm of perms) {
         const pg = perm?.components?.["minecraft:geometry"];
         const pgId = typeof pg === "string" ? pg : (pg?.identifier ?? baseGeoId);
         if (perm?.components?.["minecraft:transformation"] || pg) {

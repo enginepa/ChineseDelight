@@ -376,7 +376,7 @@ gametest.register("cd_e2e", "blocks_all", async (test) => {
         await waitTicks(2);
         await useHeldOnBlock(player, "chinesedelight:mapo_tofu", tablePos, Direction.Up, 1);
         const placedId = test.getBlock(dishPos).typeId;
-        if (placedId !== "chinesedelight:plated_dish_display") {
+        if (placedId !== "chinesedelight:plated_dish_mapo_tofu") {
             failures.push(\`tableDisplay place failed: got \${placedId}\`);
         } else {
             clearInventory(player);
@@ -676,7 +676,7 @@ gametest.register("cd_e2e", "blocks_mine_drops", async (test) => {
 
         const baseBlock = blockId.endsWith("_crop")
             ? "minecraft:farmland"
-            : (blockId === "chinesedelight:plated_dish_display" ? "minecraft:oak_planks" : "minecraft:stone");
+            : (blockId.startsWith("chinesedelight:plated_dish_") ? "minecraft:oak_planks" : "minecraft:stone");
         test.getBlock(basePos).setType(baseBlock);
         const perm = states ? BlockPermutation.resolve(blockId, states) : BlockPermutation.resolve(blockId);
         test.getBlock(targetPos).setPermutation(perm);
@@ -728,13 +728,14 @@ gametest.register("cd_e2e", "blocks_mine_drops", async (test) => {
         }
     }
     targets.push({
-        label: "chinesedelight:plated_dish_display[dongpo_pork]",
-        blockId: "chinesedelight:plated_dish_display",
-        states: { "chinesedelight:dish_variant": 3 }
+        label: "chinesedelight:plated_dish_dongpo_pork",
+        blockId: "chinesedelight:plated_dish_dongpo_pork",
+        states: null
     });
 
     const FORBIDDEN_TECHNICAL_DROPS = new Set([
-        "chinesedelight:plated_dish_display",
+        "chinesedelight:plated_dish_mapo_tofu",
+        "chinesedelight:plated_dish_dongpo_pork",
         "chinesedelight:shabu_plate_block",
         "chinesedelight:dipping_bowl_chili_block",
         "chinesedelight:dipping_bowl_oil_block",
@@ -765,7 +766,7 @@ gametest.register("cd_e2e", "blocks_mine_drops", async (test) => {
                 if (FORBIDDEN_TECHNICAL_DROPS.has(k)) failures.push(\`silk pick leaked technical block \${k} from \${t.label}\`);
             }
 
-            if (t.label === "chinesedelight:plated_dish_display[dongpo_pork]") {
+            if (t.label === "chinesedelight:plated_dish_dongpo_pork") {
                 if (normal.drops["chinesedelight:dongpo_pork"] !== 1 || nKeys.length !== 1) {
                     failures.push(\`normal pick dongpo_pork mismatch: \${JSON.stringify(normal.drops)}\`);
                 }

@@ -23,7 +23,9 @@
           {
             "first_person": "c.is_first_person"
           },
-          "hold"
+          {
+            "hold": "!c.is_first_person"
+          }
         ]
       },
       "render_controllers": [

@@ -57,14 +57,6 @@ const BROTH_VISUAL_INDEX = {
     sauerkraut_pork: 6
 };
 
-const BROTH_BUBBLE_PARTICLE = {
-    clear: "chinesedelight:hotpot_bubble_clear",
-    spicy_butter: "chinesedelight:hotpot_bubble_spicy",
-    kaili_sour: "chinesedelight:hotpot_bubble_sour",
-    shunde_porridge: "chinesedelight:hotpot_bubble_clear",
-    yunnan_mushroom: "chinesedelight:hotpot_bubble_mushroom",
-    sauerkraut_pork: "chinesedelight:hotpot_bubble_clear"
-};
 
 const OLD_BROTH_THRESHOLD = 16;
 const lastInteractTick = new Map();
@@ -496,10 +488,6 @@ function handleHotpotInteract(event) {
         });
         replaceMainhandChopsticks(player, cookedStick);
         playBlockSound(block, "random.fizz", 1.25);
-        try {
-            const c = block.center();
-            block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
-        } catch {}
         showActionBar(player, `§f已涮熟：${data.meatLabel}（${brothLabel(brothId)}）`);
         return;
     }
@@ -530,10 +518,6 @@ function handleHotpotInteract(event) {
                     });
                     replaceMainhandChopsticks(player, cookedStick);
                     playBlockSound(block, "random.fizz", 1.25);
-                    try {
-                        const c = block.center();
-                        block.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: c.x, y: block.location.y + 0.45, z: c.z });
-                    } catch {}
                     showActionBar(player, `§f已涮熟：${meta.label}（${brothLabel(brothId)}）`);
                     return;
                 }
@@ -663,7 +647,7 @@ function handleHotpotBreak(event) {
     system.run(() => refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId));
 }
 
-/** 每 12 tick（0.6 秒）在沸腾火锅液面生成按汤底染色的沸腾气泡与柔和白汽 */
+/** 沸腾视觉状态同步（已全量移除粒子） */
 function tickHotpotBubbles() {
     const tracked = listTrackedBlocks(HOTPOT_INDEX_KEY);
     for (const entry of tracked) {
@@ -681,21 +665,6 @@ function tickHotpotBubbles() {
         const boiling = hasClusterHeatSource(block) && hasAnyBroth(state);
         syncHotpotVisuals(block, state, boiling);
         if (!boiling) continue;
-
-        const primaryBroth = state.leftBroth || state.rightBroth;
-        const bubbleId = BROTH_BUBBLE_PARTICLE[primaryBroth] ?? "chinesedelight:hotpot_bubble_clear";
-        const cx = block.location.x + (scale === 2 ? 1.0 : 0.5);
-        const cz = block.location.z + (scale === 2 ? 1.0 : 0.5);
-        const cy = block.location.y + (scale === 3 ? 0.46 : (scale === 2 ? 0.40 : 0.35));
-
-        try {
-            pos.dimension.spawnParticle(bubbleId, { x: cx, y: cy, z: cz });
-            if (Math.random() < 0.65) {
-                pos.dimension.spawnParticle("chinesedelight:hotpot_steam", { x: cx, y: cy + 0.06, z: cz });
-            }
-        } catch {
-            // 忽略粒子异常
-        }
     }
 }
 

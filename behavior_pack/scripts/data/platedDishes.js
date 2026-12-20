@@ -1,6 +1,6 @@
 /**
- * 摆桌碗盘硬菜变体数据表（纯数据模块，不依赖运行时 API）。
- * 数组下标与方块状态 `chinesedelight:dish_variant` 一一对应，禁止调整既有顺序。
+ * 摆桌碗盘硬菜数据表（纯数据模块，不依赖运行时 API）。
+ * 每道硬菜对应独立方块 `chinesedelight:plated_dish_<name>`，支持原生 1:1 拾取与独立掉落。
  */
 export const PLATED_DISH_VARIANTS = [
     "chinesedelight:mapo_tofu",
@@ -19,7 +19,23 @@ export const PLATED_DISH_VARIANTS = [
     "chinesedelight:hand_grabbed_mutton"
 ];
 
-/** 物品完整 ID → `chinesedelight:dish_variant` 索引 的只读映射 */
+/** 菜品物品 ID → 独立摆桌方块 ID 映射 */
+export const PLATED_DISH_BLOCK_BY_ITEM = Object.freeze(
+    PLATED_DISH_VARIANTS.reduce((map, itemId) => {
+        const shortName = itemId.slice("chinesedelight:".length);
+        map[itemId] = `chinesedelight:plated_dish_${shortName}`;
+        return map;
+    }, {})
+);
+
+/** 独立摆桌方块 ID → 菜品物品 ID 映射 */
+export const PLATED_DISH_ITEM_BY_BLOCK = Object.freeze(
+    Object.fromEntries(
+        Object.entries(PLATED_DISH_BLOCK_BY_ITEM).map(([itemId, blockId]) => [blockId, itemId])
+    )
+);
+
+/** 保留旧索引映射以兼容历史调用 */
 export const PLATED_DISH_INDEX_BY_ID = Object.freeze(
     PLATED_DISH_VARIANTS.reduce((map, itemId, index) => {
         map[itemId] = index;

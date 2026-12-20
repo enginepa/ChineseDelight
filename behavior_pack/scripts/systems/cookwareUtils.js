@@ -177,14 +177,8 @@ export function playBlockSound(block, soundId, pitch = 1.0) {
     }
 }
 
-/** 安全在方块上方生成粒子 */
-export function spawnBlockParticle(block, particleId, yOffset = 0.6) {
-    try {
-        const c = block.center();
-        block.dimension.spawnParticle(particleId, { x: c.x, y: block.location.y + yOffset, z: c.z });
-    } catch {
-        // 忽略粒子异常
-    }
+/** 粒子已全量移除，保留空函数以兼容既有调用 */
+export function spawnBlockParticle() {
 }
 
 /** 从动态属性索引表维护活跃功能方块坐标列表，供低频轮询使用 */

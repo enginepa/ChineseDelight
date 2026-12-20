@@ -5,16 +5,8 @@
       "loop": true,
       "bones": {
         "wok_hand": {
-          "rotation": [
-            0,
-            180,
-            0
-          ],
-          "position": [
-            0,
-            18,
-            -10
-          ],
+          "rotation": [0, 180, 0],
+          "position": [0, 18, -6],
           "scale": 0.78
         }
       }
@@ -23,16 +15,8 @@
       "loop": true,
       "bones": {
         "wok_hand": {
-          "rotation": [
-            20,
-            155,
-            -18
-          ],
-          "position": [
-            -6,
-            -2,
-            10
-          ],
+          "rotation": [15, 160, -10],
+          "position": [-5, 16, 4],
           "scale": 0.72
         }
       }
@@ -41,16 +25,8 @@
       "loop": true,
       "bones": {
         "iron_spatula": {
-          "rotation": [
-            75,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            19,
-            -5
-          ],
+          "rotation": [75, 0, 0],
+          "position": [0, 19, -2],
           "scale": 0.85
         }
       }
@@ -59,16 +35,8 @@
       "loop": true,
       "bones": {
         "iron_spatula": {
-          "rotation": [
-            55,
-            -20,
-            -25
-          ],
-          "position": [
-            -5,
-            4,
-            8
-          ],
+          "rotation": [55, -15, -20],
+          "position": [-4, 17, 2],
           "scale": 0.8
         }
       }
@@ -77,16 +45,8 @@
       "loop": true,
       "bones": {
         "steamer_lid": {
-          "rotation": [
-            80,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            20,
-            -4
-          ],
+          "rotation": [80, 0, 0],
+          "position": [0, 19, -2],
           "scale": 0.72
         }
       }
@@ -95,16 +55,8 @@
       "loop": true,
       "bones": {
         "steamer_lid": {
-          "rotation": [
-            35,
-            15,
-            -20
-          ],
-          "position": [
-            -5,
-            0,
-            10
-          ],
+          "rotation": [35, 15, -15],
+          "position": [-4, 16, 2],
           "scale": 0.68
         }
       }
@@ -113,17 +65,9 @@
       "loop": true,
       "bones": {
         "bamboo_chopsticks": {
-          "rotation": [
-            -18,
-            -12,
-            8
-          ],
-          "position": [
-            2,
-            -1.5,
-            -3.5
-          ],
-          "scale": 0.95
+          "rotation": [-18, -12, 8],
+          "position": [-2, 16, 2],
+          "scale": 0.9
         }
       }
     },
@@ -131,16 +75,8 @@
       "loop": true,
       "bones": {
         "bamboo_chopsticks": {
-          "rotation": [
-            72,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            19,
-            -4
-          ],
+          "rotation": [72, 0, 0],
+          "position": [0, 19, -2],
           "scale": 0.85
         }
       }
@@ -149,17 +85,9 @@
       "loop": true,
       "bones": {
         "chopsticks_raw": {
-          "rotation": [
-            -18,
-            -12,
-            8
-          ],
-          "position": [
-            2,
-            -1.5,
-            -3.5
-          ],
-          "scale": 0.95
+          "rotation": [-18, -12, 8],
+          "position": [-2, 16, 2],
+          "scale": 0.9
         }
       }
     },
@@ -167,16 +95,8 @@
       "loop": true,
       "bones": {
         "chopsticks_raw": {
-          "rotation": [
-            72,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            19,
-            -4
-          ],
+          "rotation": [72, 0, 0],
+          "position": [0, 19, -2],
           "scale": 0.85
         }
       }
@@ -185,17 +105,9 @@
       "loop": true,
       "bones": {
         "chopsticks_cooked": {
-          "rotation": [
-            -18,
-            -12,
-            8
-          ],
-          "position": [
-            2,
-            -1.5,
-            -3.5
-          ],
-          "scale": 0.95
+          "rotation": [-18, -12, 8],
+          "position": [-2, 16, 2],
+          "scale": 0.9
         }
       }
     },
@@ -203,16 +115,8 @@
       "loop": true,
       "bones": {
         "chopsticks_cooked": {
-          "rotation": [
-            72,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            19,
-            -4
-          ],
+          "rotation": [72, 0, 0],
+          "position": [0, 19, -2],
           "scale": 0.85
         }
       }
@@ -221,17 +125,9 @@
       "loop": true,
       "bones": {
         "dish": {
-          "rotation": [
-            12,
-            -25,
-            -8
-          ],
-          "position": [
-            2.5,
-            4.5,
-            -2.5
-          ],
-          "scale": 0.72
+          "rotation": [12, -25, -8],
+          "position": [-3, 17, 2],
+          "scale": 0.7
         }
       }
     },
@@ -239,16 +135,8 @@
       "loop": true,
       "bones": {
         "dish": {
-          "rotation": [
-            0,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            18,
-            -5
-          ],
+          "rotation": [0, 0, 0],
+          "position": [0, 18, -3],
           "scale": 0.65
         }
       }

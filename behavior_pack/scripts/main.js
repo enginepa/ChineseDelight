@@ -2,6 +2,7 @@ import { EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import { registerAllRecipes } from "./register/recipeRegister.js";
 import { initPeanutDrops } from "./systems/peanutDrops.js";
 import { initBuffEngine } from "./systems/buffEngine.js";
+import { PLATED_DISH_ITEM_BY_BLOCK } from "./data/platedDishes.js";
 import { handlePlatedDishPickup, initTableDisplay } from "./systems/tableDisplay.js";
 import { initWokSystem } from "./systems/wokSystem.js";
 import { handleSteamerInteract, handleSteamerPotInteract, initSteamerSystem } from "./systems/steamerSystem.js";
@@ -28,7 +29,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
             const itemStack = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
             const synthetic = { block, player, blockFace: ev.face, itemStack };
             try {
-                if (block.typeId === "chinesedelight:plated_dish_display") {
+                if (PLATED_DISH_ITEM_BY_BLOCK[block.typeId]) {
                     handlePlatedDishPickup(synthetic);
                 } else if (block.typeId === "chinesedelight:bamboo_steamer") {
                     handleSteamerInteract(synthetic);
