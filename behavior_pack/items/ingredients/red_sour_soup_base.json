@@ -5,7 +5,7 @@
       "identifier": "chinesedelight:red_sour_soup_base",
       "menu_category": {
         "category": "items",
-        "group": "farmersdelight:itemGroup.name.miscItem"
+        "group": "chinesedelight:itemGroup.name.seasoning"
       }
     },
     "components": {

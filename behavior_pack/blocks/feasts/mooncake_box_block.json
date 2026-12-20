@@ -87,7 +87,8 @@
           "piece_1": "query.block_state('farmersdelight:food_block_stage') <= 3",
           "piece_2": "query.block_state('farmersdelight:food_block_stage') <= 2",
           "piece_3": "query.block_state('farmersdelight:food_block_stage') <= 1",
-          "piece_4": "query.block_state('farmersdelight:food_block_stage') == 0"
+          "piece_4": "query.block_state('farmersdelight:food_block_stage') == 0",
+          "lid": "query.block_state('farmersdelight:food_block_stage') == 0"
         }
       },
       "minecraft:material_instances": {

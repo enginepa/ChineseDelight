@@ -5,7 +5,7 @@
       "identifier": "chinesedelight:dipping_bowl_sesame",
       "menu_category": {
         "category": "items",
-        "group": "farmersdelight:itemGroup.name.miscItem"
+        "group": "chinesedelight:itemGroup.name.seasoning"
       }
     },
     "components": {

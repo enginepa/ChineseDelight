@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:broth_kaili_sour",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.miscFood"
+        "category": "items",
+        "group": "chinesedelight:itemGroup.name.seasoning"
       }
     },
     "components": {

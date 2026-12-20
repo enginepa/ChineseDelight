@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:iron_hotpot",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.miscFood"
+        "category": "items",
+        "group": "farmersdelight:itemGroup.name.cooker"
       },
       "states": {
         "chinesedelight:is_divided": [
@@ -99,7 +99,8 @@
             "bone_visibility": {
               "pot": true,
               "broth": "query.block_state('chinesedelight:broth_visual') > 0",
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')"
+              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')",
+              "handle": true
             }
           },
           "minecraft:collision_box": {
@@ -185,7 +186,8 @@
             "bone_visibility": {
               "pot": true,
               "broth": "query.block_state('chinesedelight:broth_visual') > 0",
-              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')"
+              "divider": "query.block_state('chinesedelight:is_divided') == true && (query.block_state('minecraft:cardinal_direction') == 'north' || query.block_state('minecraft:cardinal_direction') == 'south')",
+              "handle": "query.block_state('minecraft:cardinal_direction') == 'east' || query.block_state('minecraft:cardinal_direction') == 'west'"
             }
           },
           "minecraft:collision_box": {
@@ -228,7 +230,8 @@
             "bone_visibility": {
               "pot": true,
               "broth": "query.block_state('chinesedelight:broth_visual') > 0",
-              "divider": false
+              "divider": false,
+              "handle": false
             }
           },
           "minecraft:collision_box": {
@@ -344,96 +347,6 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "iron_hotpot",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_sauerkraut",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_clear",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_spicy",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_sour",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_porridge",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
-              "render_method": "alpha_test"
-            },
-            "broth": {
-              "texture": "broth_tex_mushroom",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 2 && query.block_state('chinesedelight:broth_visual') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "iron_hotpot_corner",
               "render_method": "alpha_test"
             },
             "broth": {
@@ -624,7 +537,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 1",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 1",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -639,7 +552,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 2",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 2",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -654,7 +567,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 3",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 3",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -669,7 +582,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 4",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 4",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -684,7 +597,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 5",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 5",
         "components": {
           "minecraft:material_instances": {
             "*": {
@@ -699,7 +612,7 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:pot_scale') == 5 && query.block_state('chinesedelight:broth_visual') == 6",
+        "condition": "(query.block_state('chinesedelight:pot_scale') == 2 || query.block_state('chinesedelight:pot_scale') == 5) && query.block_state('chinesedelight:broth_visual') == 6",
         "components": {
           "minecraft:material_instances": {
             "*": {

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3] - 2026-12-21
+
+### 待办第一批修复（火锅、桌子、礼盒、朝向与分组）
+- **火锅 `?` 与 2×2/3×3 扶手居中修复**：合并 `pot_scale == 2 || 5` 汤底 permutation（38 → 32，覆盖全部 1..5 尺寸 × 6 种汤底）；将 `corner` 锅耳移至接缝居中位（`pot_scale == 2` 显示、`pot_scale == 5` 隐藏），并在 `edge` 正中新增 `handle` 骨骼（3×3 东西两侧中格居中显示）。
+- **餐桌/围炉桌边 Z-fighting 修复**：将 `hearth_table_edge` / `hearth_table_center` 的 `trim_*` 围边从与桌面完全共面的 `y=13..15` 下移至桌面下裙边 `y=11..13`。
+- **月饼礼盒开盒阶段显示修复**：拆分 `lid` 骨骼，仅在 `food_block_stage == 0` 满盒状态显示盒盖，取用后可见盒内月饼逐块减少。
+- **炒锅朝向统一**：将 `wok_block.json` 的 `y_rotation_offset` 从 `180` 对齐为 `0`，消除与 permutation 旋转的叠加翻转。
+- **创造物品栏分组重整**：厨具与工具并入农夫乐事 `farmersdelight:itemGroup.name.cooker` 分组；新建 `chinesedelight:itemGroup.name.seasoning`（中餐调味品）分组收纳调料、蘸料与火锅底料；菜品保持在食物分组。
+
 ## [0.7.2] - 2026-12-20
 
 ### 3×3 火锅四角汤底与鸳鸯锅双色渲染修复

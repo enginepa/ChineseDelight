@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:bamboo_steamer_lid",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.miscFood"
+        "category": "items",
+        "group": "farmersdelight:itemGroup.name.cooker"
       }
     },
     "components": {

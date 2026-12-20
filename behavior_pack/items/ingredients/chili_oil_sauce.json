@@ -5,7 +5,7 @@
       "identifier": "chinesedelight:chili_oil_sauce",
       "menu_category": {
         "category": "items",
-        "group": "farmersdelight:itemGroup.name.miscItem"
+        "group": "chinesedelight:itemGroup.name.seasoning"
       }
     },
     "components": {

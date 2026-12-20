@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:steamer_pot",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.miscFood"
+        "category": "items",
+        "group": "farmersdelight:itemGroup.name.cooker"
       },
       "states": {
         "chinesedelight:has_water": [

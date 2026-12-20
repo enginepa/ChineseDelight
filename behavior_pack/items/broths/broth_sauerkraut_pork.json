@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:broth_sauerkraut_pork",
       "menu_category": {
-        "category": "equipment",
-        "group": "farmersdelight:itemGroup.name.miscFood"
+        "category": "items",
+        "group": "chinesedelight:itemGroup.name.seasoning"
       }
     },
     "components": {
