@@ -299,7 +299,8 @@ function main() {
         if (fs.existsSync(sumPath)) {
             summary = readJson(sumPath);
         }
-        const cdOk = Boolean(summary && summary.suitesPassed === 5 && summary.cdErrors.length === 0 && !summary.timedOut);
+        const expectedSuites = summary?.suitesTotal ?? 6;
+        const cdOk = Boolean(summary && summary.suitesPassed === expectedSuites && summary.cdErrors.length === 0 && !summary.timedOut);
         matrixResults.push({
             scenario: sc.name,
             desc: sc.desc,
@@ -307,7 +308,7 @@ function main() {
             activePackStackCount: summary?.activePackStackCount ?? 0,
             totalPotRecipesLoaded: summary?.totalPotRecipesLoaded ?? 0,
             suitesPassed: summary?.suitesPassed ?? 0,
-            suitesTotal: 5,
+            suitesTotal: expectedSuites,
             cdErrorsCount: summary?.cdErrors?.length ?? -1,
             otherErrorsCount: summary?.otherErrors?.length ?? -1,
             cdOk,

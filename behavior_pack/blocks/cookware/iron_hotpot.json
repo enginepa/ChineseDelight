@@ -274,9 +274,9 @@
         "components": {
           "minecraft:transformation": {
             "scale": [
-              1.85,
+              1.8,
               1.2,
-              1.85
+              1.8
             ],
             "translation": [
               0,

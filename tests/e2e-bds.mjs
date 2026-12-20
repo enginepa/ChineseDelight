@@ -89,10 +89,16 @@ async function collectAddonInventory() {
         if (!blk?.description?.identifier) continue;
         const comps = blk.components || {};
         const states = blk.description.states || {};
+        const growthKey = Object.keys(states).find((k) => k.endsWith(":growth") || k === "growth") ?? null;
+        const maxGrowth = growthKey && Array.isArray(states[growthKey])
+            ? Math.max(...states[growthKey].map(Number))
+            : null;
         blocks.push({
             id: blk.description.identifier,
             isFeast: Boolean(comps["farmersdelight:dish"]) || blk.description.identifier.endsWith("_block"),
-            stateKeys: Object.keys(states)
+            stateKeys: Object.keys(states),
+            growthKey,
+            maxGrowth
         });
     }
 
@@ -176,7 +182,7 @@ function buildArenaMcstructure(sx = 11, sy = 9, sz = 11) {
 
 /** 生成注入 BDS 的测试专用行为包脚本（GameTest 套件） */
 function buildHarnessScript(inventory) {
-    return `import { BlockPermutation, Direction, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
+    return `import { BlockPermutation, Direction, EnchantmentType, EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
 import * as gametest from "@minecraft/server-gametest";
 
 const INVENTORY = ${JSON.stringify(inventory, null, 2)};
@@ -624,6 +630,178 @@ gametest.register("cd_e2e", "farmersdelight_pot", async (test) => {
     if (failures.length > 0) { test.fail(failures.join("; ")); return; }
     test.succeed();
 }).structureName("cd_e2e:arena").maxTicks(500);
+
+// ============================================================
+// Suite 6: 全方块生存模式双镐（普通钻石镐 vs 精准采集钻石镐）挖掘与掉落物核验
+// ============================================================
+gametest.register("cd_e2e", "blocks_mine_drops", async (test) => {
+    const failures = [];
+    const dropTable = [];
+    const dim = test.getDimension();
+    const player = test.spawnSimulatedPlayer({ x: 5, y: 2, z: 6 }, "cd_miner", GameMode.Survival);
+    await waitTicks(4);
+
+    const basePos = { x: 5, y: 1, z: 4 };
+    const targetPos = { x: 5, y: 2, z: 4 };
+    const worldTarget = test.worldLocation(targetPos);
+    const center = { x: worldTarget.x + 0.5, y: worldTarget.y + 0.5, z: worldTarget.z + 0.5 };
+
+    function makePickaxe(silkTouch) {
+        const pick = new ItemStack("minecraft:diamond_pickaxe", 1);
+        if (silkTouch) {
+            const ench = pick.getComponent("minecraft:enchantable");
+            if (ench) {
+                ench.addEnchantment({ type: new EnchantmentType("silk_touch"), level: 1 });
+            }
+        }
+        return pick;
+    }
+
+    function clearGroundItems() {
+        for (const ent of dim.getEntities({ type: "minecraft:item", location: center, maxDistance: 6 })) {
+            try { ent.remove(); } catch {}
+        }
+    }
+
+    async function mineOnce(blockId, states, silkTouch) {
+        clearGroundItems();
+        clearInventory(player);
+        const pick = makePickaxe(silkTouch);
+        player.setItem(pick, 0, true);
+        player.selectedSlotIndex = 0;
+
+        const baseBlock = blockId.endsWith("_crop")
+            ? "minecraft:farmland"
+            : (blockId === "chinesedelight:plated_dish_display" ? "minecraft:oak_planks" : "minecraft:stone");
+        test.getBlock(basePos).setType(baseBlock);
+        const perm = states ? BlockPermutation.resolve(blockId, states) : BlockPermutation.resolve(blockId);
+        test.getBlock(targetPos).setPermutation(perm);
+        await waitTicks(2);
+
+        player.lookAtBlock(targetPos);
+        player.breakBlock(targetPos);
+        let broken = false;
+        for (let t = 0; t < 80; t++) {
+            await waitTicks(1);
+            if (test.getBlock(targetPos).typeId === "minecraft:air") {
+                broken = true;
+                break;
+            }
+        }
+        try { player.stopBreakingBlock(); } catch {}
+        await waitTicks(4);
+
+        const drops = {};
+        const addDrop = (id, amt) => {
+            drops[id] = (drops[id] || 0) + amt;
+        };
+        for (const ent of dim.getEntities({ type: "minecraft:item", location: center, maxDistance: 6 })) {
+            const st = ent.getComponent("minecraft:item")?.itemStack;
+            if (st) addDrop(st.typeId, st.amount);
+            try { ent.remove(); } catch {}
+        }
+        const inv = player.getComponent("minecraft:inventory")?.container;
+        if (inv) {
+            for (let i = 1; i < inv.size; i++) {
+                const it = inv.getItem(i);
+                if (it) addDrop(it.typeId, it.amount);
+            }
+        }
+        test.getBlock(targetPos).setType("minecraft:air");
+        return { broken, drops };
+    }
+
+    // 构造全量测试目标：全方块默认态 + 成熟态作物 + 摆盘东坡肉变体（回归 Issue #3）
+    const targets = [];
+    for (const blk of INVENTORY.blocks) {
+        targets.push({ label: blk.id, blockId: blk.id, states: null });
+        if (blk.growthKey && blk.maxGrowth !== null) {
+            targets.push({
+                label: \`\${blk.id}[mature:\${blk.maxGrowth}]\`,
+                blockId: blk.id,
+                states: { [blk.growthKey]: blk.maxGrowth }
+            });
+        }
+    }
+    targets.push({
+        label: "chinesedelight:plated_dish_display[dongpo_pork]",
+        blockId: "chinesedelight:plated_dish_display",
+        states: { "chinesedelight:dish_variant": 3 }
+    });
+
+    const FORBIDDEN_TECHNICAL_DROPS = new Set([
+        "chinesedelight:plated_dish_display",
+        "chinesedelight:shabu_plate_block",
+        "chinesedelight:dipping_bowl_chili_block",
+        "chinesedelight:dipping_bowl_oil_block",
+        "chinesedelight:dipping_bowl_sesame_block",
+        "chinesedelight:chili_crop",
+        "chinesedelight:peanut_crop",
+        "chinesedelight:red_bean_crop",
+        "chinesedelight:scallion_crop",
+        "chinesedelight:soybean_crop"
+    ]);
+
+    for (const t of targets) {
+        try {
+            const normal = await mineOnce(t.blockId, t.states, false);
+            const silk = await mineOnce(t.blockId, t.states, true);
+            if (!normal.broken) failures.push(\`normal pick failed to break \${t.label}\`);
+            if (!silk.broken) failures.push(\`silk pick failed to break \${t.label}\`);
+
+            const nKeys = Object.keys(normal.drops);
+            const sKeys = Object.keys(silk.drops);
+            if (nKeys.length === 0) failures.push(\`normal pick dropped nothing for \${t.label}\`);
+            if (sKeys.length === 0) failures.push(\`silk pick dropped nothing for \${t.label}\`);
+
+            for (const k of nKeys) {
+                if (FORBIDDEN_TECHNICAL_DROPS.has(k)) failures.push(\`normal pick leaked technical block \${k} from \${t.label}\`);
+            }
+            for (const k of sKeys) {
+                if (FORBIDDEN_TECHNICAL_DROPS.has(k)) failures.push(\`silk pick leaked technical block \${k} from \${t.label}\`);
+            }
+
+            if (t.label === "chinesedelight:plated_dish_display[dongpo_pork]") {
+                if (normal.drops["chinesedelight:dongpo_pork"] !== 1 || nKeys.length !== 1) {
+                    failures.push(\`normal pick dongpo_pork mismatch: \${JSON.stringify(normal.drops)}\`);
+                }
+                if (silk.drops["chinesedelight:dongpo_pork"] !== 1 || sKeys.length !== 1) {
+                    failures.push(\`silk pick dongpo_pork mismatch: \${JSON.stringify(silk.drops)}\`);
+                }
+            }
+            if (t.blockId === "chinesedelight:mooncake_box_block") {
+                if (silk.drops["chinesedelight:mooncake_box_block"] !== 1) {
+                    failures.push(\`silk pick mooncake_box_block mismatch: \${JSON.stringify(silk.drops)}\`);
+                }
+            }
+            if (t.blockId === "chinesedelight:shabu_plate_block" || t.blockId.startsWith("chinesedelight:dipping_bowl_")) {
+                if (JSON.stringify(normal.drops) !== JSON.stringify(silk.drops)) {
+                    failures.push(\`silk vs normal drop mismatch for \${t.label}: normal=\${JSON.stringify(normal.drops)}, silk=\${JSON.stringify(silk.drops)}\`);
+                }
+            }
+
+            dropTable.push({
+                target: t.label,
+                normalBroken: normal.broken,
+                normalDrops: normal.drops,
+                silkBroken: silk.broken,
+                silkDrops: silk.drops
+            });
+        } catch (err) {
+            failures.push(\`mine error \${t.label}: \${err}\`);
+        }
+    }
+
+    emit({
+        suite: "blocks_mine_drops",
+        ok: failures.length === 0,
+        testedTargets: targets.length,
+        dropTable,
+        failures
+    });
+    if (failures.length > 0) { test.fail(failures.slice(0, 5).join("; ")); return; }
+    test.succeed();
+}).structureName("cd_e2e:arena").maxTicks(3000);
 `;
 }
 
@@ -972,7 +1150,8 @@ async function runBdsSuites(bdsDir, timeoutSec) {
         "blocks_all",
         "cookware_wok",
         "cookware_steamer_hotpot",
-        "farmersdelight_pot"
+        "farmersdelight_pot",
+        "blocks_mine_drops"
     ];
 
     const results = new Map();
@@ -1128,14 +1307,24 @@ async function main() {
         .map((m) => Number(m[1]));
     const totalPotRecipesLoaded = potLoadedMatches.length ? Math.max(...potLoadedMatches) : 0;
 
+    const expectedSuites = 6;
     console.log("\n================ ChineseDelight BDS E2E Summary ================");
-    let allPassed = !timedOut && contentErrors.length === 0 && results.size === 5;
+    let allPassed = !timedOut && contentErrors.length === 0 && results.size === expectedSuites;
     for (const [name, res] of results.entries()) {
-        console.log(`- ${name}: ${res.ok ? "PASS" : "FAIL"} ${JSON.stringify(res)}`);
+        if (name === "blocks_mine_drops" && Array.isArray(res.dropTable)) {
+            console.log(`- ${name}: ${res.ok ? "PASS" : "FAIL"} (testedTargets=${res.testedTargets}, failures=${res.failures?.length ?? 0})`);
+            console.log("  [Mine Drop Table: Normal Pickaxe vs Silk Touch Pickaxe]");
+            for (const row of res.dropTable) {
+                const fmt = (d) => Object.keys(d || {}).length ? Object.entries(d).map(([k, v]) => `${k}x${v}`).join(", ") : "(EMPTY)";
+                console.log(`    * ${row.target} | normal: ${fmt(row.normalDrops)} | silk: ${fmt(row.silkDrops)}`);
+            }
+        } else {
+            console.log(`- ${name}: ${res.ok ? "PASS" : "FAIL"} ${JSON.stringify(res)}`);
+        }
         if (!res.ok) allPassed = false;
     }
-    if (results.size < 5) {
-        console.log(`- Incomplete suites: ${results.size}/5 (timedOut=${timedOut})`);
+    if (results.size < expectedSuites) {
+        console.log(`- Incomplete suites: ${results.size}/${expectedSuites} (timedOut=${timedOut})`);
     }
     console.log(`- Active BP Pack Stack count: ${packStackLines.length}, Total CookingPot recipes registered: ${totalPotRecipesLoaded}`);
     console.log(`- Content/Script Errors: ${contentErrors.length}`);
@@ -1152,7 +1341,7 @@ async function main() {
             packStack: packStackLines.map((l) => l.slice(l.indexOf("Pack Stack - "))),
             totalPotRecipesLoaded,
             suitesPassed: [...results.values()].filter((r) => r.ok).length,
-            suitesTotal: 5,
+            suitesTotal: expectedSuites,
             suites: Object.fromEntries(results.entries()),
             contentErrorsTotal: contentErrors.length,
             cdErrors,

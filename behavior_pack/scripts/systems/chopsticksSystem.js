@@ -33,7 +33,7 @@ const SERVINGS_STATE = "chinesedelight:servings";
 const DIP_LEVEL_STATE = "chinesedelight:dip_level";
 
 /** 4 种可摆盘的生涮菜（索引对应 chinesedelight:meat_type 0..3） */
-const SHABU_PLATE_MEATS = [
+export const SHABU_PLATE_MEATS = [
     { type: 0, itemId: "chinesedelight:raw_beef_slice", label: "肥牛卷", nutrition: 6 },
     { type: 1, itemId: "chinesedelight:raw_mutton_slice", label: "羊肉片", nutrition: 6 },
     { type: 2, itemId: "chinesedelight:raw_fish_slice", label: "鱼片", nutrition: 5 },

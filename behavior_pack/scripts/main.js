@@ -9,6 +9,7 @@ import { initHotpotSystem } from "./systems/hotpotSystem.js";
 import { initHearthTableSystem } from "./systems/hearthTableSystem.js";
 import { initSeasoningEffectSystem } from "./systems/seasoningEffectSystem.js";
 import { initGuideBookSystem } from "./systems/guideBookSystem.js";
+import { initSilkTouchGuard } from "./systems/silkTouchGuard.js";
 import {
     DIP_BLOCK_TO_META,
     SHABU_PLATE_BLOCK,
@@ -56,6 +57,7 @@ initHearthTableSystem();
 initSeasoningEffectSystem();
 initChopsticksSystem();
 initGuideBookSystem();
+initSilkTouchGuard();
 
 /** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

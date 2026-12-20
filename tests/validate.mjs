@@ -344,6 +344,18 @@ for (const [key, entry] of Object.entries(terrainData)) {
     }
 }
 
+function rotateGeoPoint([x, y, z], [px, py, pz], [rx, ry, rz]) {
+    let vx = x - px, vy = y - py, vz = z - pz;
+    const rad = (d) => (d * Math.PI) / 180;
+    const cx = Math.cos(rad(rx)), sx = Math.sin(rad(rx));
+    const cy = Math.cos(rad(ry)), sy = Math.sin(rad(ry));
+    const cz = Math.cos(rad(rz)), sz = Math.sin(rad(rz));
+    let y1 = vy * cx - vz * sx, z1 = vy * sx + vz * cx; vy = y1; vz = z1;
+    let x2 = vx * cy + vz * sy, z2 = -vx * sy + vz * cy; vx = x2; vz = z2;
+    let x3 = vx * cz - vy * sz, y3 = vx * sz + vy * cz; vx = x3; vy = y3;
+    return [vx + px, vy + py, vz + pz];
+}
+
 const geoBoundsById = new Map();
 for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(".geo.json"))) {
     const rel = path.relative(rootDir, geoFile);
@@ -358,9 +370,25 @@ for (const geoFile of walk(path.join(rpDir, "models/blocks"), (f) => f.endsWith(
         for (const bone of g?.bones ?? []) {
             for (const cube of bone?.cubes ?? []) {
                 if (Array.isArray(cube?.origin) && Array.isArray(cube?.size)) {
-                    for (let a = 0; a < 3; a++) {
-                        min[a] = Math.min(min[a], cube.origin[a]);
-                        max[a] = Math.max(max[a], cube.origin[a] + cube.size[a]);
+                    const [ox, oy, oz] = cube.origin;
+                    const [sx, sy, sz] = cube.size;
+                    const inf = cube.inflate ?? 0;
+                    const rot = cube.rotation ?? [0, 0, 0];
+                    const piv = cube.pivot ?? bone.pivot ?? [0, 0, 0];
+                    for (const dx of [0, 1]) {
+                        for (const dy of [0, 1]) {
+                            for (const dz of [0, 1]) {
+                                const pt = rotateGeoPoint(
+                                    [ox - inf + dx * (sx + 2 * inf), oy - inf + dy * (sy + 2 * inf), oz - inf + dz * (sz + 2 * inf)],
+                                    piv,
+                                    rot
+                                );
+                                for (let a = 0; a < 3; a++) {
+                                    min[a] = Math.min(min[a], pt[a]);
+                                    max[a] = Math.max(max[a], pt[a]);
+                                }
+                            }
+                        }
                     }
                 }
                 if (cube?.uv && !Array.isArray(cube.uv)) {
@@ -393,8 +421,12 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
     const baseGeo = blk?.components?.["minecraft:geometry"];
     const baseGeoId = typeof baseGeo === "string" ? baseGeo : baseGeo?.identifier;
     const checkTransformBounds = (geoId, transform, label) => {
-        const gb = geoId ? geoBoundsById.get(geoId) : null;
-        if (!gb) return;
+        if (!geoId || geoId.startsWith("geometry.minecraft.")) return;
+        const gb = geoBoundsById.get(geoId);
+        if (!gb) {
+            errors.push(`${rel} (${label}): geometry '${geoId}' not found in resource_pack/models/blocks/*.geo.json`);
+            return;
+        }
         const sc = transform?.scale ?? [1, 1, 1];
         const tr = (transform?.translation ?? [0, 0, 0]).map((v) => v * 16);
         const tmin = [0, 1, 2].map((a) => gb.min[a] * sc[a] + tr[a]);
