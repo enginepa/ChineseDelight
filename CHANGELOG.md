@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.2] - 2026-12-20
+
+### 3×3 火锅四角汤底与鸳鸯锅双色渲染修复
+- **3×3 火锅四角汤底修复**：补齐 `copper_hotpot` 与 `iron_hotpot` 的 `pot_scale == 5`（3×3 四角）× `broth_visual == 1..6` 材质 permutation，解决 3×3 大火锅四角汤底显示为黑铁/纯铜锅底的问题。
+- **鸳鸯锅双侧独立显色**：优化 `hotpotSystem.js` 的 `syncHotpotVisuals`，2×2 与 3×3 鸳鸯锅东西两侧分别显示 `leftBroth` 与 `rightBroth` 汤底，1×1 鸳鸯锅优先显示最新注入的锅底。
+
 ## [0.7.1] - 2026-12-20
 
 ### 实机问题修复与静态门禁增强

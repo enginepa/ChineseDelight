@@ -125,10 +125,27 @@ function getClusterBlocks(masterBlock) {
 }
 
 function syncHotpotVisuals(block, state, boiling) {
-    const primaryBroth = state.leftBroth || state.rightBroth;
-    const visualIdx = primaryBroth ? (BROTH_VISUAL_INDEX[primaryBroth] ?? 1) : 0;
+    const leftIdx = state.leftBroth ? (BROTH_VISUAL_INDEX[state.leftBroth] ?? 1) : 0;
+    const rightIdx = state.rightBroth ? (BROTH_VISUAL_INDEX[state.rightBroth] ?? 1) : 0;
     const divided = Boolean(block.permutation.getState(DIVIDED_STATE));
+    const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+    const mx = block.location.x;
+
     for (const member of getClusterBlocks(block)) {
+        let visualIdx = leftIdx || rightIdx;
+        if (divided) {
+            if (scale === 2) {
+                // 2x2：西半侧(dx=0)显示左锅底，东半侧(dx=1)显示右锅底
+                visualIdx = member.location.x === mx ? leftIdx : rightIdx;
+            } else if (scale === 3) {
+                // 3x3：西列(dx=-1)显示左锅底，东列(dx=+1)显示右锅底，中列显示主锅底
+                const dx = member.location.x - mx;
+                visualIdx = dx < 0 ? leftIdx : dx > 0 ? rightIdx : (leftIdx || rightIdx);
+            } else {
+                // 1x1 单格鸳鸯锅：优先显示最新注入的右锅底，便于视觉反馈
+                visualIdx = rightIdx || leftIdx;
+            }
+        }
         setBlockStatesSafe(member, {
             [BOILING_STATE]: boiling,
             [BROTH_VISUAL_STATE]: visualIdx,
