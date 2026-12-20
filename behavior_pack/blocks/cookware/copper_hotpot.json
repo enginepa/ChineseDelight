@@ -126,6 +126,12 @@
               8,
               16
             ]
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "copper_hotpot_corner",
+              "render_method": "alpha_test"
+            }
           }
         }
       },
@@ -163,6 +169,12 @@
               8,
               16
             ]
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "copper_hotpot_center",
+              "render_method": "alpha_test"
+            }
           }
         }
       },
@@ -200,6 +212,12 @@
               8,
               16
             ]
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "copper_hotpot_edge",
+              "render_method": "alpha_test"
+            }
           }
         }
       },
@@ -238,6 +256,12 @@
               8,
               16
             ]
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "copper_hotpot_corner",
+              "render_method": "alpha_test"
+            }
           }
         }
       },
@@ -245,10 +269,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 1",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_clear",
               "render_method": "alpha_test"
@@ -260,10 +280,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 2",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_spicy",
               "render_method": "alpha_test"
@@ -275,10 +291,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 3",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_sour",
               "render_method": "alpha_test"
@@ -290,10 +302,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 4",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_porridge",
               "render_method": "alpha_test"
@@ -305,10 +313,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 5",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_mushroom",
               "render_method": "alpha_test"
@@ -320,10 +324,6 @@
         "condition": "query.block_state('chinesedelight:broth_visual') == 6",
         "components": {
           "minecraft:material_instances": {
-            "*": {
-              "texture": "copper_hotpot",
-              "render_method": "alpha_test"
-            },
             "broth": {
               "texture": "broth_tex_sauerkraut",
               "render_method": "alpha_test"

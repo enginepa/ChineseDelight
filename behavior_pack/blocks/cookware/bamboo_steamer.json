@@ -80,8 +80,15 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:layers') == 1",
+        "condition": "query.block_state('chinesedelight:layers') == 1 && query.block_state('chinesedelight:has_lid') == false",
         "components": {
+          "minecraft:geometry": "geometry.chinesedelight_bamboo_steamer_single",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "bamboo_steamer_single",
+              "render_method": "alpha_test"
+            }
+          },
           "minecraft:collision_box": {
             "origin": [
               -7,
@@ -109,8 +116,87 @@
         }
       },
       {
-        "condition": "query.block_state('chinesedelight:layers') == 2",
+        "condition": "query.block_state('chinesedelight:layers') == 1 && query.block_state('chinesedelight:has_lid') == true",
         "components": {
+          "minecraft:geometry": "geometry.chinesedelight_bamboo_steamer_single_lid",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "bamboo_steamer_single_lid",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              11,
+              14
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              11,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:layers') == 2 && query.block_state('chinesedelight:has_lid') == false",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_bamboo_steamer_double",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "bamboo_steamer_double",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:collision_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              16,
+              14
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -7,
+              0,
+              -7
+            ],
+            "size": [
+              14,
+              16,
+              14
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('chinesedelight:layers') == 2 && query.block_state('chinesedelight:has_lid') == true",
+        "components": {
+          "minecraft:geometry": "geometry.chinesedelight_bamboo_steamer_double_lid",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "bamboo_steamer_double_lid",
+              "render_method": "alpha_test"
+            }
+          },
           "minecraft:collision_box": {
             "origin": [
               -7,
@@ -140,18 +226,10 @@
     ],
     "components": {
       "chinesedelight:interact": {},
-      "minecraft:geometry": {
-        "identifier": "geometry.chinesedelight_bamboo_steamer",
-        "bone_visibility": {
-          "tier1": true,
-          "tier2": "query.block_state('chinesedelight:layers') == 2",
-          "lid_low": "query.block_state('chinesedelight:layers') == 1 && query.block_state('chinesedelight:has_lid') == true",
-          "lid_high": "query.block_state('chinesedelight:layers') == 2 && query.block_state('chinesedelight:has_lid') == true"
-        }
-      },
+      "minecraft:geometry": "geometry.chinesedelight_bamboo_steamer_single",
       "minecraft:material_instances": {
         "*": {
-          "texture": "bamboo_steamer",
+          "texture": "bamboo_steamer_single",
           "render_method": "alpha_test"
         }
       },
@@ -163,7 +241,7 @@
         ],
         "size": [
           14,
-          16,
+          8,
           14
         ]
       },
@@ -175,7 +253,7 @@
         ],
         "size": [
           14,
-          16,
+          8,
           14
         ]
       },

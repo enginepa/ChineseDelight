@@ -53,88 +53,85 @@
       "textures": "textures/blocks/chinesedelight/red_bean_stage3"
     },
     "chaoshan_seafood_porridge": {
-      "textures": "textures/blocks/chinesedelight/chaoshan_seafood_porridge_block"
+      "textures": "textures/blocks/chaoshan_seafood_porridge"
     },
     "buddha_jumps_over_the_wall_block": {
-      "textures": "textures/blocks/chinesedelight/buddha_jumps_over_the_wall_block"
+      "textures": "textures/blocks/buddha_jumps_over_the_wall_block"
     },
     "chopped_chili_fish_head_block": {
-      "textures": "textures/blocks/chinesedelight/chopped_chili_fish_head_block"
+      "textures": "textures/blocks/chopped_chili_fish_head_block"
     },
     "dish_braised_crayfish": {
-      "textures": "textures/blocks/chinesedelight/dish_braised_crayfish"
+      "textures": "textures/blocks/dish_braised_crayfish"
     },
     "dish_char_siu": {
-      "textures": "textures/blocks/chinesedelight/dish_char_siu"
+      "textures": "textures/blocks/dish_char_siu"
     },
     "dish_dongpo_pork": {
-      "textures": "textures/blocks/chinesedelight/dish_dongpo_pork"
+      "textures": "textures/blocks/dish_dongpo_pork"
     },
     "dish_guo_bao_rou": {
-      "textures": "textures/blocks/chinesedelight/dish_guo_bao_rou"
+      "textures": "textures/blocks/dish_guo_bao_rou"
     },
     "dish_hand_grabbed_mutton": {
-      "textures": "textures/blocks/chinesedelight/dish_hand_grabbed_mutton"
+      "textures": "textures/blocks/dish_hand_grabbed_mutton"
     },
     "dish_kung_pao_chicken": {
-      "textures": "textures/blocks/chinesedelight/dish_kung_pao_chicken"
+      "textures": "textures/blocks/dish_kung_pao_chicken"
     },
     "dish_laziji": {
-      "textures": "textures/blocks/chinesedelight/dish_laziji"
+      "textures": "textures/blocks/dish_laziji"
     },
     "dish_mapo_tofu": {
-      "textures": "textures/blocks/chinesedelight/dish_mapo_tofu"
+      "textures": "textures/blocks/dish_mapo_tofu"
     },
     "dish_steamed_pork_rice_flour": {
-      "textures": "textures/blocks/chinesedelight/dish_steamed_pork_rice_flour"
+      "textures": "textures/blocks/dish_steamed_pork_rice_flour"
     },
     "dish_stinky_mandarin_fish": {
-      "textures": "textures/blocks/chinesedelight/dish_stinky_mandarin_fish"
+      "textures": "textures/blocks/dish_stinky_mandarin_fish"
     },
     "dish_sweet_sour_pork_ribs": {
-      "textures": "textures/blocks/chinesedelight/dish_sweet_sour_pork_ribs"
+      "textures": "textures/blocks/dish_sweet_sour_pork_ribs"
     },
     "dish_three_cup_chicken": {
-      "textures": "textures/blocks/chinesedelight/dish_three_cup_chicken"
+      "textures": "textures/blocks/dish_three_cup_chicken"
     },
     "dish_twice_cooked_pork": {
-      "textures": "textures/blocks/chinesedelight/dish_twice_cooked_pork"
+      "textures": "textures/blocks/dish_twice_cooked_pork"
     },
     "dish_typhoon_shelter_crab": {
-      "textures": "textures/blocks/chinesedelight/dish_typhoon_shelter_crab"
+      "textures": "textures/blocks/dish_typhoon_shelter_crab"
     },
     "mooncake_box_block": {
-      "textures": "textures/blocks/chinesedelight/mooncake_box_block"
+      "textures": "textures/blocks/mooncake_box_block"
     },
     "peking_duck_block": {
-      "textures": "textures/blocks/chinesedelight/peking_duck_block"
+      "textures": "textures/blocks/peking_duck_block"
     },
     "plated_dish_default": {
       "textures": "textures/blocks/chinesedelight/plated_dish_default"
     },
     "roast_whole_lamb_block": {
-      "textures": "textures/blocks/chinesedelight/roast_whole_lamb_block"
+      "textures": "textures/blocks/roast_whole_lamb_block"
     },
     "sauerkraut_fish_basin_block": {
-      "textures": "textures/blocks/chinesedelight/sauerkraut_fish_basin_block"
+      "textures": "textures/blocks/sauerkraut_fish_basin_block"
     },
     "squirrel_mandarin_fish_block": {
-      "textures": "textures/blocks/chinesedelight/squirrel_mandarin_fish_block"
+      "textures": "textures/blocks/squirrel_mandarin_fish_block"
     },
     "steam_pot_chicken_block": {
-      "textures": "textures/blocks/chinesedelight/steam_pot_chicken_block"
+      "textures": "textures/blocks/steam_pot_chicken_block"
     },
     "white_cut_chicken_block": {
-      "textures": "textures/blocks/chinesedelight/white_cut_chicken_block"
+      "textures": "textures/blocks/white_cut_chicken_block"
     },
     "xinjiang_big_plate_chicken_block": {
-      "textures": "textures/blocks/chinesedelight/xinjiang_big_plate_chicken_block"
+      "textures": "textures/blocks/xinjiang_big_plate_chicken_block"
     },
     "wok_block": {
       "textures": "textures/blocks/chinesedelight/wok_block"
-    },
-    "bamboo_steamer": {
-      "textures": "textures/blocks/chinesedelight/bamboo_steamer"
     },
     "copper_hotpot": {
       "textures": "textures/blocks/chinesedelight/copper_hotpot"
@@ -150,9 +147,6 @@
     },
     "feast_pot_4_vessel": {
       "textures": "textures/blocks/chinesedelight/feast_pot_4_vessel"
-    },
-    "plated_dish_vessel": {
-      "textures": "textures/blocks/chinesedelight/plated_dish_vessel"
     },
     "hearth_table_center": {
       "textures": "textures/blocks/chinesedelight/hearth_table_center"
@@ -234,6 +228,36 @@
     },
     "steamer_pot": {
       "textures": "textures/blocks/chinesedelight/steamer_pot"
+    },
+    "bamboo_steamer_single": {
+      "textures": "textures/blocks/chinesedelight/bamboo_steamer_single"
+    },
+    "bamboo_steamer_single_lid": {
+      "textures": "textures/blocks/chinesedelight/bamboo_steamer_single_lid"
+    },
+    "bamboo_steamer_double": {
+      "textures": "textures/blocks/chinesedelight/bamboo_steamer_double"
+    },
+    "bamboo_steamer_double_lid": {
+      "textures": "textures/blocks/chinesedelight/bamboo_steamer_double_lid"
+    },
+    "copper_hotpot_corner": {
+      "textures": "textures/blocks/chinesedelight/copper_hotpot_corner"
+    },
+    "copper_hotpot_edge": {
+      "textures": "textures/blocks/chinesedelight/copper_hotpot_edge"
+    },
+    "copper_hotpot_center": {
+      "textures": "textures/blocks/chinesedelight/copper_hotpot_center"
+    },
+    "iron_hotpot_corner": {
+      "textures": "textures/blocks/chinesedelight/iron_hotpot_corner"
+    },
+    "iron_hotpot_edge": {
+      "textures": "textures/blocks/chinesedelight/iron_hotpot_edge"
+    },
+    "iron_hotpot_center": {
+      "textures": "textures/blocks/chinesedelight/iron_hotpot_center"
     }
   }
 }

@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "chinesedelight:bamboo_steamer_lid",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/chinesedelight/bamboo_steamer_lid",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.chinesedelight_bamboo_steamer_lid"
+      },
+      "animations": {
+        "hold": "animation.chinesedelight_bamboo_steamer_lid.hold",
+        "first_person": "animation.chinesedelight_bamboo_steamer_lid.first_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first_person": "c.is_first_person"
+          },
+          "hold"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}
