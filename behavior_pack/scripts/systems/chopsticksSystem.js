@@ -468,7 +468,6 @@ function handleTablewarePlacement(event) {
                 saveBlockState(stateKey, { usesLeft: DIP_MAX_USES });
                 consumeMainhand(player);
                 playBlockSound(target, "use.stone", 1.2);
-                showActionBar(player, `§f已摆放${meta?.label ?? "蘸料碟"}`);
             } catch (err) {
                 console.warn(`[ChineseDelight] place dipping bowl failed: ${err}`);
             }

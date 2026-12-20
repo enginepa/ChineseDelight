@@ -491,9 +491,7 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
     }
     if (rel.includes("/crops/")) continue;
     const dp = blk?.components?.["minecraft:destruction_particles"];
-    if (!dp?.texture) {
-        errors.push(`${rel}: missing minecraft:destruction_particles.texture`);
-    } else {
+    if (dp?.texture) {
         const dims = terrainPngDims.get(dp.texture);
         if (!dims) {
             errors.push(`${rel}: destruction_particles texture '${dp.texture}' not found in terrain_texture.json`);

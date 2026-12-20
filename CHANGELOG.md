@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.5] - 2026-12-21
+
+### `.local/todo.md` 反馈修复（食物增益、分组、瓷器破坏粒子、返还纸与切菜）
+- **补齐 `item_catalog` 与创造物品栏分组**：新增 `behavior_pack/item_catalog/crafting_item_catalog.json` 注册 `chinesedelight:itemGroup.name.seasoning` 分组并收纳 14 款调味品/蘸料/火锅底料；将 `recipe_book`（中华食谱）移出食物栏，与 `hearth_table_center` / `hearth_table_edge` 一并归入 `items / farmersdelight:itemGroup.name.cooker`。
+- **食物双轨增益生效**：在 `buffEngine.js` 中补齐 `comfortSec`（生命恢复 I，上限 120s）与 `nourishSec`（抗性提升 I，上限 120s）效果映射，并保持 `showParticles: false`。
+- **移除全量瓷器破坏粒子**：从 25 个方块移除 `"texture": "particle_porcelain"` 的 `minecraft:destruction_particles` 定义，交由基岩版默认采用方块 `*` 材质贴图；同步放宽 `tests/validate.mjs` 对该字段的强制检查。
+- **月饼礼盒返还纸数量修正**：配方 `"PPP"` 消耗 3 张纸，将 `main.js` 末阶段返还数量从 `1` 改为 `3`。
+- **蘸料碟摆放提示与碎牛肉切菜修正**：移除 `chopsticksSystem.js` 摆放蘸料碟时的“已摆放”ActionBar 提示；移除 `cuttingBoardRecipes.js` 中不合理的 `farmersdelight:minced_beef` 切为 `chinesedelight:raw_beef_slice` 配方。
+
+## [0.7.4] - 2026-12-21
+
+### 全量去粒子、摆桌菜品拆分、礼盒音效与手持姿态修复
+- **全量移除自定义与运行期粒子**：删除 `resource_pack/particles/` 下 6 个粒子定义与 `resource_pack/textures/particle/` 2 张贴图，清理 `hotpotSystem.js`、`steamerSystem.js`、`wokSystem.js`、`seasoningEffectSystem.js`、`cookwareUtils.js` 的全部 `spawnParticle` 调用。
+- **摆桌菜品拆分为 14 个独立方块**：移除多变体 `plated_dish_display`，拆分为 `plated_dish_<name>` 共 14 个独立方块以支持原生 1:1 Pick Block 拾取，同步更新 `tableDisplay.js`、`silkTouchGuard.js`、`main.js` 与双语 `.lang`。
+- **月饼礼盒音效改 `cloth`**：新增 `resource_pack/blocks.json` 配置 `"chinesedelight:mooncake_box_block": { "sound": "cloth" }`。
+- **手持 `attachables` 1P/3P 动画修复**：将 `bamboo_steamer_lid`、`iron_spatula`、`wok_block` 的 `scripts.animate` 改为互斥的 `c.is_first_person` / `!c.is_first_person`，并重新校准全部工具、筷子与 14 道菜的手持位移、旋转与缩放。
+- **静态校验门禁增强（`tests/validate.mjs`）**：新增 `manifest.json` 跨字段版本一致性、`permutations <= 32` 预算、`y_rotation_offset` 与手动 `cardinal_direction` 旋转冲突检测。
+
 ## [0.7.3] - 2026-12-21
 
 ### 待办第一批修复（火锅、桌子、礼盒、朝向与分组）

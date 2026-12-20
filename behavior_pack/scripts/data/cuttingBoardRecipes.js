@@ -20,14 +20,6 @@ export const cuttingBoardRecipes = [
         exp: 0
     },
     {
-        ingredients: [{ item: "farmersdelight:minced_beef" }],
-        tool: { tag: "farmersdelight:is_knife" },
-        result: [{ item: "chinesedelight:raw_beef_slice", count: 1, chance: 1.0 }],
-        is_block_type: false,
-        sound: "use.wood",
-        exp: 0
-    },
-    {
         ingredients: [{ item: "farmersdelight:cod_slice" }, { item: "farmersdelight:salmon_slice" }],
         tool: { tag: "farmersdelight:is_knife" },
         result: [{ item: "chinesedelight:raw_fish_slice", count: 1, chance: 1.0 }],

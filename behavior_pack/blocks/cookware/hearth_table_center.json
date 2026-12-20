@@ -4,8 +4,8 @@
     "description": {
       "identifier": "chinesedelight:hearth_table_center",
       "menu_category": {
-        "category": "construction",
-        "group": "minecraft:itemGroup.name.planks"
+        "category": "items",
+        "group": "farmersdelight:itemGroup.name.cooker"
       },
       "states": {
         "chinesedelight:conn_n": [

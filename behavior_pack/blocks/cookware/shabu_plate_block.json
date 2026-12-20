@@ -172,11 +172,7 @@
         "explosion_resistance": 1
       },
       "minecraft:light_dampening": 0,
-      "minecraft:loot": "loot_tables/chinesedelight/empty.json",
-      "minecraft:destruction_particles": {
-        "texture": "particle_porcelain",
-        "particle_count": 40
-      }
+      "minecraft:loot": "loot_tables/chinesedelight/empty.json"
     }
   }
 }

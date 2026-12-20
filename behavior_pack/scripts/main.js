@@ -73,7 +73,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
             try {
                 const after = dim.getBlock(loc);
                 if (!after || after.typeId === "minecraft:air") {
-                    dim.spawnItem(new ItemStack("minecraft:paper", 1), { x: loc.x + 0.5, y: loc.y + 0.25, z: loc.z + 0.5 });
+                    dim.spawnItem(new ItemStack("minecraft:paper", 3), { x: loc.x + 0.5, y: loc.y + 0.25, z: loc.z + 0.5 });
                 }
             } catch {}
         }, 1);
