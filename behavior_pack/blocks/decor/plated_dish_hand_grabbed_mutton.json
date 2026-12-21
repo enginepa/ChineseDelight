@@ -77,26 +77,26 @@
       "minecraft:loot": "loot_tables/chinesedelight/dishes/hand_grabbed_mutton.json",
       "minecraft:collision_box": {
         "origin": [
-          -5,
+          -7,
           0,
-          -5
+          -6
         ],
         "size": [
-          10,
-          3,
-          10
+          14,
+          6,
+          12
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -5,
+          -7,
           0,
-          -5
+          -6
         ],
         "size": [
-          10,
-          3,
-          10
+          14,
+          6,
+          12
         ]
       },
       "minecraft:destructible_by_mining": {

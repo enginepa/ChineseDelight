@@ -13,8 +13,30 @@ import { PLATED_DISH_BLOCK_BY_ITEM, PLATED_DISH_ITEM_BY_BLOCK } from "../data/pl
 const CARDINAL_STATE = "minecraft:cardinal_direction";
 /** 摆桌音效 ID */
 const PLACE_SOUND_ID = "use.wood";
-/** 无视线向量时的兜底朝向 */
-const DEFAULT_FACING = "north";
+/** 水平四朝向（与 PlaceFood.js 一致） */
+const CARDINAL_DIRECTIONS = ["south", "west", "north", "east"];
+/** 允许直接替换摆放的草/雪/菌根方块 */
+export const REPLACEABLE_BLOCKS = new Set([
+    "minecraft:short_grass",
+    "minecraft:short_dry_grass",
+    "minecraft:tall_grass",
+    "minecraft:tall_dry_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:deadbush",
+    "minecraft:snow_layer",
+    "minecraft:nether_sprouts",
+    "minecraft:crimson_roots",
+    "minecraft:warped_roots"
+]);
+/** 潜行摆盘后 2 tick 防误食锁 */
+const foodPlacedTicks = new Map();
+
+/** 判断目标格是否可被摆盘替换（空气或草/雪等可替换植被） */
+export function isReplaceableBlock(block) {
+    if (!block) return false;
+    return block.isAir || REPLACEABLE_BLOCKS.has(block.typeId);
+}
 
 /** 安全判断玩家是否处于创造模式（读取失败时按非创造处理，避免刷物品） */
 function isCreativePlayer(player) {
@@ -25,17 +47,13 @@ function isCreativePlayer(player) {
     }
 }
 
-/** 依据玩家视线方向推导方块四朝向，保证摆桌菜品朝向稳定可预期 */
+/** 依据玩家水平朝向角推导方块四朝向，保证摆桌菜品朝向稳定可预期 */
 function readCardinalFacing(player) {
     try {
-        const view = player.getViewDirection();
-        if (!view) return DEFAULT_FACING;
-        const absX = Math.abs(view.x);
-        const absZ = Math.abs(view.z);
-        if (absX >= absZ) return view.x >= 0 ? "east" : "west";
-        return view.z >= 0 ? "south" : "north";
+        const yRot = ((player.getRotation().y % 360) + 360) % 360;
+        return CARDINAL_DIRECTIONS[Math.floor(((yRot + 45) % 360) / 90)] ?? "north";
     } catch {
-        return DEFAULT_FACING;
+        return "north";
     }
 }
 
@@ -66,19 +84,6 @@ function playPlaceSound(dimension, location) {
     }
 }
 
-/** 读取方块上方一格（安全返回 undefined） */
-function readBlockAbove(block) {
-    try {
-        return block.dimension.getBlock({
-            x: block.location.x,
-            y: block.location.y + 1,
-            z: block.location.z
-        });
-    } catch {
-        return undefined;
-    }
-}
-
 /** 潜行右键已摆桌菜品时收纳为掉落物，实现无损收盘 */
 export function handlePlatedDishPickup(event) {
     const player = event?.player;
@@ -102,11 +107,10 @@ export function handlePlatedDishPickup(event) {
     dimension.spawnItem(new ItemStack(itemId, 1), dropLocation);
 }
 
-/** 潜行右键方块顶面时把碗盘硬菜摆成装饰方块 */
+/** 潜行右键方块顶面或草/雪等可替换方块时，把碗盘硬菜摆成装饰方块 */
 function handlePlatedDishPlacement(event) {
     const player = event?.player;
-    if (!player || !player.isSneaking) return;
-    if (event.blockFace !== Direction.Up) return;
+    if (!player || !event.isFirstEvent || !player.isSneaking) return;
 
     const dishId = event.itemStack?.typeId;
     if (typeof dishId !== "string") return;
@@ -114,26 +118,43 @@ function handlePlatedDishPlacement(event) {
     if (typeof targetBlockId !== "string") return;
 
     const block = event.block;
-    if (!block) return;
-    const above = readBlockAbove(block);
-    if (!above || above.typeId !== "minecraft:air") return;
+    if (!block || block.typeId === "farmersdelight:cutting_board") return;
 
-    const dimension = above.dimension;
-    const targetLocation = {
-        x: above.location.x,
-        y: above.location.y,
-        z: above.location.z
-    };
+    const dimension = block.dimension;
+    let targetLocation;
+    let targetBlock;
 
+    if (isReplaceableBlock(block)) {
+        targetBlock = block;
+        targetLocation = { x: block.location.x, y: block.location.y, z: block.location.z };
+    } else {
+        if (event.blockFace !== Direction.Up) return;
+        targetLocation = { x: block.location.x, y: block.location.y + 1, z: block.location.z };
+        targetBlock = dimension.getBlock(targetLocation);
+    }
+
+    if (!targetBlock || !isReplaceableBlock(targetBlock)) return;
+
+    const belowBlock = dimension.getBlock({
+        x: targetLocation.x,
+        y: targetLocation.y - 1,
+        z: targetLocation.z
+    });
+    if (!belowBlock || belowBlock.isAir || isReplaceableBlock(belowBlock) || belowBlock.typeId === "farmersdelight:cutting_board") {
+        return;
+    }
+
+    const facing = readCardinalFacing(player);
+    foodPlacedTicks.set(player.id, system.currentTick);
     event.cancel = true;
 
     system.run(() => {
         try {
             const target = dimension.getBlock(targetLocation);
-            if (!target || target.typeId !== "minecraft:air") return;
+            if (!target || !isReplaceableBlock(target)) return;
 
             const permutation = BlockPermutation.resolve(targetBlockId, {
-                [CARDINAL_STATE]: readCardinalFacing(player)
+                [CARDINAL_STATE]: facing
             });
             target.setPermutation(permutation);
 
@@ -147,6 +168,20 @@ function handlePlatedDishPlacement(event) {
     });
 }
 
+/** 潜行摆盘后 2 tick 内拦截同物品食用，避免摆盘瞬间误食 */
+function handlePlacedDishEatGuard(event) {
+    const player = event?.source;
+    const dishId = event?.itemStack?.typeId;
+    if (!player || typeof dishId !== "string" || !PLATED_DISH_BLOCK_BY_ITEM[dishId]) return;
+    const placedTick = foodPlacedTicks.get(player.id);
+    if (placedTick === undefined) return;
+    if (system.currentTick - placedTick <= 2) {
+        event.cancel = true;
+        return;
+    }
+    foodPlacedTicks.delete(player.id);
+}
+
 /**
  * 初始化潜行右键摆桌 / 收盘装饰系统。
  */
@@ -156,6 +191,14 @@ export function initTableDisplay() {
             handlePlatedDishPlacement(event);
         } catch (err) {
             console.warn(`[ChineseDelight] plated dish placement error: ${err}`);
+        }
+    });
+
+    world.beforeEvents.itemUse.subscribe((event) => {
+        try {
+            handlePlacedDishEatGuard(event);
+        } catch (err) {
+            console.warn(`[ChineseDelight] plated dish eat guard error: ${err}`);
         }
     });
 

@@ -108,24 +108,24 @@
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
-              8,
-              16
+              14,
+              15
             ]
           },
           "minecraft:selection_box": {
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
-              8,
-              16
+              14,
+              15
             ]
           },
           "minecraft:material_instances": {
@@ -155,7 +155,7 @@
             ],
             "size": [
               16,
-              8,
+              15,
               16
             ]
           },
@@ -167,7 +167,7 @@
             ],
             "size": [
               16,
-              8,
+              15,
               16
             ]
           },
@@ -195,24 +195,24 @@
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
               8,
-              16
+              15
             ]
           },
           "minecraft:selection_box": {
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
               8,
-              16
+              15
             ]
           },
           "minecraft:material_instances": {
@@ -240,24 +240,24 @@
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
-              8,
-              16
+              14,
+              15
             ]
           },
           "minecraft:selection_box": {
             "origin": [
               -8,
               0,
-              -8
+              -7
             ],
             "size": [
               16,
-              8,
-              16
+              14,
+              15
             ]
           },
           "minecraft:material_instances": {
@@ -651,25 +651,25 @@
       },
       "minecraft:collision_box": {
         "origin": [
-          -7,
+          -8,
           0,
           -7
         ],
         "size": [
-          14,
-          7,
+          16,
+          13,
           14
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -7,
+          -8,
           0,
           -7
         ],
         "size": [
-          14,
-          7,
+          16,
+          13,
           14
         ]
       },

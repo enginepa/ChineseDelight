@@ -9,6 +9,9 @@
       }
     },
     "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:dipping_bowl_sesame_block"
+      },
       "minecraft:icon": {
         "textures": {
           "default": "chinesedelight:dipping_bowl_sesame"

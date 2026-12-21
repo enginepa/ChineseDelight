@@ -60,22 +60,66 @@ initChopsticksSystem();
 initGuideBookSystem();
 initSilkTouchGuard();
 
-/** 月饼礼盒吃完或切完最后一片后返还 1 张纸 */
+/** 月饼礼盒交互：先掀盖再食用/切取，吃完最后一块后保留空盒（破坏空盒返还 3 张纸） */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     try {
         const block = event.block;
-        if (!block || block.typeId !== "chinesedelight:mooncake_box_block") return;
+        const player = event.player;
+        if (!block || !player || !event.isFirstEvent) return;
+        if (block.typeId !== "chinesedelight:mooncake_box_block") return;
+
+        const lidOpen = block.permutation.getState("chinesedelight:lid_open");
         const stage = block.permutation.getState("farmersdelight:food_block_stage");
-        if (stage !== 3) return;
         const dim = block.dimension;
         const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
-        system.runTimeout(() => {
-            try {
-                const after = dim.getBlock(loc);
-                if (!after || after.typeId === "minecraft:air") {
-                    dim.spawnItem(new ItemStack("minecraft:paper", 3), { x: loc.x + 0.5, y: loc.y + 0.25, z: loc.z + 0.5 });
-                }
-            } catch {}
-        }, 1);
+
+        // 1. 盖子未掀开：仅掀开盖子，不吃掉月饼
+        if (!lidOpen) {
+            event.cancel = true;
+            system.run(() => {
+                try {
+                    const target = dim.getBlock(loc);
+                    if (!target || target.typeId !== "chinesedelight:mooncake_box_block") return;
+                    target.setPermutation(target.permutation.withState("chinesedelight:lid_open", true));
+                    try { dim.playSound("dig.cloth", loc); } catch {}
+                } catch {}
+            });
+            return;
+        }
+
+        // 2. 空盒阶段：拦截继续食用，保持空盒在桌上（破坏掉落 3 张纸）
+        if (typeof stage === "number" && stage >= 4) {
+            event.cancel = true;
+            return;
+        }
+
+        // 3. 最后一块月饼（stage === 3）：切取/取走后切到空盒阶段（stage = 4）而非直接消失
+        if (stage === 3) {
+            event.cancel = true;
+            const held = event.itemStack;
+            const isKnife = Boolean(held && held.hasTag && held.hasTag("farmersdelight:is_knife"));
+            system.run(() => {
+                try {
+                    const target = dim.getBlock(loc);
+                    if (!target || target.typeId !== "chinesedelight:mooncake_box_block") return;
+                    target.setPermutation(target.permutation.withState("farmersdelight:food_block_stage", 4));
+                    if (isKnife) {
+                        dim.spawnItem(new ItemStack("chinesedelight:mooncake_sweet", 1), {
+                            x: loc.x + 0.5,
+                            y: loc.y + 0.35,
+                            z: loc.z + 0.5
+                        });
+                        try { dim.playSound("dig.cloth", loc); } catch {}
+                    } else {
+                        const hunger = player.getComponent("minecraft:player.hunger");
+                        if (hunger && typeof hunger.setCurrentValue === "function") {
+                            hunger.setCurrentValue(Math.min(hunger.effectiveMax ?? 20, hunger.currentValue + 6));
+                        }
+                        try { player.addEffect("saturation", 40, { amplifier: 0, showParticles: false }); } catch {}
+                        try { dim.playSound("random.eat", player.location, { volume: 0.9, pitch: 1.0 }); } catch {}
+                    }
+                } catch {}
+            });
+        }
     } catch {}
 });

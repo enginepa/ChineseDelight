@@ -111,25 +111,25 @@
       "minecraft:loot": "loot_tables/chinesedelight/feasts/roast_whole_lamb_block.json",
       "minecraft:collision_box": {
         "origin": [
-          -6,
+          -7,
           0,
           -6
         ],
         "size": [
-          12,
-          8,
+          14,
+          7,
           12
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -6,
+          -7,
           0,
           -6
         ],
         "size": [
-          12,
-          8,
+          14,
+          7,
           12
         ]
       },

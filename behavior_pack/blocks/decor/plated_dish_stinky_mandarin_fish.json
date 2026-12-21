@@ -77,25 +77,25 @@
       "minecraft:loot": "loot_tables/chinesedelight/dishes/stinky_mandarin_fish.json",
       "minecraft:collision_box": {
         "origin": [
-          -5,
+          -7,
           0,
           -5
         ],
         "size": [
-          10,
-          3,
+          14,
+          4.5,
           10
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -5,
+          -7,
           0,
           -5
         ],
         "size": [
-          10,
-          3,
+          14,
+          4.5,
           10
         ]
       },

@@ -7,7 +7,9 @@ import {
     world
 } from "@minecraft/server";
 import { BROTH_META_BY_ID, HOTPOT_SHABU_ITEMS } from "../data/hotpotRecipes.js";
+import { FOOD_EFFECTS } from "../data/foodEffects.js";
 import { applyFoodBuffs } from "./buffEngine.js";
+import { isReplaceableBlock } from "./tableDisplay.js";
 import {
     consumeMainhand,
     deleteBlockState,
@@ -410,30 +412,88 @@ export function handleDippingBowlInteract(event) {
     showActionBar(player, `§7${meta.label}（${state.usesLeft}/${DIP_MAX_USES}）`);
 }
 
-/** 潜行右键摆生肉盘；右键桌面摆蘸料碟 */
+/** 持空竹筷免碗直接食用的 10 道 3D 盛宴方块配置 */
+const FEAST_CHOPSTICKS_META = new Map([
+    ["chinesedelight:buddha_jumps_over_the_wall_block", { servings: 4, itemId: "chinesedelight:buddha_jumps_over_the_wall", nutrition: 12, label: "佛跳墙" }],
+    ["chinesedelight:chaoshan_seafood_porridge_block", { servings: 4, itemId: "chinesedelight:chaoshan_seafood_porridge", nutrition: 10, label: "潮汕砂锅海鲜粥" }],
+    ["chinesedelight:chopped_chili_fish_head_block", { servings: 4, itemId: "chinesedelight:chopped_chili_fish_head", nutrition: 10, label: "剁椒鱼头" }],
+    ["chinesedelight:peking_duck_block", { servings: 6, itemId: "chinesedelight:peking_duck", nutrition: 10, label: "北京烤鸭" }],
+    ["chinesedelight:roast_whole_lamb_block", { servings: 6, itemId: "chinesedelight:roast_whole_lamb", nutrition: 12, label: "烤全羊" }],
+    ["chinesedelight:sauerkraut_fish_basin_block", { servings: 4, itemId: "chinesedelight:sauerkraut_fish_basin", nutrition: 10, label: "酸菜鱼" }],
+    ["chinesedelight:squirrel_mandarin_fish_block", { servings: 4, itemId: "chinesedelight:squirrel_mandarin_fish", nutrition: 10, label: "松鼠鳜鱼" }],
+    ["chinesedelight:steam_pot_chicken_block", { servings: 4, itemId: "chinesedelight:steam_pot_chicken", nutrition: 10, label: "汽锅鸡" }],
+    ["chinesedelight:white_cut_chicken_block", { servings: 4, itemId: "chinesedelight:white_cut_chicken", nutrition: 9, label: "白切鸡" }],
+    ["chinesedelight:xinjiang_big_plate_chicken_block", { servings: 4, itemId: "chinesedelight:xinjiang_big_plate_chicken", nutrition: 10, label: "新疆大盘鸡" }]
+]);
+
+const FOOD_BLOCK_STAGE_STATE = "farmersdelight:food_block_stage";
+
+/** 潜行右键摆生肉盘；持空竹筷免碗直接吃盛宴（蘸料碟已改为原版 minecraft:block_placer 放置） */
 function handleTablewarePlacement(event) {
     const player = event.player;
     const block = event.block;
     const heldId = event.itemStack?.typeId;
-    if (!player || !block || !heldId || event.blockFace !== Direction.Up) return;
+    if (!player || !block || !heldId || !event.isFirstEvent) return;
 
-    // A. 潜行右键顶面摆放生肉盘
+    // A. 持空竹筷右键盛宴方块：无需碗直接夹吃一份
+    if (heldId === CHOPSTICKS_EMPTY && !player.isSneaking) {
+        const feast = FEAST_CHOPSTICKS_META.get(block.typeId);
+        if (feast) {
+            const stage = block.permutation.getState(FOOD_BLOCK_STAGE_STATE);
+            if (typeof stage === "number" && stage < feast.servings) {
+                event.cancel = true;
+                const dim = block.dimension;
+                const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+                system.run(() => {
+                    try {
+                        const target = dim.getBlock(loc);
+                        if (!target || target.typeId !== block.typeId) return;
+                        const curStage = target.permutation.getState(FOOD_BLOCK_STAGE_STATE);
+                        if (typeof curStage !== "number" || curStage >= feast.servings) return;
+                        target.setPermutation(target.permutation.withState(FOOD_BLOCK_STAGE_STATE, curStage + 1));
+                        addPlayerHunger(player, feast.nutrition);
+                        const effectCfg = FOOD_EFFECTS[feast.itemId];
+                        if (effectCfg) applyFoodBuffs(player, effectCfg);
+                        try { dim.playSound("random.eat", player.location, { volume: 0.9, pitch: 1.05 }); } catch {}
+                        const left = feast.servings - (curStage + 1);
+                        showActionBar(player, left > 0 ? `§f夹食：${feast.label}（剩 ${left} 份）` : `§7${feast.label}已见底`);
+                    } catch (err) {
+                        console.warn(`[ChineseDelight] chopsticks feast eat failed: ${err}`);
+                    }
+                });
+                return;
+            }
+        }
+    }
+
+    // B. 潜行右键顶面或草/雪等可替换方块摆放生肉盘
     const meatInfo = SHABU_PLATE_BY_ITEM.get(heldId);
-    if (meatInfo && player.isSneaking && block.typeId !== SHABU_PLATE_BLOCK) {
+    if (meatInfo && player.isSneaking && block.typeId !== SHABU_PLATE_BLOCK && block.typeId !== "farmersdelight:cutting_board") {
         const dim = block.dimension;
-        const targetLoc = { x: block.location.x, y: block.location.y + 1, z: block.location.z };
-        const above = dim.getBlock(targetLoc);
-        if (!above || above.typeId !== "minecraft:air") return;
+        let targetLoc;
+        let targetBlock;
+        if (isReplaceableBlock(block)) {
+            targetBlock = block;
+            targetLoc = { x: block.location.x, y: block.location.y, z: block.location.z };
+        } else {
+            if (event.blockFace !== Direction.Up) return;
+            targetLoc = { x: block.location.x, y: block.location.y + 1, z: block.location.z };
+            targetBlock = dim.getBlock(targetLoc);
+        }
+        if (!targetBlock || !isReplaceableBlock(targetBlock)) return;
+        const below = dim.getBlock({ x: targetLoc.x, y: targetLoc.y - 1, z: targetLoc.z });
+        if (!below || below.isAir || isReplaceableBlock(below) || below.typeId === "farmersdelight:cutting_board") return;
 
+        const facing = readCardinalFacing(player);
         event.cancel = true;
         system.run(() => {
             try {
                 const target = dim.getBlock(targetLoc);
-                if (!target || target.typeId !== "minecraft:air") return;
+                if (!target || !isReplaceableBlock(target)) return;
                 const perm = BlockPermutation.resolve(SHABU_PLATE_BLOCK, {
                     [MEAT_TYPE_STATE]: meatInfo.type,
                     [SERVINGS_STATE]: 1,
-                    [CARDINAL_STATE]: readCardinalFacing(player)
+                    [CARDINAL_STATE]: facing
                 });
                 target.setPermutation(perm);
                 const stateKey = makeBlockKey("shabu_plate", target);
@@ -443,33 +503,6 @@ function handleTablewarePlacement(event) {
                 showActionBar(player, `§f摆盘：${meatInfo.label}（1/${SHABU_PLATE_MAX_SLICES}）`);
             } catch (err) {
                 console.warn(`[ChineseDelight] place shabu plate failed: ${err}`);
-            }
-        });
-        return;
-    }
-
-    // B. 右键顶面摆放蘸料碟（无需潜行）
-    const dipBlockId = DIP_ITEM_TO_BLOCK.get(heldId);
-    if (dipBlockId && !AVOID_PLACE_ON_TOP.has(block.typeId)) {
-        const dim = block.dimension;
-        const targetLoc = { x: block.location.x, y: block.location.y + 1, z: block.location.z };
-        const above = dim.getBlock(targetLoc);
-        if (!above || above.typeId !== "minecraft:air") return;
-
-        event.cancel = true;
-        const meta = DIP_BLOCK_TO_META.get(dipBlockId);
-        system.run(() => {
-            try {
-                const target = dim.getBlock(targetLoc);
-                if (!target || target.typeId !== "minecraft:air") return;
-                const perm = BlockPermutation.resolve(dipBlockId, { [DIP_LEVEL_STATE]: 3 });
-                target.setPermutation(perm);
-                const stateKey = makeBlockKey("dip_bowl", target);
-                saveBlockState(stateKey, { usesLeft: DIP_MAX_USES });
-                consumeMainhand(player);
-                playBlockSound(target, "use.stone", 1.2);
-            } catch (err) {
-                console.warn(`[ChineseDelight] place dipping bowl failed: ${err}`);
             }
         });
     }
@@ -535,7 +568,7 @@ function handleCookedChopsticksEat(event) {
     }
 }
 
-/** 持夹熟食竹筷右键队友：直接投喂队友并还原为空竹筷 */
+/** 持夹熟食竹筷右键队友：在 beforeEvents 拦截自身进食并直接投喂队友，还原为空竹筷 */
 function handleCookedChopsticksFeed(event) {
     const player = event.player;
     const target = event.target;
@@ -544,19 +577,27 @@ function handleCookedChopsticksFeed(event) {
     if (target.typeId !== "minecraft:player") return;
 
     const data = readChopsticksData(stack);
-    const totalNutrition = (data.nutrition || 6) + (data.oldBroth ? 1 : 0);
-    addPlayerHunger(target, totalNutrition);
+    event.cancel = true;
 
-    const brothMeta = BROTH_META_BY_ID[data.brothId];
-    if (brothMeta) applyFoodBuffs(target, brothMeta);
-    const dipTag = data.dipId ? applyDippingBonusById(target, data.dipId) : null;
+    system.run(() => {
+        try {
+            const totalNutrition = (data.nutrition || 6) + (data.oldBroth ? 1 : 0);
+            addPlayerHunger(target, totalNutrition);
 
-    replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
-    try { target.dimension.playSound("random.eat", target.location, { volume: 0.9, pitch: 1.1 }); } catch {}
+            const brothMeta = BROTH_META_BY_ID[data.brothId];
+            if (brothMeta) applyFoodBuffs(target, brothMeta);
+            const dipTag = data.dipId ? applyDippingBonusById(target, data.dipId) : null;
 
-    const dipSuffix = dipTag ? ` ${dipTag}` : "";
-    showActionBar(target, `§f${player.name} 投喂了${data.meatLabel}${dipSuffix}`);
-    showActionBar(player, `§f已投喂 ${target.name}：${data.meatLabel}`);
+            replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
+            try { target.dimension.playSound("random.eat", target.location, { volume: 0.9, pitch: 1.1 }); } catch {}
+
+            const dipSuffix = dipTag ? ` ${dipTag}` : "";
+            showActionBar(target, `§f${player.name} 投喂了${data.meatLabel}${dipSuffix}`);
+            showActionBar(player, `§f已投喂 ${target.name}：${data.meatLabel}`);
+        } catch (err) {
+            console.warn(`[ChineseDelight] cooked chopsticks feed run error: ${err}`);
+        }
+    });
 }
 
 /** 兼容创造模式中键复制（Pick Block）直接放置生肉盘或蘸料碟，自动补齐状态防止空壳 */
@@ -590,7 +631,7 @@ export function initChopsticksSystem() {
     world.afterEvents.itemCompleteUse.subscribe((ev) => {
         try { handleCookedChopsticksEat(ev); } catch (err) { console.warn(`[ChineseDelight] cooked chopsticks eat error: ${err}`); }
     });
-    world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
+    world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
         try { handleCookedChopsticksFeed(ev); } catch (err) { console.warn(`[ChineseDelight] cooked chopsticks feed error: ${err}`); }
     });
 }

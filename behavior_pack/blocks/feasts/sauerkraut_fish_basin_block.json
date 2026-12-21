@@ -107,26 +107,26 @@
       "minecraft:loot": "loot_tables/chinesedelight/feasts/sauerkraut_fish_basin_block.json",
       "minecraft:collision_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -7
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          6,
+          14
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -7
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          6,
+          14
         ]
       },
       "minecraft:destructible_by_mining": {

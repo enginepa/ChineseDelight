@@ -107,26 +107,26 @@
       "minecraft:loot": "loot_tables/chinesedelight/feasts/white_cut_chicken_block.json",
       "minecraft:collision_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -7
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          5,
+          14
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -7
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          5,
+          14
         ]
       },
       "minecraft:destructible_by_mining": {

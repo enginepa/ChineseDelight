@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.6] - 2026-12-21
+
+### 碰撞箱全量接入、摆盘/蘸料碟放置重构、月饼空盒与掀盖、生猪肉片及持筷免碗吃大菜
+- **全量接入 `_ref/collision_boxes.json`**：按几何体标识批量同步 33 个方块（14 道摆桌菜品、11 道盛宴/月饼盒、3 款蘸料碟、生肉盘、炒锅、蒸锅、铜/铁火锅及多格组件）的 `collision_box` 与 `selection_box`，保留 5 种作物无碰撞。
+- **摆盘与蘸料碟放置逻辑重构**：3 款蘸料碟改用原版 `minecraft:block_placer` 放置（天然支持替换雪、草等可替换方块）；14 道潜行摆桌菜品（`tableDisplay.js`）与生肉盘（`chopsticksSystem.js`）按 `_ref/PlaceFood.js` 模式升级，支持 `isFirstEvent` 去重、11 种草/雪/菌根可替换方块、支撑方块与砧板防冲突校验，以及摆盘后 2-tick 防误食锁。
+- **月饼礼盒掀盖与空盒阶段**：为 `mooncake_box_block` 新增 `chinesedelight:lid_open` 状态与第 4 阶段空盒（`food_block_stage = 4`），首次右键仅掀盖不吃月饼；吃完最后一块保留空盒在桌面，破坏已开盒/空盒经 `mooncake_box_leftover.json` 掉落 3 张纸。
+- **新增生猪肉片与二次精切链路**：新增 `chinesedelight:raw_pork_slice`（带 `farmersdelight:is_raw_porkchop` 标签，自动兼容麻婆豆腐及全部猪肉炖煮配方，并接入火锅涮煮）与砧板二次精切配方 `farmersdelight:bacon -> chinesedelight:raw_pork_slice`，避开与农夫乐事生猪排切菜冲突。
+- **持筷免碗吃盛宴 & 右键投喂加固**：持空竹筷右键 10 道 3D 盛宴方块可直接夹食一份并结算饱食度与双轨增益（无需碗）；将持熟食竹筷右键投喂队友提前至 `beforeEvents.playerInteractWithEntity` 拦截自身进食，避免联机投喂被自己吃掉抢占。
+
 ## [0.7.5] - 2026-12-21
 
 ### `.local/todo.md` 反馈修复（食物增益、分组、瓷器破坏粒子、返还纸与切菜）

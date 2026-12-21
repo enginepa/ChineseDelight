@@ -47,6 +47,9 @@
     "chinesedelight:raw_beef_slice": {
       "textures": "textures/items/chinesedelight/raw_beef_slice"
     },
+    "chinesedelight:raw_pork_slice": {
+      "textures": "textures/items/chinesedelight/raw_pork_slice"
+    },
     "chinesedelight:raw_fish_slice": {
       "textures": "textures/items/chinesedelight/raw_fish_slice"
     },

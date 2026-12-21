@@ -107,26 +107,26 @@
       "minecraft:loot": "loot_tables/chinesedelight/feasts/squirrel_mandarin_fish_block.json",
       "minecraft:collision_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -5
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          5.53553,
+          10
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -6,
+          -7,
           0,
-          -6
+          -5
         ],
         "size": [
-          12,
-          8,
-          12
+          14,
+          5.53553,
+          10
         ]
       },
       "minecraft:destructible_by_mining": {

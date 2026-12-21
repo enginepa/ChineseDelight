@@ -8,11 +8,16 @@
         "group": "farmersdelight:itemGroup.name.miscFood"
       },
       "states": {
+        "chinesedelight:lid_open": [
+          false,
+          true
+        ],
         "farmersdelight:food_block_stage": [
           0,
           1,
           2,
-          3
+          3,
+          4
         ]
       },
       "traits": {
@@ -25,6 +30,12 @@
       }
     },
     "permutations": [
+      {
+        "condition": "query.block_state('farmersdelight:food_block_stage') >= 1",
+        "components": {
+          "minecraft:loot": "loot_tables/chinesedelight/feasts/mooncake_box_leftover.json"
+        }
+      },
       {
         "condition": "query.block_state('minecraft:cardinal_direction') == 'north'",
         "components": {
@@ -88,7 +99,7 @@
           "piece_2": "query.block_state('farmersdelight:food_block_stage') <= 2",
           "piece_3": "query.block_state('farmersdelight:food_block_stage') <= 1",
           "piece_4": "query.block_state('farmersdelight:food_block_stage') == 0",
-          "lid": "query.block_state('farmersdelight:food_block_stage') == 0"
+          "lid": "!query.block_state('chinesedelight:lid_open')"
         }
       },
       "minecraft:material_instances": {
@@ -106,7 +117,7 @@
         ],
         "size": [
           12,
-          4,
+          4.70711,
           12
         ]
       },
@@ -118,7 +129,7 @@
         ],
         "size": [
           12,
-          4,
+          4.70711,
           12
         ]
       },

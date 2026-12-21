@@ -178,26 +178,26 @@
       },
       "minecraft:collision_box": {
         "origin": [
-          -7,
+          -6,
           0,
-          -7
+          -8
         ],
         "size": [
-          14,
-          5,
-          14
+          12,
+          5.92388,
+          15
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -7,
+          -6,
           0,
-          -7
+          -8
         ],
         "size": [
-          14,
-          5,
-          14
+          12,
+          5.92388,
+          15
         ]
       },
       "minecraft:destructible_by_mining": {

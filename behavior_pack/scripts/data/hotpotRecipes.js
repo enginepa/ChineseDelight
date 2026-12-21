@@ -64,6 +64,7 @@ export const BROTH_META_BY_ID = Object.values(HOTPOT_BROTHS).reduce((acc, item) 
 export const HOTPOT_SHABU_ITEMS = {
     "chinesedelight:raw_mutton_slice": { label: "涮羊肉片", cookTicks: 80, nutrition: 6, isMushroom: false },
     "chinesedelight:raw_beef_slice": { label: "涮肥牛片", cookTicks: 80, nutrition: 6, isMushroom: false },
+    "chinesedelight:raw_pork_slice": { label: "涮猪肉片", cookTicks: 80, nutrition: 6, isMushroom: false },
     "chinesedelight:raw_fish_slice": { label: "涮鱼片", cookTicks: 70, nutrition: 5, isMushroom: false },
     "chinesedelight:raw_dumpling_meat": { label: "涮肉饺", cookTicks: 90, nutrition: 7, isMushroom: false },
     "chinesedelight:raw_dumpling_veg": { label: "涮素饺", cookTicks: 85, nutrition: 6, isMushroom: false },

@@ -89,24 +89,24 @@
       },
       "minecraft:collision_box": {
         "origin": [
-          -7,
+          -8,
           0,
           -7
         ],
         "size": [
-          14,
+          16,
           16,
           14
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -7,
+          -8,
           0,
           -7
         ],
         "size": [
-          14,
+          16,
           16,
           14
         ]

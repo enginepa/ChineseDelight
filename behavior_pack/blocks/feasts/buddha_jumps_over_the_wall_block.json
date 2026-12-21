@@ -107,25 +107,25 @@
       "minecraft:loot": "loot_tables/chinesedelight/feasts/buddha_jumps_over_the_wall_block.json",
       "minecraft:collision_box": {
         "origin": [
-          -6,
+          -7,
           0,
           -6
         ],
         "size": [
-          12,
-          8,
+          14,
+          10.5,
           12
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -6,
+          -7,
           0,
           -6
         ],
         "size": [
-          12,
-          8,
+          14,
+          10.5,
           12
         ]
       },

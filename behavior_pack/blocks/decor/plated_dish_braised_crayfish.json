@@ -77,26 +77,26 @@
       "minecraft:loot": "loot_tables/chinesedelight/dishes/braised_crayfish.json",
       "minecraft:collision_box": {
         "origin": [
-          -5,
+          -6,
           0,
-          -5
+          -6
         ],
         "size": [
-          10,
-          3,
-          10
+          12,
+          5.5,
+          12
         ]
       },
       "minecraft:selection_box": {
         "origin": [
-          -5,
+          -6,
           0,
-          -5
+          -6
         ],
         "size": [
-          10,
-          3,
-          10
+          12,
+          5.5,
+          12
         ]
       },
       "minecraft:destructible_by_mining": {
