@@ -14,44 +14,50 @@ export const HOTPOT_BROTHS = {
         id: "spicy_butter",
         label: "麻辣牛油锅底",
         returnItem: "minecraft:bowl",
-        comfortSec: 120,
-        nourishSec: 180
+        comfortSec: 90,
+        nourishSec: 120,
+        extraEffects: [{ id: "fire_resistance", sec: 90 }]
     },
     "chinesedelight:broth_kaili_sour": {
         id: "kaili_sour",
         label: "凯里红酸汤锅底",
         returnItem: "minecraft:bowl",
-        comfortSec: 180,
-        nourishSec: 120
+        comfortSec: 120,
+        nourishSec: 90,
+        extraEffects: [{ id: "fire_resistance", sec: 60 }, { id: "speed", sec: 45 }]
     },
     "chinesedelight:broth_shunde_porridge": {
         id: "shunde_porridge",
         label: "顺德毋米粥底",
         returnItem: "minecraft:bowl",
-        comfortSec: 240,
-        nourishSec: 90
+        comfortSec: 180,
+        nourishSec: 90,
+        extraEffects: [{ id: "absorption", sec: 45 }]
     },
     "chinesedelight:white_porridge": {
         id: "shunde_porridge",
         label: "顺德毋米粥底",
         returnItem: "minecraft:bowl",
-        comfortSec: 240,
-        nourishSec: 90
+        comfortSec: 180,
+        nourishSec: 90,
+        extraEffects: [{ id: "absorption", sec: 45 }]
     },
     "chinesedelight:broth_yunnan_mushroom": {
         id: "yunnan_mushroom",
         label: "云南野生菌汤底",
         returnItem: "minecraft:bowl",
-        comfortSec: 240,
-        nourishSec: 180,
-        instantHeal: 2
+        comfortSec: 180,
+        nourishSec: 120,
+        instantHeal: 2,
+        extraEffects: [{ id: "night_vision", sec: 60 }]
     },
     "chinesedelight:broth_sauerkraut_pork": {
         id: "sauerkraut_pork",
         label: "东北酸菜白肉锅底",
         returnItem: "minecraft:bowl",
-        comfortSec: 180,
-        nourishSec: 180
+        comfortSec: 120,
+        nourishSec: 120,
+        extraEffects: [{ id: "strength", sec: 45 }]
     }
 };
 

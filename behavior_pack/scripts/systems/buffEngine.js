@@ -5,7 +5,6 @@ export function applyFoodBuffs(player, config) {
     if (!player || !player.isValid || !config) return;
     const comfortSec = typeof config.comfortSec === "number" && config.comfortSec > 0 ? config.comfortSec : 0;
     const nourishSec = typeof config.nourishSec === "number" && config.nourishSec > 0 ? config.nourishSec : 0;
-    const baseSec = Math.max(comfortSec, nourishSec);
 
     if (comfortSec > 0) {
         const regenTicks = Math.min(2400, Math.max(100, Math.round(comfortSec * 20)));
@@ -16,11 +15,20 @@ export function applyFoodBuffs(player, config) {
         try { player.addEffect("resistance", resTicks, { amplifier: 0, showParticles: false }); } catch {}
     }
 
-    let satTicks = 0;
-    if (baseSec > 0) satTicks = Math.max(40, Math.round((baseSec / 6) * 20));
-    else if (typeof config.extraSaturation === "number" && config.extraSaturation > 0) satTicks = Math.max(20, Math.round(config.extraSaturation * 10));
-    if (satTicks > 0) {
+    // 饱和效果仅授予显式声明 saturationSec 的高阶/长流程大菜，避免普通食物泛滥
+    if (typeof config.saturationSec === "number" && config.saturationSec > 0) {
+        const satTicks = Math.min(200, Math.max(20, Math.round(config.saturationSec * 20)));
         try { player.addEffect("saturation", satTicks, { amplifier: 0, showParticles: false }); } catch {}
+    }
+
+    // 特色菜系主题增益（抗火、水下呼吸、力量、速度、急迫、夜视、伤害吸收等）
+    if (Array.isArray(config.extraEffects) && config.extraEffects.length > 0) {
+        for (const eff of config.extraEffects) {
+            if (!eff || typeof eff.id !== "string" || typeof eff.sec !== "number" || eff.sec <= 0) continue;
+            const ticks = Math.min(3600, Math.max(20, Math.round(eff.sec * 20)));
+            const amplifier = typeof eff.amplifier === "number" && eff.amplifier >= 0 ? eff.amplifier : 0;
+            try { player.addEffect(eff.id, ticks, { amplifier, showParticles: false }); } catch {}
+        }
     }
 
     if (typeof config.instantHeal === "number" && config.instantHeal > 0) {

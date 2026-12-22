@@ -1,7 +1,8 @@
 import { EquipmentSlot, ItemStack, system, world } from "@minecraft/server";
 import { registerAllRecipes } from "./register/recipeRegister.js";
 import { initPeanutDrops } from "./systems/peanutDrops.js";
-import { initBuffEngine } from "./systems/buffEngine.js";
+import { applyFoodBuffs, initBuffEngine } from "./systems/buffEngine.js";
+import { FOOD_EFFECTS } from "./data/foodEffects.js";
 import { PLATED_DISH_ITEM_BY_BLOCK } from "./data/platedDishes.js";
 import { handlePlatedDishPickup, initTableDisplay } from "./systems/tableDisplay.js";
 import { initWokSystem } from "./systems/wokSystem.js";
@@ -60,22 +61,30 @@ initChopsticksSystem();
 initGuideBookSystem();
 initSilkTouchGuard();
 
+/** 月饼礼盒交互冷却（防止触控长按触发 isFirstEvent=false 绕过拦截或连吃多块） */
+const mooncakeInteractCooldown = new Map();
+
 /** 月饼礼盒交互：先掀盖再食用/切取，吃完最后一块后保留空盒（破坏空盒返还 3 张纸） */
 world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
     try {
         const block = event.block;
         const player = event.player;
-        if (!block || !player || !event.isFirstEvent) return;
+        if (!block || !player) return;
         if (block.typeId !== "chinesedelight:mooncake_box_block") return;
 
         const lidOpen = block.permutation.getState("chinesedelight:lid_open");
         const stage = block.permutation.getState("farmersdelight:food_block_stage");
         const dim = block.dimension;
         const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+        const now = system.currentTick;
+        const cdKey = `${player.id}|${loc.x},${loc.y},${loc.z}`;
+        const onCooldown = (mooncakeInteractCooldown.get(cdKey) ?? -20) + 6 > now;
 
-        // 1. 盖子未掀开：仅掀开盖子，不吃掉月饼
+        // 1. 盖子未掀开：无论是否长按（isFirstEvent=false）都必须拦截，避免农夫乐事 pastry 抢跑
         if (!lidOpen) {
             event.cancel = true;
+            if (onCooldown) return;
+            mooncakeInteractCooldown.set(cdKey, now);
             system.run(() => {
                 try {
                     const target = dim.getBlock(loc);
@@ -87,15 +96,22 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
             return;
         }
 
-        // 2. 空盒阶段：拦截继续食用，保持空盒在桌上（破坏掉落 3 张纸）
+        // 2. 空盒阶段：始终拦截（含触控长按），保持空盒在桌上，破坏掉落 3 张纸
         if (typeof stage === "number" && stage >= 4) {
             event.cancel = true;
             return;
         }
 
-        // 3. 最后一块月饼（stage === 3）：切取/取走后切到空盒阶段（stage = 4）而非直接消失
+        // 3. 触控长按去重：冷却期内或长按续帧一律拦截，防止瞬间吃穿整盒并绕过第 3 阶段保护
+        if (!event.isFirstEvent || onCooldown) {
+            event.cancel = true;
+            return;
+        }
+
+        // 4. 最后一块月饼（stage === 3）：切取/取走后切到空盒阶段（stage = 4）而非直接消失
         if (stage === 3) {
             event.cancel = true;
+            mooncakeInteractCooldown.set(cdKey, now);
             const held = event.itemStack;
             const isKnife = Boolean(held && held.hasTag && held.hasTag("farmersdelight:is_knife"));
             system.run(() => {
@@ -115,11 +131,15 @@ world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
                         if (hunger && typeof hunger.setCurrentValue === "function") {
                             hunger.setCurrentValue(Math.min(hunger.effectiveMax ?? 20, hunger.currentValue + 6));
                         }
-                        try { player.addEffect("saturation", 40, { amplifier: 0, showParticles: false }); } catch {}
+                        applyFoodBuffs(player, FOOD_EFFECTS["chinesedelight:mooncake_sweet"]);
                         try { dim.playSound("random.eat", player.location, { volume: 0.9, pitch: 1.0 }); } catch {}
                     }
                 } catch {}
             });
+            return;
         }
+
+        // 5. stage 0..2 正常交给 farmersdelight:pastry 处理，同时写入冷却防止长按连发
+        mooncakeInteractCooldown.set(cdKey, now);
     } catch {}
 });
