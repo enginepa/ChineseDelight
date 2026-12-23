@@ -117,38 +117,34 @@ function handleSilkTouchBreak(event) {
     if (typeId === MOONCAKE_BOX_BLOCK_ID) {
         const stage = block.permutation.getState("farmersdelight:food_block_stage") ?? 0;
         const isKnife = Boolean(stack.hasTag("farmersdelight:is_knife"));
+        let dropItemId = null;
+        let dropCount = 1;
         if (stage === 0 && !isKnife) {
+            dropItemId = MOONCAKE_BOX_BLOCK_ID;
+        } else if (stage >= 1 && stage <= 3 && !isKnife) {
+            dropItemId = "chinesedelight:mooncake_sweet";
+            dropCount = 4 - stage;
+        } else if (stage >= 4) {
+            dropItemId = "minecraft:paper";
+            dropCount = 3;
+        }
+        if (dropItemId) {
             event.cancel = true;
             system.run(() => {
                 try {
-                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
-                    block.setType("minecraft:air");
-                    dim.spawnItem(new ItemStack(MOONCAKE_BOX_BLOCK_ID, 1), dropLoc);
+                    if (!block.isValid) return;
+                    if (block.typeId === MOONCAKE_BOX_BLOCK_ID) {
+                        block.setType("minecraft:air");
+                        dim.spawnItem(new ItemStack(dropItemId, dropCount), dropLoc);
+                    } else if (block.typeId === "minecraft:air") {
+                        const nearby = dim.getEntities({ type: "minecraft:item", location: dropLoc, maxDistance: 1.5 });
+                        const alreadyDropped = nearby.some((e) => e.getComponent("minecraft:item")?.itemStack?.typeId === dropItemId);
+                        if (!alreadyDropped) {
+                            dim.spawnItem(new ItemStack(dropItemId, dropCount), dropLoc);
+                        }
+                    }
                 } catch (err) {
                     console.warn(`[ChineseDelight] silk touch mooncake box break failed: ${err}`);
-                }
-            });
-        } else if (stage >= 1 && stage <= 3 && !isKnife) {
-            const remaining = 4 - stage;
-            event.cancel = true;
-            system.run(() => {
-                try {
-                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
-                    block.setType("minecraft:air");
-                    dim.spawnItem(new ItemStack("chinesedelight:mooncake_sweet", remaining), dropLoc);
-                } catch (err) {
-                    console.warn(`[ChineseDelight] silk touch mooncake box leftover break failed: ${err}`);
-                }
-            });
-        } else if (stage >= 4) {
-            event.cancel = true;
-            system.run(() => {
-                try {
-                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
-                    block.setType("minecraft:air");
-                    dim.spawnItem(new ItemStack("minecraft:paper", 3), dropLoc);
-                } catch (err) {
-                    console.warn(`[ChineseDelight] silk touch empty mooncake box break failed: ${err}`);
                 }
             });
         }

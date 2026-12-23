@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.8] - 2026-12-24
+
+### GitHub Issue #7–#12 批量修复、5 种野生作物地物与静态/BDS 实机验收加固
+- **全包标签命名空间统一迁移至 `farmersdelight:*`（Closes #7）**：将 74 个物品 JSON 共 93 处 `chinesedelight:*` 标签（及 5 个野生作物方块标签）统一迁移为 `farmersdelight:*` 并去重，增强与农夫乐事生态及兄弟附属的配方互通。
+- **月饼空盒交互、蘸料碗贴图、手持姿态、本地化与食物 Buff 清理（Closes #8）**：
+  - 月饼礼盒空盒阶段（`stage >= 4`）右键可直接清除方块并返还 3 张 `minecraft:paper`；`silkTouchGuard.js` 补齐 `stage 1..4` 精准采集处理与 `block.isValid` 保护。
+  - 重绘 `dipping_bowl_{chili,oil,sesame}_block.png` 碗体为浅青瓷色调，与物品栏图标保持一致。
+  - 校准 `chinesedelight_hand_items.animation.json` 菜品第三人称手持位移与竹筷 1P/3P 握持姿态。
+  - 修复 `zh_CN.lang` 中 `chinesedelight:itemGroup.name.seasoning=中式调料` 乱码问题。
+  - 替换 Java 独有状态效果 `dolphins_grace` 为 `speed`，移除 `comfortSec`/`nourishSec` 双轨字段，仅保留 `saturationSec` + 原版 38 效白名单内的 `extraEffects` + `instantHeal`/`clearEffects`。
+- **修复创造模式竹筷复制与涮锅边界（Closes #9）**：修复 `chopsticksSystem.js` 创造模式夹食返还新竹筷的问题，为 `hotpotSystem.js`、`seasoningEffectSystem.js` 补齐创造模式判定、麻酱返瓶及 `raw_pork_slice` 涮肉支持。
+- **1:1 新增 5 种野生作物自然生成地物（Closes #10）**：按农夫乐事生态结构新增 `wild_chili`、`wild_peanut`、`wild_red_bean`、`wild_scallion`、`wild_soybean` 完整方块、战利品表、双层 `features` + `feature_rules`、16×16 贴图与双语本地化；移除旧 `peanutDrops.js` 割草掉落脚本。
+- **补齐全部方块音效（Closes #11）**：`resource_pack/blocks.json` 覆盖全包全部 46 个方块（含 5 种新增野生作物），按材质归类为 `metal`、`wood`、`grass`、`stone` 与 `cloth`。
+- **厨锅配方标签化与菜谱 UI 同步（Closes #12）**：`cookingPotRecipes.js` 将 226/308 槽位改为 `farmersdelight:*` 食材标签，拆分三杯鸡/左宗棠鸡与海鲜包子/海鲜饺子重叠配方，补回 `farmersdelight:minced_beef -> chinesedelight:raw_beef_slice` 砧板配方；`resource_pack/ui/cooking_pot.json` 同步补全全部 73 道配方展示。
+- **运行期稳定性与验证门禁加固**：修复铁锅出锅重复返瓶、火锅/蒸锅未加载区块误注销与 1×1 拆分状态残留；统一冷却 Map 退出清理与 TTL 回收，移除吞掉效果异常的空 `catch`；蒸锅改为 `alpha_test` 并补齐火锅 `permutations[4..7]` 汤底槽；`tests/validate.mjs` 新增 38 效白名单、方块音效、厨锅 UI 计数、标签迁移与空 `catch` 门禁，`tests/e2e-bds.mjs` 加固 NTFS junction 安全解绑逻辑。
+
 ## [0.7.7] - 2026-12-22
 
 ### GitHub Issue #5 & #6 修复（触控长按月饼盒与菜系特色 Buff 重构）
