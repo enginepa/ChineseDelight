@@ -1,6 +1,6 @@
 # 中餐乐事（Chinese Delight）项目开发协定
 
-本项目为《Minecraft: Bedrock Edition》（`1.26.0+`）的 `FarmersDelight V5.0.5+` 附属 Add-On，继承上级工作区 `AGENTS.md` 与 `Delight/AGENTS.md` 的全部规范。按需启用技能：`farmersdelight-addon`、`mcbe-creator-docs`、`mcbe-addon-pitfalls`、`mcbe-vanilla`、`mcbe-bds-e2e`、`blockbench-mcp-modeling`。
+本项目为《Minecraft: Bedrock Edition》（`1.26.0+`）的 `FarmersDelight V5.0.5+` 附属 Add-On，继承上级工作区 `AGENTS.md` 与 `Delight/AGENTS.md` 的全部规范。按需启用技能：`farmersdelight-addon`、`mcbe-creator-docs`、`mcbe-addon-pitfalls`、`mcbe-vanilla`、`mcbe-bds-e2e`、`blockbench-mcp-modeling`、`mcbe-pixel-icons`。
 
 ## 1. 架构边界与技术约束
 
@@ -27,5 +27,5 @@
 
 - **验收命令**：`node tests/validate.mjs`（必须返回退出码 `0`）。
 - **打包命令**：`node scripts/pack.mjs`（先自动运行校验，再按 `<ModName>-v<ModVersion>-<GameVersion>.mcaddon` 输出至 `dist/`，末尾为 `min_engine_version`）。
-- **Git 钩子现状**：本仓已启用 `core.hooksPath = .githooks`；`.githooks/pre-commit` 会拦截 `.local/`、反斜杠本机路径与疑似密钥并执行 `node tests/validate.mjs`，但正则暂未覆盖正斜杠盘符路径（`<盘符>:/...`），提交前仍需人工复核。
+- **Git 钩子现状**：本仓已启用 `core.hooksPath = .githooks`；`.githooks/pre-commit` 会拦截 `.local/`、反斜杠本机路径（正则仅覆盖 `Users|Project|AppSuite|Temp|Docs` 五个顶层目录）与疑似密钥并执行 `node tests/validate.mjs`，且暂未覆盖正斜杠盘符路径（`<盘符>:/...`），提交前仍需人工复核。
 - **Worker 派单边界**：委派批量实现任务时，须显式限定文件白名单并禁止 Worker 执行 `git commit`、`git push` 或修改 `.local/`；结束后由主模型审查 `git diff` 并运行 `node tests/validate.mjs` 验收。
