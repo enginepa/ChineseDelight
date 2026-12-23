@@ -30,6 +30,7 @@ function parseArgs(argv) {
         fdRp: process.env.FD_RP_DIR || "",
         timeoutSec: 180,
         keepWorld: false,
+        cleanRunDir: false,
         reverseOrder: false,
         packConfig: "",
         summaryJson: ""
@@ -39,6 +40,7 @@ function parseArgs(argv) {
         if (arg === "--bds" && argv[i + 1]) out.bds = argv[++i];
         else if (arg === "--run-dir" && argv[i + 1]) out.runDir = argv[++i];
         else if (arg === "--in-place") out.inPlace = true;
+        else if (arg === "--clean-run-dir") out.cleanRunDir = true;
         else if (arg === "--fd-bp" && argv[i + 1]) out.fdBp = argv[++i];
         else if (arg === "--fd-rp" && argv[i + 1]) out.fdRp = argv[++i];
         else if (arg === "--timeout" && argv[i + 1]) out.timeoutSec = Number(argv[++i]) || 180;
@@ -940,15 +942,84 @@ async function bootstrapWorldLevelDat(bdsDir) {
     });
 }
 
+function normalizeLinkTarget(rawTarget) {
+    return path.resolve(rawTarget.replace(/^\\\\\?\\/, "")).toLowerCase();
+}
+
+/**
+ * 安全递归删除目录树：先通过 lstat 判断 symlink/junction，
+ * 命中链接时仅解绑链接本身（unlink/rmdir），绝不递归进入目标目录。
+ */
+export function safeRemoveTree(targetPath) {
+    let stat;
+    try {
+        stat = fs.lstatSync(targetPath);
+    } catch (err) {
+        if (err && err.code === "ENOENT") return;
+        throw err;
+    }
+
+    if (stat.isSymbolicLink()) {
+        try {
+            fs.unlinkSync(targetPath);
+        } catch (err) {
+            if (err && (err.code === "EPERM" || err.code === "EISDIR")) {
+                fs.rmdirSync(targetPath);
+            } else if (err && err.code !== "ENOENT") {
+                throw err;
+            }
+        }
+        return;
+    }
+
+    if (stat.isDirectory()) {
+        for (const entry of fs.readdirSync(targetPath)) {
+            safeRemoveTree(path.join(targetPath, entry));
+        }
+        fs.rmdirSync(targetPath);
+        return;
+    }
+
+    fs.unlinkSync(targetPath);
+}
+
+function isSameOrParentDir(parentDir, childDir) {
+    const rel = path.relative(path.resolve(parentDir), path.resolve(childDir));
+    return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
+
 function copyDirSync(src, dest) {
-    fs.rmSync(dest, { recursive: true, force: true });
+    safeRemoveTree(dest);
     fs.mkdirSync(dest, { recursive: true });
     fs.cpSync(src, dest, { recursive: true });
 }
 
 function ensureJunction(target, linkPath) {
-    if (fs.existsSync(linkPath)) return;
-    fs.symlinkSync(target, linkPath, "junction");
+    const absTarget = path.resolve(target);
+    let stat = null;
+    try {
+        stat = fs.lstatSync(linkPath);
+    } catch (err) {
+        if (!err || err.code !== "ENOENT") throw err;
+    }
+
+    if (stat) {
+        if (!stat.isSymbolicLink()) {
+            throw new Error(`拒绝覆盖非链接路径（期待 junction）: ${linkPath}`);
+        }
+        let currentTarget = "";
+        try {
+            currentTarget = fs.readlinkSync(linkPath);
+        } catch {
+            currentTarget = "";
+        }
+        if (currentTarget && normalizeLinkTarget(currentTarget) === normalizeLinkTarget(absTarget)) {
+            return;
+        }
+        safeRemoveTree(linkPath);
+    }
+
+    fs.symlinkSync(absTarget, linkPath, "junction");
 }
 
 function ensureExeOrFile(src, dest) {
@@ -964,10 +1035,17 @@ function ensureExeOrFile(src, dest) {
  * 将只读纯净 BDS 基底目录投射到临时运行目录，
  * 避免向只读 BDS 基底目录写入世界、日志或测试包。
  */
-function prepareBdsRuntimeDir(baseBdsDir, runDir) {
+function prepareBdsRuntimeDir(baseBdsDir, runDir, cleanRunDir = false) {
     const absBase = path.resolve(baseBdsDir);
     const absRun = path.resolve(runDir);
     if (absBase.toLowerCase() === absRun.toLowerCase()) return absBase;
+
+    if (cleanRunDir) {
+        if (isSameOrParentDir(absRun, absBase) || isSameOrParentDir(absBase, absRun)) {
+            throw new Error(`拒绝清理与只读 BDS 基底重叠的目录: runDir=${absRun}, base=${absBase}`);
+        }
+        safeRemoveTree(absRun);
+    }
 
     fs.mkdirSync(absRun, { recursive: true });
 
@@ -1069,7 +1147,7 @@ function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld, revers
 
     // 3. 生成测试专用 Harness BP
     const harnessDir = path.join(bpRoot, "ChineseDelight_E2E_Harness");
-    fs.rmSync(harnessDir, { recursive: true, force: true });
+    safeRemoveTree(harnessDir);
     fs.mkdirSync(path.join(harnessDir, "scripts"), { recursive: true });
     fs.mkdirSync(path.join(harnessDir, "structures", "cd_e2e"), { recursive: true });
 
@@ -1098,7 +1176,7 @@ function deployPacksToBds(bdsDir, fdBpDir, fdRpDir, inventory, keepWorld, revers
     // 4. 配置世界加载顺序（中餐乐事在农夫乐事上方！）
     const worldDir = path.join(bdsDir, "worlds", "cd_e2e_world");
     if (!keepWorld) {
-        fs.rmSync(worldDir, { recursive: true, force: true });
+        safeRemoveTree(worldDir);
     }
     fs.mkdirSync(worldDir, { recursive: true });
 
@@ -1284,7 +1362,7 @@ async function main() {
 
     const runtimeBdsDir = args.inPlace
         ? path.resolve(args.bds)
-        : prepareBdsRuntimeDir(args.bds, args.runDir || path.join(os.tmpdir(), "bds-run-chinesedelight"));
+        : prepareBdsRuntimeDir(args.bds, args.runDir || path.join(os.tmpdir(), "bds-run-chinesedelight"), args.cleanRunDir);
 
     console.log(`[E2E] BDS base: ${path.resolve(args.bds)}`);
     console.log(`[E2E] BDS runtime dir: ${runtimeBdsDir}`);
@@ -1357,7 +1435,15 @@ async function main() {
     process.exit(allPassed ? 0 : 1);
 }
 
-main().catch((err) => {
-    console.error("[E2E] Fatal error:", err);
-    process.exit(1);
-});
+const selfPath = fileURLToPath(import.meta.url);
+const isDirectRun = process.argv[1] && (
+    process.platform === "win32"
+        ? path.resolve(process.argv[1]).toLowerCase() === selfPath.toLowerCase()
+        : path.resolve(process.argv[1]) === selfPath
+);
+if (isDirectRun) {
+    main().catch((err) => {
+        console.error("[E2E] Fatal error:", err);
+        process.exit(1);
+    });
+}

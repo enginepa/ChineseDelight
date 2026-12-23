@@ -10,6 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { safeRemoveTree } from "./e2e-bds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
@@ -45,7 +46,7 @@ function readJson(filePath) {
 }
 
 function extractArchive(archivePath, destDir) {
-    fs.rmSync(destDir, { recursive: true, force: true });
+    safeRemoveTree(destDir);
     fs.mkdirSync(destDir, { recursive: true });
     execFileSync("tar", ["-xf", archivePath, "-C", destDir], { stdio: "pipe" });
     // 若内部嵌套 .mcpack，继续解压
