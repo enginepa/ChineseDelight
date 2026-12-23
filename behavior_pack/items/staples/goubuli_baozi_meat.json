@@ -26,8 +26,8 @@
       "minecraft:tags": {
         "tags": [
           "farmersdelight:is_food",
-          "chinesedelight:is_baozi",
-          "chinesedelight:is_steamed_bun"
+          "farmersdelight:is_baozi",
+          "farmersdelight:is_steamed_bun"
         ]
       },
       "minecraft:use_animation": "eat",

@@ -21,8 +21,8 @@
       "farmersdelight:remainder": "minecraft:bowl",
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_dipping_bowl",
-          "chinesedelight:is_oil"
+          "farmersdelight:is_dipping_bowl",
+          "farmersdelight:is_oil"
         ]
       }
     }

@@ -1,7 +1,9 @@
 import { Direction, ItemStack, system, world } from "@minecraft/server";
 import { MAX_STEAMER_LAYERS, MAX_STEAMER_SLOTS_PER_LAYER, STEAMER_RECIPES } from "../data/steamerRecipes.js";
 import {
+    checkAndSetCooldown,
     consumeMainhand,
+    createCooldownMap,
     deleteBlockState,
     giveOrDropItem,
     hasHeatSourceBelow,
@@ -10,6 +12,7 @@ import {
     makeBlockKey,
     parseTrackedEntry,
     playBlockSound,
+    pruneCooldownMap,
     registerTrackedBlock,
     saveBlockState,
     showActionBar,
@@ -29,8 +32,8 @@ const STEAMER_POT_INDEX_KEY = "chinesedelight:steamer_pot_index";
 const PAYLOAD_PROP = "chinesedelight:steamer_payload";
 const TICK_INTERVAL = 20;
 
-const lastInteractTick = new Map();
-const pendingCarriedSteamer = new Map();
+const lastInteractTick = createCooldownMap();
+const pendingCarriedSteamer = createCooldownMap();
 
 function defaultSteamerState() {
     return { tiers: [[]] };
@@ -242,10 +245,8 @@ export function handleSteamerPotInteract(event) {
     const player = event.player;
     if (!block || !player || block.typeId !== STEAMER_POT_ID) return;
 
-    const now = system.currentTick;
     const cdKey = `pot|${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const heldId = event.itemStack?.typeId ?? null;
     if (heldId === STEAMER_BLOCK_ID) return;
@@ -295,6 +296,7 @@ function handleSteamerBeforeInteract(event) {
         const raw = held.getDynamicProperty(PAYLOAD_PROP);
         if (typeof raw === "string" && raw.length > 2) {
             payload = raw;
+            pruneCooldownMap(pendingCarriedSteamer, system.currentTick, 20);
             pendingCarriedSteamer.set(event.player.id, { payload: raw, tick: system.currentTick });
         }
     } catch {
@@ -317,6 +319,7 @@ function handleSteamerBeforeInteract(event) {
         const loc = { ...target.location };
         const carriedPayload = payload;
         system.run(() => {
+            if (!player?.isValid) return;
             const b = dim.getBlock(loc);
             if (!b || b.typeId !== STEAMER_BLOCK_ID) return;
             const curTower = inspectSteamerTower(b);
@@ -331,9 +334,7 @@ function handleSteamerBeforeInteract(event) {
             if (getBlockLayers(b) !== 1) return;
 
             const cdKey = `merge|${player.id}|${loc.x},${loc.y},${loc.z}`;
-            const now = system.currentTick;
-            if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-            lastInteractTick.set(cdKey, now);
+            if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
             const { key, state } = loadNormalizedState(b);
             setLayersVisual(b, 2);
@@ -344,7 +345,7 @@ function handleSteamerBeforeInteract(event) {
                 registerTrackedBlock(STEAMER_INDEX_KEY, b);
             }
             pendingCarriedSteamer.delete(player.id);
-            consumeMainhand(player);
+            consumeMainhand(player, null, STEAMER_BLOCK_ID);
             playBlockSound(b, "use.bamboo_wood", 1.15);
             if (restored) {
                 showActionBar(player, `§a已叠放预装蒸笼（含 ${restored.length} 份食材 · 当前共 ${curTower.height + 1} 层）`);
@@ -358,15 +359,19 @@ function handleSteamerBeforeInteract(event) {
     if (event.blockFace !== Direction.Up) return;
     if (targetHasLid) {
         event.cancel = true;
+        const player = event.player;
         system.run(() => {
-            showActionBar(event.player, "§e请先潜行空手掀开竹盖再叠放蒸笼");
+            if (!player?.isValid) return;
+            showActionBar(player, "§e请先潜行空手掀开竹盖再叠放蒸笼");
         });
         return;
     }
     if (tower.height >= MAX_STEAMER_LAYERS) {
         event.cancel = true;
+        const player = event.player;
         system.run(() => {
-            showActionBar(event.player, `§c叠层竹蒸笼最多叠加 ${MAX_STEAMER_LAYERS} 层（4 格高）`);
+            if (!player?.isValid) return;
+            showActionBar(player, `§c叠层竹蒸笼最多叠加 ${MAX_STEAMER_LAYERS} 层（4 格高）`);
         });
     }
 }
@@ -407,10 +412,8 @@ export function handleSteamerInteract(event) {
     const player = event.player;
     if (!block || !player || block.typeId !== STEAMER_BLOCK_ID) return;
 
-    const now = system.currentTick;
     const cdKey = `${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const heldId = event.itemStack?.typeId ?? null;
     if (heldId === STEAMER_BLOCK_ID) return;
@@ -671,7 +674,8 @@ function tickSteamers() {
         } catch {
             continue;
         }
-        if (!block || block.typeId !== STEAMER_BLOCK_ID) {
+        if (!block) continue;
+        if (block.typeId !== STEAMER_BLOCK_ID) {
             unregisterTrackedBlock(STEAMER_INDEX_KEY, { dimension: pos.dimension, location: pos.location });
             continue;
         }
@@ -739,7 +743,8 @@ function tickSteamers() {
         } catch {
             continue;
         }
-        if (!pot || pot.typeId !== STEAMER_POT_ID || !pot.permutation.getState(HAS_WATER_STATE)) {
+        if (!pot) continue;
+        if (pot.typeId !== STEAMER_POT_ID || !pot.permutation.getState(HAS_WATER_STATE)) {
             unregisterTrackedBlock(STEAMER_POT_INDEX_KEY, { dimension: pos.dimension, location: pos.location });
             continue;
         }

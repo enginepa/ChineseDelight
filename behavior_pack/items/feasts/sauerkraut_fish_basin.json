@@ -31,7 +31,7 @@
       },
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_feast_serving",
+          "farmersdelight:is_feast_serving",
           "farmersdelight:is_food"
         ]
       }

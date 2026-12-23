@@ -15,10 +15,13 @@ import {
     replaceMainhandChopsticks
 } from "./chopsticksSystem.js";
 import {
+    checkAndSetCooldown,
     consumeMainhand,
+    createCooldownMap,
     deleteBlockState,
     giveOrDropItem,
     hasHeatSourceBelow,
+    isCreative,
     listTrackedBlocks,
     loadBlockState,
     makeBlockKey,
@@ -41,6 +44,7 @@ const DIVIDER_ITEMS = new Set(["minecraft:iron_ingot", "minecraft:copper_ingot"]
 const QUICK_SHABU_SLICES = new Set([
     "chinesedelight:raw_mutton_slice",
     "chinesedelight:raw_beef_slice",
+    "chinesedelight:raw_pork_slice",
     "chinesedelight:raw_fish_slice",
     "farmersdelight:cod_slice",
     "farmersdelight:salmon_slice",
@@ -59,7 +63,34 @@ const BROTH_VISUAL_INDEX = {
 
 
 const OLD_BROTH_THRESHOLD = 16;
-const lastInteractTick = new Map();
+const lastInteractTick = createCooldownMap();
+
+/** 判定火锅方块是否为主格（1x1、2x2 西北角、3x3 中心格），跳过全部从格 */
+function isMasterHotpotBlock(block) {
+    if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) return false;
+    const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
+    if (scale === 1 || scale === 3) return true;
+    if (scale === 2) {
+        return block.permutation.getState("minecraft:cardinal_direction") === "north";
+    }
+    return false;
+}
+
+/** 降级为多方块从格时清理其追踪索引并弹出残留食材，防止孤立动态属性与跨簇篡改 */
+function demoteSlaveHotpot(block) {
+    unregisterTrackedBlock(HOTPOT_INDEX_KEY, block);
+    const key = makeBlockKey("hotpot", block);
+    const st = loadBlockState(key, defaultHotpotState);
+    if (Array.isArray(st.items) && st.items.length > 0) {
+        const dropLoc = block.center();
+        for (const it of st.items) {
+            try { block.dimension.spawnItem(new ItemStack(it.itemId, 1), dropLoc); } catch (err) { console.warn(`[ChineseDelight] hotpot drop slave item failed: ${err}`); }
+        }
+    }
+    if (hasAnyBroth(st) || (Array.isArray(st.items) && st.items.length > 0) || (st.shabuCount || 0) > 0) {
+        deleteBlockState(key);
+    }
+}
 
 function defaultHotpotState() {
     return {
@@ -243,7 +274,10 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
             const bz = c.z + dz;
             assigned.add(keyOf(bx, bz));
             const b = dim.getBlock({ x: bx, y, z: bz });
-            if (b) setBlockStatesSafe(b, { [POT_SCALE_STATE]: sc, [DIR_STATE]: dir });
+            if (b) {
+                setBlockStatesSafe(b, { [POT_SCALE_STATE]: sc, [DIR_STATE]: dir });
+                if (sc !== 3) demoteSlaveHotpot(b);
+            }
         }
         const center = dim.getBlock({ x: c.x + 1, y, z: c.z + 1 });
         if (center) {
@@ -264,7 +298,10 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
             const bz = c.z + dz;
             assigned.add(keyOf(bx, bz));
             const b = dim.getBlock({ x: bx, y, z: bz });
-            if (b) setBlockStatesSafe(b, { [POT_SCALE_STATE]: 2, [DIR_STATE]: dir });
+            if (b) {
+                setBlockStatesSafe(b, { [POT_SCALE_STATE]: 2, [DIR_STATE]: dir });
+                if (dir !== "north") demoteSlaveHotpot(b);
+            }
         }
         const master = dim.getBlock({ x: c.x, y, z: c.z });
         if (master) {
@@ -273,13 +310,16 @@ function refreshHotpotCluster(dim, cx, y, cz, typeId) {
         }
     }
 
-    // 剩余未归属的全部恢复为 1x1
+    // 剩余未归属的全部恢复为 1x1（空锅同步重置鸳鸯隔板，杜绝幽灵隔板）
     for (const c of cells) {
         if (assigned.has(keyOf(c.x, c.z))) continue;
         const b = dim.getBlock({ x: c.x, y, z: c.z });
         if (b) {
             setBlockStateSafe(b, POT_SCALE_STATE, 1);
             const st = loadBlockState(makeBlockKey("hotpot", b), defaultHotpotState);
+            if (!hasAnyBroth(st) && (!st.items || st.items.length === 0)) {
+                setBlockStateSafe(b, DIVIDED_STATE, false);
+            }
             syncHotpotVisuals(b, st, hasHeatSourceBelow(b) && hasAnyBroth(st));
         }
     }
@@ -342,18 +382,21 @@ function hasClusterHeatSource(masterBlock) {
     return false;
 }
 
-/** 尝试消耗玩家副手或背包中的 1 片生肉卷（用于筷子直接涮肉吃） */
+/** 尝试消耗玩家副手或背包中的 1 片生肉卷（创造模式不消耗，用于筷子直接涮肉吃） */
 function takeQuickShabuSlice(player) {
     try {
+        const creative = isCreative(player);
         const eq = player.getComponent("minecraft:equippable");
         const off = eq?.getEquipment(EquipmentSlot.Offhand);
         if (off && QUICK_SHABU_SLICES.has(off.typeId)) {
             const id = off.typeId;
-            if (off.amount > 1) {
-                off.amount -= 1;
-                eq.setEquipment(EquipmentSlot.Offhand, off);
-            } else {
-                eq.setEquipment(EquipmentSlot.Offhand, undefined);
+            if (!creative) {
+                if (off.amount > 1) {
+                    off.amount -= 1;
+                    eq.setEquipment(EquipmentSlot.Offhand, off);
+                } else {
+                    eq.setEquipment(EquipmentSlot.Offhand, undefined);
+                }
             }
             return id;
         }
@@ -363,17 +406,19 @@ function takeQuickShabuSlice(player) {
             const item = inv.getItem(i);
             if (item && QUICK_SHABU_SLICES.has(item.typeId)) {
                 const id = item.typeId;
-                if (item.amount > 1) {
-                    item.amount -= 1;
-                    inv.setItem(i, item);
-                } else {
-                    inv.setItem(i, undefined);
+                if (!creative) {
+                    if (item.amount > 1) {
+                        item.amount -= 1;
+                        inv.setItem(i, item);
+                    } else {
+                        inv.setItem(i, undefined);
+                    }
                 }
                 return id;
             }
         }
-    } catch {
-        // 忽略背包操作异常
+    } catch (err) {
+        console.warn(`[ChineseDelight] takeQuickShabuSlice failed: ${err}`);
     }
     return null;
 }
@@ -386,11 +431,12 @@ function feedPlayerFromHotpot(player, nutrition) {
         } else {
             player.addEffect("saturation", Math.max(2, Math.floor(nutrition / 2)), { amplifier: 0, showParticles: false });
         }
-    } catch {
+    } catch (err) {
+        console.warn(`[ChineseDelight] feedPlayerFromHotpot hunger failed: ${err}`);
         try {
             player.addEffect("saturation", 3, { amplifier: 0, showParticles: false });
-        } catch {
-            // 忽略回退异常
+        } catch (err2) {
+            console.warn(`[ChineseDelight] feedPlayerFromHotpot saturation fallback failed: ${err2}`);
         }
     }
 }
@@ -419,8 +465,7 @@ function handleHotpotInteract(event) {
     const block = resolveMasterHotpot(rawBlock);
     const now = system.currentTick;
     const cdKey = `${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const stateKey = makeBlockKey("hotpot", block);
     const state = loadBlockState(stateKey, defaultHotpotState);
@@ -538,7 +583,7 @@ function handleHotpotInteract(event) {
         if (!hasHeat) {
             playBlockSound(block, "random.eat", 0.8);
             if (Math.random() < 0.5) {
-                try { player.addEffect("nausea", 100, { amplifier: 0, showParticles: true }); } catch {}
+                try { player.addEffect("nausea", 100, { amplifier: 0, showParticles: true }); } catch (err) { console.warn(`[ChineseDelight] cold hotpot nausea failed: ${err}`); }
                 showActionBar(player, "§c锅底已凉");
             } else {
                 feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
@@ -551,7 +596,9 @@ function handleHotpotInteract(event) {
             try {
                 player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
                 player.addEffect("blindness", 100, { amplifier: 0, showParticles: false });
-            } catch {}
+            } catch (err) {
+                console.warn(`[ChineseDelight] raw mushroom effect failed: ${err}`);
+            }
             showActionBar(player, "§d菌子尚未煮熟");
             return;
         }
@@ -647,7 +694,7 @@ function handleHotpotBreak(event) {
     system.run(() => refreshHotpotCluster(dim, loc.x, loc.y, loc.z, typeId));
 }
 
-/** 沸腾视觉状态同步（已全量移除粒子） */
+/** 沸腾视觉状态同步（已全量移除粒子，40 tick 低频兜底） */
 function tickHotpotBubbles() {
     const tracked = listTrackedBlocks(HOTPOT_INDEX_KEY);
     for (const entry of tracked) {
@@ -655,16 +702,17 @@ function tickHotpotBubbles() {
         if (!pos) continue;
         let block;
         try { block = pos.dimension.getBlock(pos.location); } catch { continue; }
-        if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) continue;
-
-        const scale = block.permutation.getState(POT_SCALE_STATE) ?? 1;
-        if (scale === 0 || scale >= 4) continue;
+        if (!block) continue;
+        if (!HOTPOT_BLOCK_IDS.has(block.typeId)) {
+            unregisterTrackedBlock(HOTPOT_INDEX_KEY, { dimension: pos.dimension, location: pos.location });
+            continue;
+        }
+        if (!isMasterHotpotBlock(block)) continue;
 
         const stateKey = makeBlockKey("hotpot", block);
         const state = loadBlockState(stateKey, defaultHotpotState);
         const boiling = hasClusterHeatSource(block) && hasAnyBroth(state);
         syncHotpotVisuals(block, state, boiling);
-        if (!boiling) continue;
     }
 }
 
@@ -676,10 +724,12 @@ function tickHotpotAura() {
         if (!pos) continue;
         let block;
         try { block = pos.dimension.getBlock(pos.location); } catch { continue; }
-        if (!block || !HOTPOT_BLOCK_IDS.has(block.typeId)) {
+        if (!block) continue;
+        if (!HOTPOT_BLOCK_IDS.has(block.typeId)) {
             unregisterTrackedBlock(HOTPOT_INDEX_KEY, { dimension: pos.dimension, location: pos.location });
             continue;
         }
+        if (!isMasterHotpotBlock(block)) continue;
         const stateKey = makeBlockKey("hotpot", block);
         const state = loadBlockState(stateKey, defaultHotpotState);
         const boiling = hasClusterHeatSource(block) && hasAnyBroth(state);
@@ -692,10 +742,14 @@ function tickHotpotAura() {
             });
             for (const p of players) {
                 if (!p || !p.isValid) continue;
-                p.addEffect("regeneration", 100, { amplifier: 0, showParticles: false });
+                try {
+                    p.addEffect("regeneration", 100, { amplifier: 0, showParticles: false });
+                } catch (err) {
+                    console.warn(`[ChineseDelight] hotpot aura regeneration failed: ${err}`);
+                }
             }
-        } catch {
-            // 忽略围炉光环异常
+        } catch (err) {
+            console.warn(`[ChineseDelight] hotpot aura tick query failed: ${err}`);
         }
     }
 }
@@ -730,7 +784,7 @@ export function initHotpotSystem() {
     world.afterEvents.worldLoad.subscribe(() => {
         system.runInterval(() => {
             try { tickHotpotBubbles(); } catch (err) { console.warn(`[ChineseDelight] hotpot bubble tick error: ${err}`); }
-        }, 12);
+        }, 40);
         system.runInterval(() => {
             try { tickHotpotAura(); } catch (err) { console.warn(`[ChineseDelight] hotpot aura tick error: ${err}`); }
         }, HOTPOT_AURA_INTERVAL);

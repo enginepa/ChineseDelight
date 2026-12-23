@@ -28,8 +28,8 @@
       "minecraft:tags": {
         "tags": [
           "farmersdelight:is_food",
-          "chinesedelight:is_flatbread",
-          "chinesedelight:is_sesame"
+          "farmersdelight:is_flatbread",
+          "farmersdelight:is_sesame"
         ]
       }
     }

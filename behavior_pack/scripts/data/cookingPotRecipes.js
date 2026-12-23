@@ -1,8 +1,8 @@
 /**
  * 中式乐事厨锅配方表（纯数据模块，不依赖运行时 API）。
  * 注意：农夫乐事主包字段名固定为 identifer（缺少第二个 i）。
- * feat/addon-compat 分支：所有大葱/白菜/海鲜/竹叶/玉米/土豆片槽位均使用 FD 原生数组 OR 软兼容，
- * 并追加 6 条真食用油/米酒/陈醋/菠萝/青椒高产联动配方（未安装对应附属时自动忽略，零报错）。
+ * 食材槽位优先使用 farmersdelight:* 标签软兼容，原版生肉与辣椒保留兜底，
+ * 并包含 6 条真食用油/米酒/陈醋/菠萝/青椒高产联动配方与 6 条煮饺/煮粽配方（未安装对应附属时自动忽略，零报错）。
  */
 export const cookingPotRecipes = [
     {
@@ -13,10 +13,10 @@ export const cookingPotRecipes = [
         ],
         "ingredients": [
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
                 "item": "minecraft:sugar"
@@ -41,10 +41,10 @@ export const cookingPotRecipes = [
         ],
         "ingredients": [
             {
-                "item": "chinesedelight:soy_milk"
+                "tag": "farmersdelight:is_soy_milk"
             },
             {
-                "item": "chinesedelight:soy_milk"
+                "tag": "farmersdelight:is_soy_milk"
             }
         ],
         "result": {
@@ -63,10 +63,10 @@ export const cookingPotRecipes = [
         ],
         "ingredients": [
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
                 "item": "minecraft:wheat"
@@ -102,16 +102,11 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_peanut"
             }
         ],
         "container": {
@@ -144,14 +139,9 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -210,14 +200,9 @@ export const cookingPotRecipes = [
             {
                 "tag": "minecraft:egg"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -244,16 +229,11 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_raw_fish"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "tag": "minecraft:egg"
             }
@@ -349,14 +329,9 @@ export const cookingPotRecipes = [
                     "item": "minecraft:salmon"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "chinesedelight:clay_pot"
@@ -380,13 +355,13 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:red_bean"
+                "tag": "farmersdelight:is_red_bean"
             },
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             },
             {
                 "item": "minecraft:sugar"
@@ -414,10 +389,10 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:red_bean"
+                "tag": "farmersdelight:is_red_bean"
             },
             {
-                "item": "chinesedelight:red_bean"
+                "tag": "farmersdelight:is_red_bean"
             },
             {
                 "item": "minecraft:sugar"
@@ -448,7 +423,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:soy_milk"
+                "tag": "farmersdelight:is_soy_milk"
             },
             {
                 "item": "minecraft:potato"
@@ -491,16 +466,11 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_chicken"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:sugar"
@@ -582,7 +552,7 @@ export const cookingPotRecipes = [
                 "item": "minecraft:brown_mushroom"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -615,16 +585,11 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -658,7 +623,7 @@ export const cookingPotRecipes = [
                 "item": "minecraft:sugar"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             }
         ],
         "container": {
@@ -701,16 +666,11 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -736,9 +696,6 @@ export const cookingPotRecipes = [
                     "item": "minecraft:mutton"
                 },
                 {
-                    "item": "chinesedelight:raw_mutton_slice"
-                },
-                {
                     "tag": "farmersdelight:is_raw_mutton"
                 }
             ],
@@ -747,18 +704,12 @@ export const cookingPotRecipes = [
                     "item": "minecraft:mutton"
                 },
                 {
-                    "item": "chinesedelight:raw_mutton_slice"
-                },
-                {
                     "tag": "farmersdelight:is_raw_mutton"
                 }
             ],
             [
                 {
                     "item": "minecraft:mutton"
-                },
-                {
-                    "item": "chinesedelight:raw_mutton_slice"
                 },
                 {
                     "tag": "farmersdelight:is_raw_mutton"
@@ -767,16 +718,11 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -813,24 +759,14 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_chicken"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -871,14 +807,9 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -914,19 +845,14 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_chicken"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "item": "minecraft:brown_mushroom"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -948,10 +874,10 @@ export const cookingPotRecipes = [
         ],
         "ingredients": [
             {
-                "item": "chinesedelight:tofu"
+                "tag": "farmersdelight:is_tofu"
             },
             {
-                "item": "chinesedelight:tofu"
+                "tag": "farmersdelight:is_tofu"
             },
             [
                 {
@@ -962,16 +888,11 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:chili_oil_sauce"
+                "tag": "farmersdelight:is_chili_oil"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1000,21 +921,16 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             },
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -1044,16 +960,11 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:chili_oil_sauce"
+                "tag": "farmersdelight:is_chili_oil"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             [
                 {
                     "tag": "farmersdelight:is_cabbage"
@@ -1101,19 +1012,14 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:sugar"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1150,14 +1056,9 @@ export const cookingPotRecipes = [
             {
                 "item": "minecraft:carrot"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1186,19 +1087,14 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:sugar"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -1236,7 +1132,7 @@ export const cookingPotRecipes = [
                 "item": "chinesedelight:chili_pepper"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             }
         ],
         "container": {
@@ -1269,7 +1165,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_rice"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:potato"
@@ -1297,19 +1193,14 @@ export const cookingPotRecipes = [
                 "item": "minecraft:cod"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "item": "minecraft:fermented_spider_eye"
             }
@@ -1341,21 +1232,13 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:sugar"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:chili_pepper"
+                "tag": "farmersdelight:is_greenonion"
             }
         ],
         "container": {
@@ -1393,16 +1276,11 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_peanut"
             },
             {
                 "item": "minecraft:wheat"
@@ -1444,21 +1322,16 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:chili_oil_sauce"
+                "tag": "farmersdelight:is_chili_oil"
             },
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -1488,7 +1361,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "minecraft:honey_bottle"
@@ -1520,9 +1393,6 @@ export const cookingPotRecipes = [
                     "item": "minecraft:mutton"
                 },
                 {
-                    "item": "chinesedelight:raw_mutton_slice"
-                },
-                {
                     "tag": "farmersdelight:is_raw_mutton"
                 }
             ],
@@ -1531,20 +1401,12 @@ export const cookingPotRecipes = [
                     "item": "minecraft:mutton"
                 },
                 {
-                    "item": "chinesedelight:raw_mutton_slice"
-                },
-                {
                     "tag": "farmersdelight:is_raw_mutton"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "item": "chinesedelight:chili_pepper"
             }
@@ -1571,18 +1433,13 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_pasta"
             },
             {
-                "item": "chinesedelight:chili_oil_sauce"
+                "tag": "farmersdelight:is_chili_oil"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -1611,23 +1468,15 @@ export const cookingPotRecipes = [
                     "item": "minecraft:beef"
                 },
                 {
-                    "item": "chinesedelight:raw_beef_slice"
-                },
-                {
                     "tag": "farmersdelight:is_raw_beef"
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "tag": "farmersdelight:is_tomato"
             }
@@ -1662,7 +1511,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "tag": "minecraft:egg"
@@ -1690,13 +1539,13 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_pasta"
             },
             {
-                "item": "chinesedelight:red_sour_soup_base"
+                "tag": "farmersdelight:is_soup_base"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             },
             {
-                "item": "chinesedelight:tofu"
+                "tag": "farmersdelight:is_tofu"
             },
             {
                 "item": "minecraft:bamboo"
@@ -1737,14 +1586,9 @@ export const cookingPotRecipes = [
             {
                 "tag": "minecraft:egg"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             {
                 "item": "minecraft:potato"
             }
@@ -1778,14 +1622,9 @@ export const cookingPotRecipes = [
             {
                 "item": "minecraft:kelp"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
             [
                 {
                     "item": "minecraft:carrot"
@@ -1857,16 +1696,11 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_raw_porkchop"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "result": {
@@ -1896,16 +1730,11 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:tofu"
+                "tag": "farmersdelight:is_tofu"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "result": {
             "item": "chinesedelight:goubuli_baozi_veg",
@@ -1926,7 +1755,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_dough"
             },
             {
-                "item": "chinesedelight:red_bean"
+                "tag": "farmersdelight:is_red_bean"
             },
             {
                 "item": "minecraft:sugar"
@@ -1985,14 +1814,9 @@ export const cookingPotRecipes = [
                     "item": "minecraft:cod"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "result": {
             "item": "chinesedelight:goubuli_baozi_seafood",
@@ -2028,14 +1852,9 @@ export const cookingPotRecipes = [
                     "tag": "farmersdelight:is_chinese_cabbage"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "result": {
             "item": "chinesedelight:dumpling_meat",
@@ -2066,14 +1885,9 @@ export const cookingPotRecipes = [
             {
                 "tag": "minecraft:egg"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "result": {
             "item": "chinesedelight:dumpling_veg",
@@ -2094,7 +1908,7 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_dough"
             },
             {
-                "item": "chinesedelight:peanut"
+                "tag": "farmersdelight:is_peanut"
             },
             {
                 "item": "minecraft:sugar"
@@ -2153,14 +1967,12 @@ export const cookingPotRecipes = [
                     "item": "minecraft:salmon"
                 }
             ],
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "minecraft:egg"
+            }
         ],
         "result": {
             "item": "chinesedelight:dumpling_seafood",
@@ -2197,7 +2009,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "result": {
@@ -2230,7 +2042,7 @@ export const cookingPotRecipes = [
                 "item": "minecraft:brown_mushroom"
             },
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             }
         ],
         "result": {
@@ -2260,7 +2072,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:red_bean"
+                "tag": "farmersdelight:is_red_bean"
             },
             {
                 "item": "minecraft:sugar"
@@ -2358,16 +2170,14 @@ export const cookingPotRecipes = [
                 "item": "minecraft:sugar"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "item": "minecraft:wheat"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -2401,16 +2211,11 @@ export const cookingPotRecipes = [
             {
                 "tag": "minecraft:egg"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_greenonion"
+            },
+            {
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -2450,14 +2255,9 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "result": {
             "item": "chinesedelight:salt_pepper_chips",
@@ -2489,7 +2289,7 @@ export const cookingPotRecipes = [
                 "item": "minecraft:wheat"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -2530,7 +2330,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "result": {
@@ -2552,10 +2352,10 @@ export const cookingPotRecipes = [
                 "tag": "farmersdelight:is_pasta"
             },
             {
-                "item": "chinesedelight:soybean"
+                "tag": "farmersdelight:is_soybean"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             [
                 {
@@ -2610,7 +2410,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -2640,14 +2440,9 @@ export const cookingPotRecipes = [
             {
                 "item": "chinesedelight:chili_pepper"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:glass_bottle"
@@ -2684,19 +2479,14 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "brewinandchewin:rice_wine"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -2725,21 +2515,13 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "brewinandchewin:rice_wine"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ],
             {
-                "item": "chinesedelight:chili_pepper"
+                "tag": "farmersdelight:is_greenonion"
             }
         ],
         "container": {
@@ -2769,7 +2551,7 @@ export const cookingPotRecipes = [
                 }
             ],
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             },
             {
                 "item": "dumplings_delight:vinegar"
@@ -2777,14 +2559,9 @@ export const cookingPotRecipes = [
             {
                 "item": "minecraft:sugar"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -2821,14 +2598,9 @@ export const cookingPotRecipes = [
             {
                 "tag": "farmersdelight:is_pineapple"
             },
-            [
-                {
-                    "item": "chinesedelight:scallion"
-                },
-                {
-                    "tag": "farmersdelight:is_greenonion"
-                }
-            ]
+            {
+                "tag": "farmersdelight:is_greenonion"
+            }
         ],
         "container": {
             "item": "minecraft:bowl"
@@ -2874,7 +2646,7 @@ export const cookingPotRecipes = [
                 "item": "chinesedelight:chili_pepper"
             },
             {
-                "item": "chinesedelight:soy_sauce"
+                "tag": "farmersdelight:is_soy_sauce"
             }
         ],
         "container": {
@@ -2891,54 +2663,114 @@ export const cookingPotRecipes = [
     {
         "identifer": "chinesedelight:boil_raw_dumpling_meat",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_dumpling_meat" }],
-        "result": { "item": "chinesedelight:dumpling_meat", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_dumpling_meat"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:dumpling_meat",
+            "count": 1,
+            "amount": 1
+        },
         "time": 100,
         "experience": 0.4
     },
     {
         "identifer": "chinesedelight:boil_raw_dumpling_veg",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_dumpling_veg" }],
-        "result": { "item": "chinesedelight:dumpling_veg", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_dumpling_veg"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:dumpling_veg",
+            "count": 1,
+            "amount": 1
+        },
         "time": 100,
         "experience": 0.4
     },
     {
         "identifer": "chinesedelight:boil_raw_dumpling_sweet",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_dumpling_sweet" }],
-        "result": { "item": "chinesedelight:dumpling_sweet", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_dumpling_sweet"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:dumpling_sweet",
+            "count": 1,
+            "amount": 1
+        },
         "time": 100,
         "experience": 0.4
     },
     {
         "identifer": "chinesedelight:boil_raw_dumpling_seafood",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_dumpling_seafood" }],
-        "result": { "item": "chinesedelight:dumpling_seafood", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_dumpling_seafood"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:dumpling_seafood",
+            "count": 1,
+            "amount": 1
+        },
         "time": 100,
         "experience": 0.4
     },
     {
         "identifer": "chinesedelight:boil_raw_zongzi_meat",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_zongzi_meat" }],
-        "result": { "item": "chinesedelight:zongzi_meat", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_zongzi_meat"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:zongzi_meat",
+            "count": 1,
+            "amount": 1
+        },
         "time": 140,
         "experience": 0.5
     },
     {
         "identifer": "chinesedelight:boil_raw_zongzi_veg",
         "type": "farmersdelight:cooking",
-        "tags": ["cooking_pot"],
-        "ingredients": [{ "item": "chinesedelight:raw_zongzi_veg" }],
-        "result": { "item": "chinesedelight:zongzi_veg", "count": 1, "amount": 1 },
+        "tags": [
+            "cooking_pot"
+        ],
+        "ingredients": [
+            {
+                "item": "chinesedelight:raw_zongzi_veg"
+            }
+        ],
+        "result": {
+            "item": "chinesedelight:zongzi_veg",
+            "count": 1,
+            "amount": 1
+        },
         "time": 140,
         "experience": 0.5
     }

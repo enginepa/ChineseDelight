@@ -17,7 +17,7 @@
       "minecraft:max_stack_size": 16,
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_hotpot_broth"
+          "farmersdelight:is_hotpot_broth"
         ]
       }
     }

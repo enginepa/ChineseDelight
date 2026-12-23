@@ -27,7 +27,7 @@
         "tags": [
           "farmersdelight:is_food",
           "dumplings_delight:dumpling",
-          "chinesedelight:is_dumpling"
+          "farmersdelight:is_dumpling"
         ]
       },
       "minecraft:use_animation": "eat",

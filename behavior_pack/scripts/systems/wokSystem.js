@@ -1,7 +1,9 @@
 import { ItemStack, system, world } from "@minecraft/server";
 import { WOK_INGREDIENT_GROUPS, WOK_RECIPES } from "../data/wokRecipes.js";
 import {
+    checkAndSetCooldown,
     consumeMainhand,
+    createCooldownMap,
     deleteBlockState,
     giveOrDropItem,
     hasHeatSourceBelow,
@@ -17,10 +19,15 @@ const WOK_BLOCK_ID = "chinesedelight:wok_block";
 const SPATULA_ID = "chinesedelight:iron_spatula";
 const WOK_STATE_PROP = "chinesedelight:wok_state";
 const MAX_WOK_SLOTS = 6;
-const BOTTLE_SEASONINGS = new Set(["chinesedelight:soy_sauce", "chinesedelight:chili_oil_sauce", "chinesedelight:soy_milk"]);
+const BOTTLE_SEASONINGS = new Set([
+    "minecraft:honey_bottle",
+    "chinesedelight:soy_sauce",
+    "chinesedelight:chili_oil_sauce",
+    "chinesedelight:soy_milk"
+]);
 
-/** 防止单次右键重复触发的冷却表 */
-const lastInteractTick = new Map();
+/** 防止单次右键重复触发的冷却表（统一受 playerLeave 与 TTL 管理） */
+const lastInteractTick = createCooldownMap();
 
 function defaultWokState() {
     return { items: [], stirs: 0, readyId: null, readyCount: 0, readyContainer: null, readyLabel: "" };
@@ -87,10 +94,8 @@ function handleWokInteract(event) {
     const player = event.player;
     if (!block || !player || block.typeId !== WOK_BLOCK_ID) return;
 
-    const now = system.currentTick;
     const cdKey = `${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const stateKey = makeBlockKey("wok", block);
     const state = loadBlockState(stateKey, defaultWokState);
@@ -146,8 +151,6 @@ function handleWokInteract(event) {
         playWokTossFeedback(block, state.stirs);
 
         if (state.stirs >= recipe.stirCount) {
-            const bottleCount = (state.items || []).filter(id => BOTTLE_SEASONINGS.has(id)).length;
-            if (bottleCount > 0) giveOrDropItem(player, "minecraft:glass_bottle", bottleCount);
             state.items = [];
             state.stirs = 0;
             state.readyId = recipe.id;
@@ -188,9 +191,7 @@ function handleWokInteract(event) {
 
     state.items.push(heldId);
     state.stirs = 0;
-    const returnContainer = heldId === "minecraft:honey_bottle" || heldId === "chinesedelight:soy_sauce" || heldId === "chinesedelight:chili_oil_sauce"
-        ? "minecraft:glass_bottle"
-        : null;
+    const returnContainer = BOTTLE_SEASONINGS.has(heldId) ? "minecraft:glass_bottle" : null;
     consumeMainhand(player, returnContainer);
     saveBlockState(stateKey, state);
     setWokVisualState(block, true);
@@ -213,15 +214,15 @@ function handleWokBreak(event) {
     if (state.readyId) {
         try {
             block.dimension.spawnItem(new ItemStack(state.readyId, state.readyCount || 1), dropLoc);
-        } catch {
-            // 忽略掉落异常
+        } catch (err) {
+            console.warn(`[ChineseDelight] wok drop ready item failed: ${err}`);
         }
     } else if (Array.isArray(state.items)) {
         for (const itemId of state.items) {
             try {
                 block.dimension.spawnItem(new ItemStack(itemId, 1), dropLoc);
-            } catch {
-                // 忽略掉落异常
+            } catch (err) {
+                console.warn(`[ChineseDelight] wok drop ingredient failed: ${err}`);
             }
         }
     }

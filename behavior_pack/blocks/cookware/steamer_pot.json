@@ -84,7 +84,7 @@
       "minecraft:material_instances": {
         "*": {
           "texture": "steamer_pot",
-          "render_method": "blend"
+          "render_method": "alpha_test"
         }
       },
       "minecraft:collision_box": {

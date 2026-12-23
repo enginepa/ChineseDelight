@@ -3,17 +3,6 @@ import { FOOD_EFFECTS } from "../data/foodEffects.js";
 
 export function applyFoodBuffs(player, config) {
     if (!player || !player.isValid || !config) return;
-    const comfortSec = typeof config.comfortSec === "number" && config.comfortSec > 0 ? config.comfortSec : 0;
-    const nourishSec = typeof config.nourishSec === "number" && config.nourishSec > 0 ? config.nourishSec : 0;
-
-    if (comfortSec > 0) {
-        const regenTicks = Math.min(2400, Math.max(100, Math.round(comfortSec * 20)));
-        try { player.addEffect("regeneration", regenTicks, { amplifier: 0, showParticles: false }); } catch (err) { console.warn(`[ChineseDelight] effect 'regeneration' failed: ${err}`); }
-    }
-    if (nourishSec > 0) {
-        const resTicks = Math.min(2400, Math.max(100, Math.round(nourishSec * 20)));
-        try { player.addEffect("resistance", resTicks, { amplifier: 0, showParticles: false }); } catch (err) { console.warn(`[ChineseDelight] effect 'resistance' failed: ${err}`); }
-    }
 
     // 饱和效果仅授予显式声明 saturationSec 的高阶/长流程大菜，避免普通食物泛滥
     if (typeof config.saturationSec === "number" && config.saturationSec > 0) {
@@ -37,7 +26,9 @@ export function applyFoodBuffs(player, config) {
             if (health && health.currentValue > 0 && health.currentValue < health.effectiveMax) {
                 health.setCurrentValue(Math.min(health.effectiveMax, health.currentValue + config.instantHeal));
             }
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] instantHeal failed: ${err}`);
+        }
     }
     if (Array.isArray(config.clearEffects) && config.clearEffects.length > 0) {
         for (const effectId of config.clearEffects) {

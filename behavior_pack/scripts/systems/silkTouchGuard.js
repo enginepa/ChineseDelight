@@ -113,7 +113,7 @@ function handleSilkTouchBreak(event) {
         return;
     }
 
-    // 4. 月饼礼盒（未切未吃状态 + 非刀具 → 返还礼盒本体；刀具仍交由 farmersdelight:pastry 切块）
+    // 4. 月饼礼盒（主动接管全部阶段精准采集，防止落入 FD pastry 逻辑吞成空掉落或双倍掉落）
     if (typeId === MOONCAKE_BOX_BLOCK_ID) {
         const stage = block.permutation.getState("farmersdelight:food_block_stage") ?? 0;
         const isKnife = Boolean(stack.hasTag("farmersdelight:is_knife"));
@@ -121,12 +121,34 @@ function handleSilkTouchBreak(event) {
             event.cancel = true;
             system.run(() => {
                 try {
-                    if (block.isValid && block.typeId === MOONCAKE_BOX_BLOCK_ID) {
-                        block.setType("minecraft:air");
-                    }
+                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
+                    block.setType("minecraft:air");
                     dim.spawnItem(new ItemStack(MOONCAKE_BOX_BLOCK_ID, 1), dropLoc);
                 } catch (err) {
                     console.warn(`[ChineseDelight] silk touch mooncake box break failed: ${err}`);
+                }
+            });
+        } else if (stage >= 1 && stage <= 3 && !isKnife) {
+            const remaining = 4 - stage;
+            event.cancel = true;
+            system.run(() => {
+                try {
+                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
+                    block.setType("minecraft:air");
+                    dim.spawnItem(new ItemStack("chinesedelight:mooncake_sweet", remaining), dropLoc);
+                } catch (err) {
+                    console.warn(`[ChineseDelight] silk touch mooncake box leftover break failed: ${err}`);
+                }
+            });
+        } else if (stage >= 4) {
+            event.cancel = true;
+            system.run(() => {
+                try {
+                    if (!block.isValid || block.typeId !== MOONCAKE_BOX_BLOCK_ID) return;
+                    block.setType("minecraft:air");
+                    dim.spawnItem(new ItemStack("minecraft:paper", 3), dropLoc);
+                } catch (err) {
+                    console.warn(`[ChineseDelight] silk touch empty mooncake box break failed: ${err}`);
                 }
             });
         }

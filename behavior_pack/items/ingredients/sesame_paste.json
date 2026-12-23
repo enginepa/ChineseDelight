@@ -29,10 +29,9 @@
       "farmersdelight:remainder": "minecraft:glass_bottle",
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_sauce",
-          "chinesedelight:is_sesame",
-          "chinesedelight:is_sesame_paste",
-          "farmersdelight:is_sesame"
+          "farmersdelight:is_sauce",
+          "farmersdelight:is_sesame",
+          "farmersdelight:is_sesame_paste"
         ]
       }
     }

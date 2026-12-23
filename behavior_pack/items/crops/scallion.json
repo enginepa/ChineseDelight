@@ -33,7 +33,7 @@
       "minecraft:tags": {
         "tags": [
           "farmersdelight:is_onion",
-          "chinesedelight:is_scallion",
+          "farmersdelight:is_scallion",
           "farmersdelight:is_greenonion",
           "farmersdelight:vegetable",
           "farmersdelight:is_fertilizer.65"

@@ -132,6 +132,10 @@
             "*": {
               "texture": "copper_hotpot_corner",
               "render_method": "alpha_test"
+            },
+            "broth": {
+              "texture": "broth_tex_clear",
+              "render_method": "alpha_test"
             }
           }
         }
@@ -174,6 +178,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "copper_hotpot_center",
+              "render_method": "alpha_test"
+            },
+            "broth": {
+              "texture": "broth_tex_clear",
               "render_method": "alpha_test"
             }
           }
@@ -219,6 +227,10 @@
             "*": {
               "texture": "copper_hotpot_edge",
               "render_method": "alpha_test"
+            },
+            "broth": {
+              "texture": "broth_tex_clear",
+              "render_method": "alpha_test"
             }
           }
         }
@@ -263,6 +275,10 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "copper_hotpot_corner",
+              "render_method": "alpha_test"
+            },
+            "broth": {
+              "texture": "broth_tex_clear",
               "render_method": "alpha_test"
             }
           }

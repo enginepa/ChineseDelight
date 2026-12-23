@@ -4,7 +4,142 @@
     1,
     0
   ],
+  "chinesedelight:bamboo_steamer": {
+    "sound": "wood"
+  },
+  "chinesedelight:buddha_jumps_over_the_wall_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:chaoshan_seafood_porridge_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:chili_crop": {
+    "sound": "grass"
+  },
+  "chinesedelight:chopped_chili_fish_head_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:copper_hotpot": {
+    "sound": "metal"
+  },
+  "chinesedelight:dipping_bowl_chili_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:dipping_bowl_oil_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:dipping_bowl_sesame_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:hearth_table_center": {
+    "sound": "wood"
+  },
+  "chinesedelight:hearth_table_edge": {
+    "sound": "wood"
+  },
+  "chinesedelight:iron_hotpot": {
+    "sound": "metal"
+  },
   "chinesedelight:mooncake_box_block": {
-    "sound": "cloth"
+    "sound": "wood"
+  },
+  "chinesedelight:peanut_crop": {
+    "sound": "grass"
+  },
+  "chinesedelight:peking_duck_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_braised_crayfish": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_char_siu": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_dongpo_pork": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_guo_bao_rou": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_hand_grabbed_mutton": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_kung_pao_chicken": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_laziji": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_mapo_tofu": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_steamed_pork_rice_flour": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_stinky_mandarin_fish": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_sweet_sour_pork_ribs": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_three_cup_chicken": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_twice_cooked_pork": {
+    "sound": "stone"
+  },
+  "chinesedelight:plated_dish_typhoon_shelter_crab": {
+    "sound": "stone"
+  },
+  "chinesedelight:red_bean_crop": {
+    "sound": "grass"
+  },
+  "chinesedelight:roast_whole_lamb_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:sauerkraut_fish_basin_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:scallion_crop": {
+    "sound": "grass"
+  },
+  "chinesedelight:shabu_plate_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:soybean_crop": {
+    "sound": "grass"
+  },
+  "chinesedelight:squirrel_mandarin_fish_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:steam_pot_chicken_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:steamer_pot": {
+    "sound": "metal"
+  },
+  "chinesedelight:white_cut_chicken_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:wok_block": {
+    "sound": "metal"
+  },
+  "chinesedelight:xinjiang_big_plate_chicken_block": {
+    "sound": "stone"
+  },
+  "chinesedelight:wild_chili": {
+    "sound": "grass"
+  },
+  "chinesedelight:wild_peanut": {
+    "sound": "grass"
+  },
+  "chinesedelight:wild_red_bean": {
+    "sound": "grass"
+  },
+  "chinesedelight:wild_scallion": {
+    "sound": "grass"
+  },
+  "chinesedelight:wild_soybean": {
+    "sound": "grass"
   }
 }

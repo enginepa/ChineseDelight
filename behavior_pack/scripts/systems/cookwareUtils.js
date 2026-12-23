@@ -1,4 +1,4 @@
-import { EquipmentSlot, GameMode, ItemStack, world } from "@minecraft/server";
+import { EquipmentSlot, GameMode, ItemStack, system, world } from "@minecraft/server";
 
 /** 原版与农夫乐事常见热源方块 ID 集合（补充 tag 判定） */
 const HEAT_BLOCK_IDS = new Set([
@@ -119,14 +119,67 @@ export function isCreative(player) {
     }
 }
 
-/** 扣除玩家主手 1 个物品（创造模式不扣除），可选返还容器 */
-export function consumeMainhand(player, returnItemId = null) {
-    if (!player || isCreative(player)) return;
+/** 统一运行时冷却/暂存 Map 清理（监听 playerLeave + 过期 tick 淘汰） */
+const managedCooldownMaps = new Set();
+let cooldownCleanupSubscribed = false;
+const COOLDOWN_TTL_TICKS = 200;
+const COOLDOWN_PRUNE_THRESHOLD = 64;
+
+function ensureCooldownCleanupSubscribed() {
+    if (cooldownCleanupSubscribed) return;
+    cooldownCleanupSubscribed = true;
+    world.afterEvents.playerLeave.subscribe((ev) => {
+        const pid = ev?.playerId;
+        if (!pid) return;
+        const prefix = `${pid}|`;
+        const infix = `|${pid}|`;
+        for (const map of managedCooldownMaps) {
+            for (const key of map.keys()) {
+                if (key === pid || (typeof key === "string" && (key.startsWith(prefix) || key.includes(infix)))) {
+                    map.delete(key);
+                }
+            }
+        }
+    });
+}
+
+/** 创建受统一 playerLeave 与过期 tick 淘汰管理的 Map */
+export function createCooldownMap() {
+    ensureCooldownCleanupSubscribed();
+    const map = new Map();
+    managedCooldownMaps.add(map);
+    return map;
+}
+
+/** 超过阈值时淘汰过期 tick 记录（支持值为数字 tick 或 { tick } 对象） */
+export function pruneCooldownMap(map, now = system.currentTick, maxAgeTicks = COOLDOWN_TTL_TICKS) {
+    if (map.size < COOLDOWN_PRUNE_THRESHOLD) return;
+    for (const [k, v] of map.entries()) {
+        const tick = typeof v === "number" ? v : v?.tick;
+        if (typeof tick === "number" && now - tick > maxAgeTicks) {
+            map.delete(k);
+        }
+    }
+}
+
+/** 判断是否在冷却内；未冷却则写入当前 tick 并返回 true */
+export function checkAndSetCooldown(map, key, cooldownTicks = 4) {
+    const now = system.currentTick;
+    pruneCooldownMap(map, now);
+    if ((map.get(key) ?? -(cooldownTicks + 10)) + cooldownTicks > now) return false;
+    map.set(key, now);
+    return true;
+}
+
+/** 扣除玩家主手 1 个物品（创造模式不扣除），可选复核物品 ID 与返还容器 */
+export function consumeMainhand(player, returnItemId = null, expectedTypeId = null) {
+    if (!player || !player.isValid || isCreative(player)) return false;
     try {
         const eq = player.getComponent("minecraft:equippable");
-        if (!eq) return;
+        if (!eq) return false;
         const held = eq.getEquipment(EquipmentSlot.Mainhand);
-        if (!held) return;
+        if (!held) return false;
+        if (expectedTypeId && held.typeId !== expectedTypeId) return false;
         if (held.amount > 1) {
             held.amount -= 1;
             eq.setEquipment(EquipmentSlot.Mainhand, held);
@@ -136,8 +189,10 @@ export function consumeMainhand(player, returnItemId = null) {
         if (returnItemId) {
             giveOrDropItem(player, returnItemId, 1);
         }
+        return true;
     } catch (err) {
         console.warn(`[ChineseDelight] consumeMainhand failed: ${err}`);
+        return false;
     }
 }
 

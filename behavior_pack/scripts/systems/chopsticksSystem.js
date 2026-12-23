@@ -11,7 +11,9 @@ import { FOOD_EFFECTS } from "../data/foodEffects.js";
 import { applyFoodBuffs } from "./buffEngine.js";
 import { isReplaceableBlock } from "./tableDisplay.js";
 import {
+    checkAndSetCooldown,
     consumeMainhand,
+    createCooldownMap,
     deleteBlockState,
     isCreative,
     loadBlockState,
@@ -62,19 +64,7 @@ const DIP_SHORT_LABELS = {
     chili: "辣椒干碟"
 };
 
-/** 避免在厨具方块正上方误摆蘸料碟 */
-const AVOID_PLACE_ON_TOP = new Set([
-    "chinesedelight:copper_hotpot",
-    "chinesedelight:iron_hotpot",
-    "chinesedelight:wok",
-    "chinesedelight:bamboo_steamer",
-    "chinesedelight:shabu_plate_block",
-    "chinesedelight:dipping_bowl_sesame_block",
-    "chinesedelight:dipping_bowl_oil_block",
-    "chinesedelight:dipping_bowl_chili_block"
-]);
-
-const lastInteractTick = new Map();
+const lastInteractTick = createCooldownMap();
 
 function readCardinalFacing(player) {
     try {
@@ -208,9 +198,9 @@ export function applyDippingBonusById(player, dipKey) {
             return "§6麻酱 · 抗性提升";
         }
         if (dipKey === "oil") {
-            try { player.removeEffect("nausea"); } catch {}
-            try { player.removeEffect("slowness"); } catch {}
-            try { player.removeEffect("mining_fatigue"); } catch {}
+            for (const eff of ["nausea", "slowness", "mining_fatigue"]) {
+                try { player.removeEffect(eff); } catch (err) { console.warn(`[ChineseDelight] dipping oil remove '${eff}' failed: ${err}`); }
+            }
             player.addEffect("speed", 240, { amplifier: 0, showParticles: false });
             return "§a油碟 · 速度提升";
         }
@@ -219,8 +209,8 @@ export function applyDippingBonusById(player, dipKey) {
             player.addEffect("haste", 200, { amplifier: 0, showParticles: false });
             return "§c干碟 · 力量与急迫";
         }
-    } catch {
-        // 忽略蘸料效果异常
+    } catch (err) {
+        console.warn(`[ChineseDelight] applyDippingBonusById('${dipKey}') failed: ${err}`);
     }
     return null;
 }
@@ -234,8 +224,8 @@ function addPlayerHunger(player, amount) {
         } else {
             player.addEffect("saturation", Math.max(2, Math.floor(amount / 2)), { amplifier: 0, showParticles: false });
         }
-    } catch {
-        // 忽略饱食度回退异常
+    } catch (err) {
+        console.warn(`[ChineseDelight] addPlayerHunger failed: ${err}`);
     }
 }
 
@@ -311,10 +301,8 @@ export function handleShabuPlateInteract(event) {
     const player = event?.player;
     if (!block || !player || block.typeId !== SHABU_PLATE_BLOCK) return;
 
-    const now = system.currentTick;
     const cdKey = `plate|${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const stateKey = makeBlockKey("shabu_plate", block);
     const permMeatType = block.permutation.getState(MEAT_TYPE_STATE) ?? 0;
@@ -370,10 +358,8 @@ export function handleDippingBowlInteract(event) {
     const meta = DIP_BLOCK_TO_META.get(block.typeId);
     if (!meta) return;
 
-    const now = system.currentTick;
     const cdKey = `dip|${player.id}|${block.location.x},${block.location.y},${block.location.z}`;
-    if ((lastInteractTick.get(cdKey) ?? -10) + 4 > now) return;
-    lastInteractTick.set(cdKey, now);
+    if (!checkAndSetCooldown(lastInteractTick, cdKey, 4)) return;
 
     const held = event.itemStack;
     const heldId = held?.typeId ?? null;
@@ -444,17 +430,19 @@ function handleTablewarePlacement(event) {
                 event.cancel = true;
                 const dim = block.dimension;
                 const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+                const expectedBlockId = block.typeId;
                 system.run(() => {
                     try {
+                        if (!player.isValid) return;
                         const target = dim.getBlock(loc);
-                        if (!target || target.typeId !== block.typeId) return;
+                        if (!target || target.typeId !== expectedBlockId) return;
                         const curStage = target.permutation.getState(FOOD_BLOCK_STAGE_STATE);
                         if (typeof curStage !== "number" || curStage >= feast.servings) return;
                         target.setPermutation(target.permutation.withState(FOOD_BLOCK_STAGE_STATE, curStage + 1));
                         addPlayerHunger(player, feast.nutrition);
                         const effectCfg = FOOD_EFFECTS[feast.itemId];
                         if (effectCfg) applyFoodBuffs(player, effectCfg);
-                        try { dim.playSound("random.eat", player.location, { volume: 0.9, pitch: 1.05 }); } catch {}
+                        try { dim.playSound("random.eat", player.location, { volume: 0.9, pitch: 1.05 }); } catch (err) { console.warn(`[ChineseDelight] feast eat sound failed: ${err}`); }
                         const left = feast.servings - (curStage + 1);
                         showActionBar(player, left > 0 ? `§f夹食：${feast.label}（剩 ${left} 份）` : `§7${feast.label}已见底`);
                     } catch (err) {
@@ -488,6 +476,7 @@ function handleTablewarePlacement(event) {
         event.cancel = true;
         system.run(() => {
             try {
+                if (!player.isValid) return;
                 const target = dim.getBlock(targetLoc);
                 if (!target || !isReplaceableBlock(target)) return;
                 const perm = BlockPermutation.resolve(SHABU_PLATE_BLOCK, {
@@ -498,7 +487,7 @@ function handleTablewarePlacement(event) {
                 target.setPermutation(perm);
                 const stateKey = makeBlockKey("shabu_plate", target);
                 saveBlockState(stateKey, { meatType: meatInfo.type, count: 1 });
-                consumeMainhand(player);
+                consumeMainhand(player, null, heldId);
                 playBlockSound(target, "use.wood", 1.1);
                 showActionBar(player, `§f摆盘：${meatInfo.label}（1/${SHABU_PLATE_MAX_SLICES}）`);
             } catch (err) {
@@ -556,11 +545,6 @@ function handleCookedChopsticksEat(event) {
     if (brothMeta) applyFoodBuffs(player, brothMeta);
     const dipTag = data.dipId ? applyDippingBonusById(player, data.dipId) : null;
 
-    // 创造模式 using_converts_to 不会消耗物品，手动还原为空竹筷避免手感卡死
-    if (isCreative(player)) {
-        replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
-    }
-
     if (dipTag) {
         showActionBar(player, dipTag);
     } else if (data.oldBroth) {
@@ -568,7 +552,7 @@ function handleCookedChopsticksEat(event) {
     }
 }
 
-/** 持夹熟食竹筷右键队友：在 beforeEvents 拦截自身进食并直接投喂队友，还原为空竹筷 */
+/** 持夹熟食竹筷右键队友：在 beforeEvents 拦截自身进食并直接投喂队友，非创造模式还原为空竹筷 */
 function handleCookedChopsticksFeed(event) {
     const player = event.player;
     const target = event.target;
@@ -581,6 +565,7 @@ function handleCookedChopsticksFeed(event) {
 
     system.run(() => {
         try {
+            if (!player.isValid || !target.isValid) return;
             const totalNutrition = (data.nutrition || 6) + (data.oldBroth ? 1 : 0);
             addPlayerHunger(target, totalNutrition);
 
@@ -588,8 +573,10 @@ function handleCookedChopsticksFeed(event) {
             if (brothMeta) applyFoodBuffs(target, brothMeta);
             const dipTag = data.dipId ? applyDippingBonusById(target, data.dipId) : null;
 
-            replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
-            try { target.dimension.playSound("random.eat", target.location, { volume: 0.9, pitch: 1.1 }); } catch {}
+            if (!isCreative(player)) {
+                replaceMainhandChopsticks(player, new ItemStack(CHOPSTICKS_EMPTY, 1));
+            }
+            try { target.dimension.playSound("random.eat", target.location, { volume: 0.9, pitch: 1.1 }); } catch (err) { console.warn(`[ChineseDelight] chopsticks feed sound failed: ${err}`); }
 
             const dipSuffix = dipTag ? ` ${dipTag}` : "";
             showActionBar(target, `§f${player.name} 投喂了${data.meatLabel}${dipSuffix}`);

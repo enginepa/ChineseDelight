@@ -445,7 +445,7 @@ for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json")
     const baseGeo = blk?.components?.["minecraft:geometry"];
     const baseGeoId = typeof baseGeo === "string" ? baseGeo : baseGeo?.identifier;
     const checkTransformBounds = (geoId, transform, label) => {
-        if (!geoId || geoId.startsWith("geometry.minecraft.")) return;
+        if (!geoId || geoId.startsWith("geometry.minecraft.") || geoId.startsWith("minecraft:geometry.")) return;
         const gb = geoBoundsById.get(geoId);
         if (!gb) {
             errors.push(`${rel} (${label}): geometry '${geoId}' not found in resource_pack/models/blocks/*.geo.json`);
@@ -622,6 +622,69 @@ for (const jsFile of jsFiles) {
     let m;
     while ((m = effectCallRe.exec(src)) !== null) {
         checkEffectId(m[1], `${rel} (${m[0]})`);
+    }
+    // Ban silent empty catch around effect calls
+    if (/(?:addEffect|removeEffect|getEffect)[\s\S]{0,220}catch\s*(?:\([^)]*\))?\s*\{\s*\}/.test(src)) {
+        errors.push(`${rel}: silent empty catch {} swallowing addEffect/removeEffect/getEffect error`);
+    }
+}
+
+// 12. Validate resource_pack/blocks.json covers every BP block with a sound entry
+const rpBlocksJson = parsedJson.get(path.join(rpDir, "blocks.json")) ?? {};
+for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, bpFile).replace(/\\/g, "/");
+    const blockId = parsedJson.get(bpFile)?.["minecraft:block"]?.description?.identifier;
+    if (!blockId) continue;
+    const rpEntry = rpBlocksJson[blockId];
+    if (!rpEntry || typeof rpEntry.sound !== "string" || !rpEntry.sound.trim()) {
+        errors.push(`${rel}: block '${blockId}' missing 'sound' entry in resource_pack/blocks.json`);
+    }
+}
+
+// 13. Validate resource_pack/ui/cooking_pot.json recipe count matches cookingPotRecipes
+const cookingPotUi = parsedJson.get(path.join(rpDir, "ui/cooking_pot.json")) ?? {};
+let uiPotRecipeCount = 0;
+for (const [k, v] of Object.entries(cookingPotUi)) {
+    if (!k.startsWith("chinesedelight_recipe_part_") || !Array.isArray(v?.controls)) continue;
+    for (const ctrl of v.controls) {
+        if (Object.keys(ctrl).some((ck) => ck.endsWith("@cooking_pot.cooking_pot_recipe"))) {
+            uiPotRecipeCount++;
+        }
+    }
+}
+if (uiPotRecipeCount !== cookingPotRecipes.length) {
+    errors.push(`resource_pack/ui/cooking_pot.json: UI recipe count (${uiPotRecipeCount}) !== cookingPotRecipes.length (${cookingPotRecipes.length})`);
+}
+
+// 14. Enforce Issue #7: zero chinesedelight:* tags in items/blocks/scripts
+for (const itemFile of walk(path.join(bpDir, "items"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, itemFile).replace(/\\/g, "/");
+    const tags = parsedJson.get(itemFile)?.["minecraft:item"]?.components?.["minecraft:tags"]?.tags ?? [];
+    for (const t of tags) {
+        if (typeof t === "string" && t.startsWith("chinesedelight:")) {
+            errors.push(`${rel}: forbidden chinesedelight:* tag '${t}' (must use farmersdelight:*)`);
+        }
+    }
+}
+for (const bpFile of walk(path.join(bpDir, "blocks"), (f) => f.endsWith(".json"))) {
+    const rel = path.relative(rootDir, bpFile).replace(/\\/g, "/");
+    const comps = parsedJson.get(bpFile)?.["minecraft:block"]?.components ?? {};
+    for (const k of Object.keys(comps)) {
+        if (k.startsWith("tag:chinesedelight:")) {
+            errors.push(`${rel}: forbidden block tag '${k}' (must use farmersdelight:*)`);
+        }
+    }
+}
+
+// 15. Enforce Issue #8-5: no comfortSec / nourishSec legacy fields in foodEffects / hotpotRecipes
+for (const [foodId, cfg] of Object.entries(FOOD_EFFECTS)) {
+    if ("comfortSec" in cfg || "nourishSec" in cfg) {
+        errors.push(`foodEffects.js[${foodId}]: legacy comfortSec/nourishSec field must be removed`);
+    }
+}
+for (const [brothId, cfg] of Object.entries(HOTPOT_BROTHS)) {
+    if ("comfortSec" in cfg || "nourishSec" in cfg) {
+        errors.push(`hotpotRecipes.js[${brothId}]: legacy comfortSec/nourishSec field must be removed`);
     }
 }
 

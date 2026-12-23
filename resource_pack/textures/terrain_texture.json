@@ -249,6 +249,21 @@
     },
     "iron_hotpot_center": {
       "textures": "textures/blocks/chinesedelight/iron_hotpot_center"
+    },
+    "wild_chili": {
+      "textures": "textures/blocks/chinesedelight/wild_chili"
+    },
+    "wild_peanut": {
+      "textures": "textures/blocks/chinesedelight/wild_peanut"
+    },
+    "wild_red_bean": {
+      "textures": "textures/blocks/chinesedelight/wild_red_bean"
+    },
+    "wild_scallion": {
+      "textures": "textures/blocks/chinesedelight/wild_scallion"
+    },
+    "wild_soybean": {
+      "textures": "textures/blocks/chinesedelight/wild_soybean"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { EquipmentSlot, world } from "@minecraft/server";
-import { showActionBar } from "./cookwareUtils.js";
+import { giveOrDropItem, isCreative, showActionBar } from "./cookwareUtils.js";
 import { tryConsumeNearbyDipBowl } from "./chopsticksSystem.js";
 
 const CHOKED_CURE_DRINKS = new Set([
@@ -23,8 +23,18 @@ const FEEDABLE_OFFHAND = new Map([
     ["chinesedelight:roasted_fish_slice", { nutrition: 4, label: "烤鱼片" }],
     ["chinesedelight:sesame_paste_shaobing", { nutrition: 7, label: "麻酱烧饼" }],
     ["chinesedelight:sesame_bbq_wrap", { nutrition: 10, label: "麻酱烤肉卷饼" }],
-    ["chinesedelight:sesame_paste", { nutrition: 2, label: "纯麻酱", prank: true }]
+    ["chinesedelight:sesame_paste", { nutrition: 2, label: "纯麻酱", prank: true, remainder: "minecraft:glass_bottle" }]
 ]);
+
+function removeEffectsWithWarn(entity, effectIds, context) {
+    for (const id of effectIds) {
+        try {
+            entity.removeEffect(id);
+        } catch (err) {
+            console.warn(`[ChineseDelight] ${context} removeEffect failed for '${id}': ${err}`);
+        }
+    }
+}
 
 /** 若玩家副手端着灵魂蘸料碗，吃涮肉/烤肉片时自动触发蘸料增益 */
 export function applyOffhandDippingBonus(player) {
@@ -38,9 +48,7 @@ export function applyOffhandDippingBonus(player) {
             return "§6[蘸麻酱] 醇厚抗性！";
         }
         if (off.typeId === "chinesedelight:dipping_bowl_oil") {
-            try { player.removeEffect("nausea"); } catch {}
-            try { player.removeEffect("slowness"); } catch {}
-            try { player.removeEffect("mining_fatigue"); } catch {}
+            removeEffectsWithWarn(player, ["nausea", "slowness", "mining_fatigue"], "offhand_oil_dip");
             player.addEffect("speed", 240, { amplifier: 0, showParticles: false });
             return "§a[蘸油碟] 解腻提速！";
         }
@@ -49,8 +57,8 @@ export function applyOffhandDippingBonus(player) {
             player.addEffect("haste", 200, { amplifier: 0, showParticles: false });
             return "§c[蘸干碟] 暴烈提神！";
         }
-    } catch {
-        // 忽略副手蘸料异常
+    } catch (err) {
+        console.warn(`[ChineseDelight] applyOffhandDippingBonus failed: ${err}`);
     }
     return null;
 }
@@ -70,13 +78,13 @@ function handleItemCompleteUse(event) {
     // 1. 冰镇酸梅汤：清负面 + 提速 + 回血
     if (itemId === "chinesedelight:plum_juice") {
         try {
-            try { player.removeEffect("nausea"); } catch {}
-            try { player.removeEffect("slowness"); } catch {}
-            try { player.removeEffect("mining_fatigue"); } catch {}
+            removeEffectsWithWarn(player, ["nausea", "slowness", "mining_fatigue"], "plum_juice");
             player.addEffect("speed", 300, { amplifier: 0, showParticles: false });
             player.addEffect("regeneration", 80, { amplifier: 0, showParticles: false });
             showActionBar(player, "§d冰镇酸梅汤解腻醒神！");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] plum_juice effect failed: ${err}`);
+        }
         return;
     }
 
@@ -91,7 +99,9 @@ function handleItemCompleteUse(event) {
                 player.addEffect("regeneration", 80, { amplifier: 0, showParticles: false });
                 showActionBar(player, "§a咕咚一口顺下去了！舒坦");
             }
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] choked cure drink effect failed: ${err}`);
+        }
         return;
     }
 
@@ -101,7 +111,9 @@ function handleItemCompleteUse(event) {
             player.addEffect("slowness", 100, { amplifier: 1, showParticles: true });
             player.addEffect("mining_fatigue", 100, { amplifier: 1, showParticles: false });
             showActionBar(player, "§e一口纯麻酱糊住上颚了！快喝口豆浆/酸梅汤/水顺顺");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] sesame_paste effect failed: ${err}`);
+        }
         return;
     }
 
@@ -109,9 +121,11 @@ function handleItemCompleteUse(event) {
     if (itemId === "chinesedelight:chili_oil_sauce") {
         try {
             player.addEffect("speed", 80, { amplifier: 1, showParticles: true });
-            try { player.applyDamage(1); } catch {}
+            try { player.applyDamage(1); } catch (err) { console.warn(`[ChineseDelight] chili_oil_sauce damage failed: ${err}`); }
             showActionBar(player, "§c嘶哈！直接干辣椒油，辣得原地窜出去！");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] chili_oil_sauce effect failed: ${err}`);
+        }
         return;
     }
 
@@ -121,7 +135,9 @@ function handleItemCompleteUse(event) {
             player.addEffect("speed", 80, { amplifier: 0, showParticles: false });
             player.addEffect("nausea", 45, { amplifier: 0, showParticles: false });
             showActionBar(player, "§6满嘴香油滑溜溜的，稍微有点腻");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] sesame_oil effect failed: ${err}`);
+        }
         return;
     }
 
@@ -131,7 +147,9 @@ function handleItemCompleteUse(event) {
             player.addEffect("nausea", 60, { amplifier: 0, showParticles: true });
             player.addEffect("weakness", 60, { amplifier: 0, showParticles: false });
             showActionBar(player, "§7直接干喝酱油太齁咸了……");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] soy_sauce effect failed: ${err}`);
+        }
         return;
     }
 
@@ -147,7 +165,9 @@ function handleItemCompleteUse(event) {
                 hitOther = true;
             }
             if (hitOther) showActionBar(player, "§2嚼了口生大葱，方圆三格寸草不生");
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] scallion breath effect failed: ${err}`);
+        }
     }
 }
 
@@ -155,7 +175,7 @@ function handleItemCompleteUse(event) {
 function handleChopsticksFeed(event) {
     const player = event.player;
     const target = event.target;
-    if (!player || !target || event.itemStack?.typeId !== CHOPSTICKS_ID) return;
+    if (!player || !player.isValid || !target || !target.isValid || event.itemStack?.typeId !== CHOPSTICKS_ID) return;
     if (target.typeId !== "minecraft:player") return;
 
     const eq = player.getComponent("minecraft:equippable");
@@ -164,12 +184,17 @@ function handleChopsticksFeed(event) {
     const meta = FEEDABLE_OFFHAND.get(off.typeId);
     if (!meta) return;
 
-    // 消耗 1 份副手食物
-    if (off.amount > 1) {
-        off.amount -= 1;
-        eq.setEquipment(EquipmentSlot.Offhand, off);
-    } else {
-        eq.setEquipment(EquipmentSlot.Offhand, undefined);
+    // 生存模式消耗 1 份副手食物，瓶装酱料返还空玻璃瓶
+    if (!isCreative(player)) {
+        if (off.amount > 1) {
+            off.amount -= 1;
+            eq.setEquipment(EquipmentSlot.Offhand, off);
+        } else {
+            eq.setEquipment(EquipmentSlot.Offhand, undefined);
+        }
+        if (meta.remainder) {
+            giveOrDropItem(player, meta.remainder, 1);
+        }
     }
 
     if (meta.prank) {
@@ -178,7 +203,9 @@ function handleChopsticksFeed(event) {
             target.addEffect("mining_fatigue", 80, { amplifier: 1, showParticles: false });
             showActionBar(target, "§e被队友用筷子偷偷塞了一口纯麻酱！快喝水顺顺");
             showActionBar(player, `§6成功给 ${target.name} 塞了一筷子纯麻酱`);
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] chopsticks feed prank effect failed: ${err}`);
+        }
     } else {
         try {
             const hunger = target.getComponent("minecraft:player.hunger");
@@ -189,7 +216,9 @@ function handleChopsticksFeed(event) {
             }
             showActionBar(target, `§a队友用筷子喂了你一口 ${meta.label}`);
             showActionBar(player, `§a已用筷子投喂 ${target.name}：${meta.label}`);
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] chopsticks feed hunger failed: ${err}`);
+        }
     }
 }
 

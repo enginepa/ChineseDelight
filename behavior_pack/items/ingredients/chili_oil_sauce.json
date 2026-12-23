@@ -29,9 +29,9 @@
       },
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_sauce",
-          "chinesedelight:is_chili",
-          "chinesedelight:is_chili_oil"
+          "farmersdelight:is_sauce",
+          "farmersdelight:is_chili",
+          "farmersdelight:is_chili_oil"
         ]
       }
     }

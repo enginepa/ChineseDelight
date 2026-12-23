@@ -24,8 +24,8 @@
       "minecraft:tags": {
         "tags": [
           "farmersdelight:is_milk",
-          "chinesedelight:is_soy_milk",
-          "chinesedelight:is_drink"
+          "farmersdelight:is_soy_milk",
+          "farmersdelight:is_drink"
         ]
       },
       "minecraft:use_animation": "drink",

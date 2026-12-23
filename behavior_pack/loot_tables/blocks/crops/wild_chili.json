@@ -1,0 +1,67 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "minecraft:match_tool_filter_none": [
+                "minecraft:is_shears"
+              ]
+            }
+          ],
+          "type": "item",
+          "name": "chinesedelight:chili_seeds",
+          "functions": [
+            {
+              "function": "explosion_decay"
+            }
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "count": {
+                "range_min": 1
+              },
+              "minecraft:match_tool_filter_any": [
+                "minecraft:is_shears"
+              ]
+            }
+          ],
+          "type": "item",
+          "name": "chinesedelight:wild_chili"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "condition": "random_chance",
+          "chance": 0.2
+        },
+        {
+          "condition": "match_tool",
+          "minecraft:match_tool_filter_none": [
+            "minecraft:is_shears"
+          ]
+        }
+      ],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "chinesedelight:chili_pepper",
+          "functions": [
+            {
+              "function": "explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {
     world
 } from "@minecraft/server";
 import { PLATED_DISH_BLOCK_BY_ITEM, PLATED_DISH_ITEM_BY_BLOCK } from "../data/platedDishes.js";
+import { createCooldownMap, pruneCooldownMap } from "./cookwareUtils.js";
 
 /** 朝向状态名 */
 const CARDINAL_STATE = "minecraft:cardinal_direction";
@@ -29,8 +30,8 @@ export const REPLACEABLE_BLOCKS = new Set([
     "minecraft:crimson_roots",
     "minecraft:warped_roots"
 ]);
-/** 潜行摆盘后 2 tick 防误食锁 */
-const foodPlacedTicks = new Map();
+/** 潜行摆盘后 2 tick 防误食锁（统一受 playerLeave 与 TTL 管理） */
+const foodPlacedTicks = createCooldownMap();
 
 /** 判断目标格是否可被摆盘替换（空气或草/雪等可替换植被） */
 export function isReplaceableBlock(block) {
@@ -145,11 +146,13 @@ function handlePlatedDishPlacement(event) {
     }
 
     const facing = readCardinalFacing(player);
+    pruneCooldownMap(foodPlacedTicks, system.currentTick, 40);
     foodPlacedTicks.set(player.id, system.currentTick);
     event.cancel = true;
 
     system.run(() => {
         try {
+            if (!player.isValid) return;
             const target = dimension.getBlock(targetLocation);
             if (!target || !isReplaceableBlock(target)) return;
 

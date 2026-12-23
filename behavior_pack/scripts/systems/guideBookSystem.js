@@ -1,8 +1,9 @@
 import { world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { cookingPotRecipes } from "../data/cookingPotRecipes.js";
 import { WOK_RECIPES } from "../data/wokRecipes.js";
 import { MAX_STEAMER_LAYERS, STEAMER_RAW_CRAFT_GUIDE, STEAMER_RECIPES } from "../data/steamerRecipes.js";
-import { HOTPOT_BROTHS, HOTPOT_SHABU_ITEMS } from "../data/hotpotRecipes.js";
+import { BROTH_META_BY_ID, HOTPOT_SHABU_ITEMS } from "../data/hotpotRecipes.js";
 import { COMPAT_ADDONS } from "../data/compatRegistry.js";
 
 const GUIDE_BOOK_ID = "chinesedelight:recipe_book";
@@ -70,8 +71,39 @@ const DISPLAY_NAMES = {
     "oceansdelight:tentacles": "鱿鱼须",
     "oceanic_delight:shrimp": "鲜虾",
     "rusticdelight:calamari": "生鱿鱼",
-    "tea_aroma:bamboo_leaf": "竹叶"
+    "tea_aroma:bamboo_leaves": "竹叶"
 };
+
+const EFFECT_NAMES = {
+    absorption: "伤害吸收",
+    conduit_power: "潮涌能量",
+    fire_resistance: "抗火",
+    haste: "急迫",
+    jump_boost: "跳跃提升",
+    nausea: "反胃",
+    night_vision: "夜视",
+    poison: "中毒",
+    saturation: "饱和",
+    speed: "速度",
+    strength: "力量",
+    water_breathing: "水下呼吸",
+    weakness: "虚弱"
+};
+
+function formatBuffSummary(cfg) {
+    const parts = [];
+    if (cfg.saturationSec) parts.push(`饱和 ${cfg.saturationSec}s`);
+    if (cfg.instantHeal) parts.push(`回血 +${cfg.instantHeal}`);
+    if (Array.isArray(cfg.extraEffects)) {
+        for (const e of cfg.extraEffects) {
+            parts.push(`${EFFECT_NAMES[e.id] ?? e.id} ${e.sec}s`);
+        }
+    }
+    if (Array.isArray(cfg.clearEffects) && cfg.clearEffects.length > 0) {
+        parts.push(`净化 ${cfg.clearEffects.map((id) => EFFECT_NAMES[id] ?? id).join("/")}`);
+    }
+    return parts.join(" · ") || "基础饱食";
+}
 
 function labelOf(id) {
     if (DISPLAY_NAMES[id]) return DISPLAY_NAMES[id];
@@ -82,10 +114,10 @@ function labelOf(id) {
 function buildIntroBody() {
     return [
         "§6【5 分钟开局路线】§r",
-        "1. §f割草攒种源§r：破坏矮草、高草或蕨可随机掉落辣椒种子、大豆、大葱、红豆、花生，种在耕地或沃土上。",
+        "1. §f野生采集种源§r：在自然群系中采集野生辣椒、大葱、大豆、红豆、花生获取种源，种在耕地或沃土上培育繁殖。",
         "2. §f基础调味§r：用农夫乐事厨锅制作豆浆、豆腐、酱油、红油辣酱、红酸汤底；工作台制作麻酱（花生×2+大豆+玻璃瓶）、香油（花生×3+玻璃瓶）与冰镇酸梅汤。",
-        "3. §f解腻联动§r：直接吃麻酱/香油会触发趣味效果，喝冰镇酸梅汤、豆浆或牛奶可解腻。",
-        "4. §f砧板精切§r：豆腐→豆腐丁×2；农夫乐事生羊排/牛肉末/鱼片→生肉片/生鱼片（食用耗时仅 0.8 秒）。",
+        "3. §f解腻联动§r：直接吃麻酱/香油会触发趣味效果，喝冰镇酸梅汤、豆浆或牛奶可解腻；特色菜品提供饱和与多种主题效果。",
+        "4. §f砧板精切§r：豆腐→豆腐丁×2；农夫乐事生羊排/牛肉末/培根/鱼片→生肉片/生鱼片（食用耗时仅 0.8 秒）。",
         "",
         "§6【厨具与家具速查】§r",
         "• 中式铁炒锅：铁锭×5 + 木棍×1｜铁锅铲：铁锭×2 + 木棍×2（翻炒带颠勺动画与锅气火焰）",
@@ -94,7 +126,7 @@ function buildIntroBody() {
         "• 铜火锅：铜锭×7｜铁火锅：铁锭×7 + 碗×1｜竹筷：竹子×2",
         "• 围炉炉膛桌：木板 + 石砖 + 营火｜红木餐桌：木板 + 木棍",
         "",
-        "§e提示：§r67 道厨锅菜谱可直接打开农夫乐事厨锅查看（请确保本包资源包排在农夫乐事主包上方）。"
+        `§e提示：§r${cookingPotRecipes.length} 道厨锅菜谱可直接打开农夫乐事厨锅查看（请确保本包资源包排在农夫乐事主包上方）。`
     ].join("\n");
 }
 
@@ -144,7 +176,7 @@ function buildSteamerBody() {
 }
 
 function buildHotpotBody() {
-    const broths = Object.entries(HOTPOT_BROTHS);
+    const broths = Object.values(BROTH_META_BY_ID);
     const shabus = Object.entries(HOTPOT_SHABU_ITEMS);
     const lines = [
         "§6【零副手竹筷涮锅全流程】§r",
@@ -154,15 +186,14 @@ function buildHotpotBody() {
         "4. §f开吃/投喂§r：长按右键吃掉（0.8 秒还原空筷），或直接右键队友投喂。",
         "",
         "§6【机关与彩蛋】§r",
-        "• 持铁锭/铜锭 §e潜行+右键§r火锅：原位切换清汤 / 鸳鸯锅。",
+        "• 持铁锭/铜锭 §e右键§r火锅（潜行与否皆可）：原位切换单锅 / 鸳鸯锅。",
         "• 放在拼接好的围炉炉膛桌/红木餐桌上自动按 §e1×1 / 2×2 / 3×3§r 缩放。",
         "• 单锅累计涮满 16 次触发§e浓汤老底§r（营养 +1）；云南菌汤涮蘑菇需煮满 8 秒，提前捞吃会触发 5 秒反胃与失明！",
         "",
-        `§6【6 种风味锅底】§r`
+        `§6【${broths.length} 种风味锅底】§r`
     ];
-    for (const [, b] of broths) {
-        const heal = b.instantHeal ? ` · 回血+${b.instantHeal}` : "";
-        lines.push(`• §e${b.label}§r（舒适 ${b.comfortSec ?? 0}s / 滋养 ${b.nourishSec ?? 0}s${heal}）`);
+    for (const b of broths) {
+        lines.push(`• §e${b.label}§r（${formatBuffSummary(b)}）`);
     }
     const cdShabu = shabus.filter(([id]) => id.startsWith("chinesedelight:"));
     const baseShabu = shabus.filter(([id]) => id.startsWith("minecraft:") || id.startsWith("farmersdelight:"));
@@ -183,10 +214,10 @@ function buildFeastsBody() {
         "在农夫乐事厨锅中烹制成型，摆上桌面后手持§e碗§r右键逐份取食：",
         "• §e6 份大宴§r：北京烤鸭、烤全羊",
         "• §e4 份名菜§r：佛跳墙、剁椒鱼头、松鼠鳜鱼、白切鸡、新疆大盘鸡、酸菜鱼、云南汽锅鸡、潮汕海鲜砂锅粥",
-        "• §e节日礼盒§r：中秋月饼礼盒（工作台合成，放置后切出 4 份广式甜月饼，吃完返还纸）",
+        "• §e节日礼盒§r：中秋月饼礼盒（工作台合成，放置后切出 4 份广式甜月饼，变成空盒后右键清空并获得 3 张纸）",
         "",
         "§6【14 道潜行摆桌硬菜】§r",
-        "手持任意一道硬菜 §e潜行+右键§r桌面即可青花瓷盘立体展示，空手右键收回：",
+        "手持任意一道硬菜 §e潜行+右键§r桌面即可青花瓷盘立体展示，§e潜行+空手右键§r收回：",
         "麻婆豆腐、宫保鸡丁、回锅肉、东坡肉、锅包肉、糖醋排骨、辣子鸡、粉蒸肉、臭鳜鱼、三杯鸡、避风塘炒蟹、油焖大虾、广式叉烧、手抓羊肉。",
         "",
         "§6【N×M 自由拼桌】§r",
@@ -219,7 +250,9 @@ async function openChapter(player, title, body) {
         if (!res.canceled && res.selection === 0) {
             await openMainMenu(player);
         }
-    } catch {}
+    } catch (err) {
+        console.warn(`[ChineseDelight] guide book chapter error: ${err}`);
+    }
 }
 
 async function openMainMenu(player) {
@@ -244,7 +277,9 @@ async function openMainMenu(player) {
             case 4: await openChapter(player, "3D 盛宴、摆桌硬菜与围炉拼桌", buildFeastsBody()); break;
             case 5: await openChapter(player, "可选附属软联动一览", buildCompatBody()); break;
         }
-    } catch {}
+    } catch (err) {
+        console.warn(`[ChineseDelight] guide book menu error: ${err}`);
+    }
 }
 
 export function initGuideBookSystem() {
@@ -252,6 +287,8 @@ export function initGuideBookSystem() {
         try {
             if (!ev?.source || ev.itemStack?.typeId !== GUIDE_BOOK_ID) return;
             openMainMenu(ev.source);
-        } catch {}
+        } catch (err) {
+            console.warn(`[ChineseDelight] guide book itemUse error: ${err}`);
+        }
     });
 }

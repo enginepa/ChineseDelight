@@ -30,9 +30,8 @@
       },
       "minecraft:tags": {
         "tags": [
-          "chinesedelight:is_tofu",
           "farmersdelight:is_tofu",
-          "chinesedelight:is_tofu_cube",
+          "farmersdelight:is_tofu_cube",
           "farmersdelight:is_food"
         ]
       }
