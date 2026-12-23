@@ -572,6 +572,59 @@ for (const attFile of walk(path.join(rpDir, "attachables"), (f) => f.endsWith(".
     }
 }
 
+// 11. Validate all status effect IDs against official Minecraft Bedrock Edition 1.26+ whitelist (38 effects)
+const BEDROCK_EFFECT_IDS = new Set([
+    "absorption", "bad_omen", "blindness", "breath_of_the_nautilus", "conduit_power",
+    "darkness", "fatal_poison", "fire_resistance", "freezing", "haste",
+    "health_boost", "hunger", "infested", "instant_damage", "instant_health",
+    "invisibility", "jump_boost", "levitation", "mining_fatigue", "nausea",
+    "night_vision", "oozing", "poison", "raid_omen", "regeneration",
+    "resistance", "saturation", "slow_falling", "slowness", "speed",
+    "strength", "trial_omen", "village_hero", "water_breathing", "weakness",
+    "weaving", "wind_charged", "wither",
+]);
+
+function checkEffectId(rawId, sourceLabel) {
+    if (typeof rawId !== "string" || !rawId.trim()) {
+        errors.push(`${sourceLabel}: invalid empty status effect ID`);
+        return;
+    }
+    const shortId = rawId.startsWith("minecraft:") ? rawId.slice("minecraft:".length) : rawId;
+    if (!BEDROCK_EFFECT_IDS.has(shortId)) {
+        errors.push(`${sourceLabel}: unknown/non-Bedrock status effect '${rawId}' (not in MCBE 1.26 38-effect whitelist)`);
+    }
+}
+
+const { FOOD_EFFECTS } = await import(pathToFileURL(path.join(bpDir, "scripts/data/foodEffects.js")).href);
+for (const [foodId, cfg] of Object.entries(FOOD_EFFECTS)) {
+    for (const eff of cfg.extraEffects ?? []) {
+        checkEffectId(eff?.id, `foodEffects.js[${foodId}].extraEffects`);
+    }
+    for (const effId of cfg.clearEffects ?? []) {
+        checkEffectId(effId, `foodEffects.js[${foodId}].clearEffects`);
+    }
+}
+
+const { HOTPOT_BROTHS } = await import(pathToFileURL(path.join(bpDir, "scripts/data/hotpotRecipes.js")).href);
+for (const [brothId, cfg] of Object.entries(HOTPOT_BROTHS)) {
+    for (const eff of cfg.extraEffects ?? []) {
+        checkEffectId(eff?.id, `hotpotRecipes.js[${brothId}].extraEffects`);
+    }
+    for (const effId of cfg.clearEffects ?? []) {
+        checkEffectId(effId, `hotpotRecipes.js[${brothId}].clearEffects`);
+    }
+}
+
+const effectCallRe = /\b(?:addEffect|removeEffect|getEffect)\s*\(\s*["']([^"']+)["']/g;
+for (const jsFile of jsFiles) {
+    const rel = path.relative(rootDir, jsFile).replace(/\\/g, "/");
+    const src = fs.readFileSync(jsFile, "utf8");
+    let m;
+    while ((m = effectCallRe.exec(src)) !== null) {
+        checkEffectId(m[1], `${rel} (${m[0]})`);
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);

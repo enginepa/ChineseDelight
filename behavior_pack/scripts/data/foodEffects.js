@@ -3,7 +3,7 @@
  * 原则：
  * - saturationSec（饱和）仅保留给高阶 3D 盛宴与长流程复杂硬菜；
  * - 辣椒主特征菜品授予 fire_resistance（抗火）；
- * - 海鲜/水产菜品授予 water_breathing / conduit_power / dolphins_grace 等水系增益；
+ * - 海鲜/水产菜品授予 water_breathing / conduit_power 等水系增益；
  * - 其余菜品按工艺与风味配置 strength / speed / haste / absorption / jump_boost / clearEffects。
  */
 export const FOOD_EFFECTS = {
@@ -20,7 +20,7 @@ export const FOOD_EFFECTS = {
     "chinesedelight:peking_duck": { nourishSec: 180, comfortSec: 120, saturationSec: 4, extraEffects: [{ id: "speed", sec: 90 }, { id: "haste", sec: 60 }] },
     "chinesedelight:buddha_jumps_over_the_wall": { nourishSec: 240, comfortSec: 180, saturationSec: 5, instantHeal: 4, extraEffects: [{ id: "absorption", sec: 120, amplifier: 1 }] },
     "chinesedelight:chopped_chili_fish_head": { nourishSec: 180, comfortSec: 120, saturationSec: 3, extraEffects: [{ id: "fire_resistance", sec: 120 }, { id: "water_breathing", sec: 60 }] },
-    "chinesedelight:squirrel_mandarin_fish": { nourishSec: 180, comfortSec: 120, saturationSec: 3, extraEffects: [{ id: "water_breathing", sec: 90 }, { id: "dolphins_grace", sec: 45 }] },
+    "chinesedelight:squirrel_mandarin_fish": { nourishSec: 180, comfortSec: 120, saturationSec: 3, extraEffects: [{ id: "water_breathing", sec: 90 }, { id: "speed", sec: 60 }] },
     "chinesedelight:xinjiang_big_plate_chicken": { nourishSec: 180, comfortSec: 120, saturationSec: 4, extraEffects: [{ id: "fire_resistance", sec: 90 }, { id: "haste", sec: 90 }] },
     "chinesedelight:roast_whole_lamb": { nourishSec: 240, comfortSec: 120, saturationSec: 5, extraEffects: [{ id: "strength", sec: 90 }] },
     "chinesedelight:white_cut_chicken": { nourishSec: 150, comfortSec: 120, saturationSec: 3, extraEffects: [{ id: "speed", sec: 90 }] },
