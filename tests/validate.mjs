@@ -710,6 +710,67 @@ for (const geoFile of walk(path.join(rpDir, "models"), (f) => f.endsWith(".geo.j
     }
 }
 
+// 17. Prevent Bedrock Z-fighting: fail if intersecting axis-aligned cubes have near-coplanar faces (< 0.08 model units)
+const Z_FIGHT_EPS = 0.08;
+for (const geoFile of walk(path.join(rpDir, "models"), (f) => f.endsWith(".geo.json"))) {
+    const rel = path.relative(rootDir, geoFile).replace(/\\/g, "/");
+    const data = parsedJson.get(geoFile);
+    if (!data) continue;
+    const geos = Array.isArray(data["minecraft:geometry"]) ? data["minecraft:geometry"] : [];
+    for (const g of geos) {
+        const groups = new Map();
+        for (const b of g.bones ?? []) {
+            const rot = (b.rotation ?? [0, 0, 0]).join(",");
+            const piv = rot === "0,0,0" ? "0,0,0" : (b.pivot ?? [0, 0, 0]).join(",");
+            const key = `${rot}|${piv}`;
+            if (!groups.has(key)) groups.set(key, []);
+            (b.cubes ?? []).forEach((c, idx) => {
+                if (Array.isArray(c.rotation) && c.rotation.some((v) => v !== 0)) return;
+                if (!Array.isArray(c.origin) || !Array.isArray(c.size)) return;
+                const [ox, oy, oz] = c.origin;
+                const [sx, sy, sz] = c.size;
+                const inf = c.inflate ?? 0;
+                groups.get(key).push({
+                    bone: b.name,
+                    idx,
+                    box: [ox - inf, ox + sx + inf, oy - inf, oy + sy + inf, oz - inf, oz + sz + inf],
+                });
+            });
+        }
+        for (const cubes of groups.values()) {
+            for (let i = 0; i < cubes.length; i++) {
+                for (let j = i + 1; j < cubes.length; j++) {
+                    const a = cubes[i];
+                    const b = cubes[j];
+                    // Mutually exclusive liquid-level bones in dipping_bowl
+                    if (rel.includes("dipping_bowl") && a.bone.startsWith("dip_") && b.bone.startsWith("dip_") && a.bone !== b.bone) {
+                        continue;
+                    }
+                    const [ax0, ax1, ay0, ay1, az0, az1] = a.box;
+                    const [bx0, bx1, by0, by1, bz0, bz1] = b.box;
+                    const ox = Math.min(ax1, bx1) - Math.max(ax0, bx0);
+                    const oy = Math.min(ay1, by1) - Math.max(ay0, by0);
+                    const oz = Math.min(az1, bz1) - Math.max(az0, bz0);
+                    if (ox > 0.001 && oy > 0.001 && oz > 0.001) {
+                        const nearFaces = [
+                            ["x0", Math.abs(ax0 - bx0)],
+                            ["x1", Math.abs(ax1 - bx1)],
+                            ["y0", Math.abs(ay0 - by0)],
+                            ["y1", Math.abs(ay1 - by1)],
+                            ["z0", Math.abs(az0 - bz0)],
+                            ["z1", Math.abs(az1 - bz1)],
+                        ].filter(([, d]) => d < Z_FIGHT_EPS);
+                        if (nearFaces.length > 0) {
+                            const detail = nearFaces.map(([k, d]) => `${k}=${d.toFixed(3)}`).join(",");
+                            errors.push(`${rel}: Z-fighting risk between ${a.bone}[${a.idx}] and ${b.bone}[${b.idx}] (${detail} < ${Z_FIGHT_EPS})`);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);
