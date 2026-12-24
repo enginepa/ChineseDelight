@@ -41,16 +41,6 @@ const BROTH_VISUAL_STATE = "chinesedelight:broth_visual";
 const POT_SCALE_STATE = "chinesedelight:pot_scale";
 const HOTPOT_INDEX_KEY = "chinesedelight:hotpot_index";
 const DIVIDER_ITEMS = new Set(["minecraft:iron_ingot", "minecraft:copper_ingot"]);
-const QUICK_SHABU_SLICES = new Set([
-    "chinesedelight:raw_mutton_slice",
-    "chinesedelight:raw_beef_slice",
-    "chinesedelight:raw_pork_slice",
-    "chinesedelight:raw_fish_slice",
-    "farmersdelight:cod_slice",
-    "farmersdelight:salmon_slice",
-    "farmersdelight:mutton_chops",
-    "farmersdelight:bacon"
-]);
 
 const BROTH_VISUAL_INDEX = {
     clear: 1,
@@ -382,47 +372,6 @@ function hasClusterHeatSource(masterBlock) {
     return false;
 }
 
-/** 尝试消耗玩家副手或背包中的 1 片生肉卷（创造模式不消耗，用于筷子直接涮肉吃） */
-function takeQuickShabuSlice(player) {
-    try {
-        const creative = isCreative(player);
-        const eq = player.getComponent("minecraft:equippable");
-        const off = eq?.getEquipment(EquipmentSlot.Offhand);
-        if (off && QUICK_SHABU_SLICES.has(off.typeId)) {
-            const id = off.typeId;
-            if (!creative) {
-                if (off.amount > 1) {
-                    off.amount -= 1;
-                    eq.setEquipment(EquipmentSlot.Offhand, off);
-                } else {
-                    eq.setEquipment(EquipmentSlot.Offhand, undefined);
-                }
-            }
-            return id;
-        }
-        const inv = player.getComponent("minecraft:inventory")?.container;
-        if (!inv) return null;
-        for (let i = 0; i < inv.size; i++) {
-            const item = inv.getItem(i);
-            if (item && QUICK_SHABU_SLICES.has(item.typeId)) {
-                const id = item.typeId;
-                if (!creative) {
-                    if (item.amount > 1) {
-                        item.amount -= 1;
-                        inv.setItem(i, item);
-                    } else {
-                        inv.setItem(i, undefined);
-                    }
-                }
-                return id;
-            }
-        }
-    } catch (err) {
-        console.warn(`[ChineseDelight] takeQuickShabuSlice failed: ${err}`);
-    }
-    return null;
-}
-
 function feedPlayerFromHotpot(player, nutrition) {
     try {
         const hunger = player.getComponent("minecraft:player.hunger");
@@ -542,40 +491,38 @@ function handleHotpotInteract(event) {
         return;
     }
 
-    // 3C. 持空竹筷捞食 / 兜底从背包夹肉卷现涮
+    // 3C. 持空竹筷捞食（仅捞取已熟食材，半熟不消耗，空锅不自动偷取背包肉卷）
     if (heldId === CHOPSTICKS_ID) {
         if (!state.items || state.items.length === 0) {
-            if (boiling) {
-                const sliceId = takeQuickShabuSlice(player);
-                if (sliceId && HOTPOT_SHABU_ITEMS[sliceId]) {
-                    const meta = HOTPOT_SHABU_ITEMS[sliceId];
-                    const brothId = state.leftBroth || state.rightBroth;
-                    state.shabuCount = (state.shabuCount || 0) + 1;
-                    const oldBroth = state.shabuCount >= OLD_BROTH_THRESHOLD ? 1 : 0;
-                    saveBlockState(stateKey, state);
-                    const cookedStick = makeCookedChopsticks({
-                        meatId: sliceId,
-                        label: meta.label,
-                        nutrition: meta.nutrition || 6,
-                        brothId,
-                        oldBroth,
-                        dipId: ""
-                    });
-                    replaceMainhandChopsticks(player, cookedStick);
-                    playBlockSound(block, "random.fizz", 1.25);
-                    showActionBar(player, `§f已涮熟：${meta.label}（${brothLabel(brothId)}）`);
-                    return;
-                }
-            }
             showActionBar(player, "§7锅内暂无食材");
             return;
         }
 
-        let idx = state.items.findIndex((it) => now >= it.readyTick);
-        if (idx === -1) idx = 0;
+        const idx = state.items.findIndex((it) => now >= it.readyTick);
+        if (idx === -1) {
+            const first = state.items[0];
+            if (!hasHeat) {
+                showActionBar(player, "§7锅底已凉，食材尚未煮熟");
+                return;
+            }
+            if (first.brothId === "yunnan_mushroom" && first.isMushroom) {
+                playBlockSound(block, "random.burp", 0.7);
+                try {
+                    player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
+                    player.addEffect("blindness", 100, { amplifier: 0, showParticles: false });
+                } catch (err) {
+                    console.warn(`[ChineseDelight] raw mushroom effect failed: ${err}`);
+                }
+                showActionBar(player, "§d菌子尚未煮熟");
+                return;
+            }
+            const remainSec = Math.max(1, Math.ceil((first.readyTick - now) / 20));
+            showActionBar(player, `§e${first.label}尚未煮熟（约 ${remainSec} 秒）`);
+            return;
+        }
+
         const picked = state.items.splice(idx, 1)[0];
-        const cooked = now >= picked.readyTick;
-        if (cooked && hasHeat) state.shabuCount = (state.shabuCount || 0) + 1;
+        if (hasHeat) state.shabuCount = (state.shabuCount || 0) + 1;
         saveBlockState(stateKey, state);
 
         const brothId = picked.brothId || state.leftBroth || state.rightBroth;
@@ -588,25 +535,6 @@ function handleHotpotInteract(event) {
             } else {
                 feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
             }
-            return;
-        }
-
-        if (picked.brothId === "yunnan_mushroom" && picked.isMushroom && !cooked) {
-            playBlockSound(block, "random.burp", 0.7);
-            try {
-                player.addEffect("nausea", 100, { amplifier: 0, showParticles: true });
-                player.addEffect("blindness", 100, { amplifier: 0, showParticles: false });
-            } catch (err) {
-                console.warn(`[ChineseDelight] raw mushroom effect failed: ${err}`);
-            }
-            showActionBar(player, "§d菌子尚未煮熟");
-            return;
-        }
-
-        if (!cooked) {
-            playBlockSound(block, "random.eat", 1.0);
-            feedPlayerFromHotpot(player, Math.max(2, Math.floor((picked.nutrition || 4) / 2)));
-            showActionBar(player, `§e半熟：${picked.label}`);
             return;
         }
 

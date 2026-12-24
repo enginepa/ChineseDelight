@@ -688,6 +688,28 @@ for (const [brothId, cfg] of Object.entries(HOTPOT_BROTHS)) {
     }
 }
 
+// 16. Enforce 1.16.0+ format_version on any .geo.json bone using "binding"
+function parseSemver(v) {
+    return String(v ?? "0.0.0").split(".").map((n) => parseInt(n, 10) || 0);
+}
+function isSemverAtLeast(v, minTuple) {
+    const a = parseSemver(v);
+    for (let i = 0; i < 3; i++) {
+        if ((a[i] ?? 0) !== (minTuple[i] ?? 0)) return (a[i] ?? 0) > (minTuple[i] ?? 0);
+    }
+    return true;
+}
+for (const geoFile of walk(path.join(rpDir, "models"), (f) => f.endsWith(".geo.json"))) {
+    const rel = path.relative(rootDir, geoFile).replace(/\\/g, "/");
+    const data = parsedJson.get(geoFile);
+    if (!data) continue;
+    const geos = Array.isArray(data["minecraft:geometry"]) ? data["minecraft:geometry"] : [];
+    const hasBinding = geos.some((g) => (g.bones ?? []).some((b) => typeof b.binding === "string" && b.binding.trim()));
+    if (hasBinding && !isSemverAtLeast(data.format_version, [1, 16, 0])) {
+        errors.push(`${rel}: bone uses "binding" but format_version is "${data.format_version}" (must be >= "1.16.0")`);
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);
