@@ -771,6 +771,29 @@ for (const geoFile of walk(path.join(rpDir, "models"), (f) => f.endsWith(".geo.j
     }
 }
 
+// 18. Enforce version consistency across BP/RP manifest.json and README.md
+const bpManifestForVer = parsedJson.get(path.join(bpDir, "manifest.json"));
+const rpManifestForVer = parsedJson.get(path.join(rpDir, "manifest.json"));
+const bpVerArr = bpManifestForVer?.header?.version;
+const rpVerArr = rpManifestForVer?.header?.version;
+if (Array.isArray(bpVerArr) && Array.isArray(rpVerArr)) {
+    const bpVerStr = bpVerArr.join(".");
+    const rpVerStr = rpVerArr.join(".");
+    if (bpVerStr !== rpVerStr) {
+        errors.push(`manifest version mismatch: BP header.version (${bpVerStr}) !== RP header.version (${rpVerStr})`);
+    }
+    const readmePath = path.join(rootDir, "README.md");
+    if (fs.existsSync(readmePath)) {
+        const readmeText = fs.readFileSync(readmePath, "utf8");
+        const verMatch = readmeText.match(/当前版本[：*`:\s]+v?(\d+\.\d+\.\d+)/);
+        if (!verMatch) {
+            errors.push(`README.md: missing version declaration matching "当前版本 ... vX.Y.Z"`);
+        } else if (verMatch[1] !== bpVerStr) {
+            errors.push(`README.md: declared version (v${verMatch[1]}) !== manifest header.version (v${bpVerStr})`);
+        }
+    }
+}
+
 if (errors.length > 0) {
     console.error("Validation FAILED:");
     for (const e of errors) console.error(`  - ${e}`);

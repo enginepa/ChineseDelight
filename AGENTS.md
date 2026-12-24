@@ -13,6 +13,11 @@
   - 双轨增益（Comfort 舒适 / Nourishment 滋养）由本包 `@minecraft/server` 定时循环模拟实现（主包无原生效果 ID）。
 - **独立运行与软兼容**：默认单包独立运行（仅需原版 `1.26.0+` + `FarmersDelight V5.0.5+`），通过 `behavior_pack/scripts/data/compatRegistry.js` 软兼容社区乐事附属（未安装时走原版/主包兜底），并由 `tests/validate.mjs` 校验外部物品 ID 白名单。
 - **纯数据模块约束**：`behavior_pack/scripts/data/*.js` 严禁在顶层导入 `@minecraft/server` 或其他游戏运行时模块，确保 Node 侧校验脚本可直接静态加载。
+- **模型与交互约束**：
+  - 按状态显隐的分层部件（如容器底与可消耗食材）采用零体积重叠拆层；确需相交的轴对齐立方体，非共面间距须 `>= 0.10` 模型单位。
+  - 手持 3D 模型中任意骨骼使用 `binding` 时，文件 `format_version` 须 `>= "1.16.0"`。
+  - 交互前置状态不满足时显式提前返回，禁止绕过容器状态直接读取玩家背包的隐式回退逻辑。
+  - 变更版本号时同步更新 `behavior_pack/manifest.json`、`resource_pack/manifest.json` 与 `README.md`。
 
 ## 2. 目录分层
 
