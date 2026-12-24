@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.9] - 2026-12-24
+
+### 手持 3D 绑定重构、火锅逻辑修复、配方归类与全模型 Z-fighting 清理（Closes #13, #14, #16, #17）
+- **20 个手持 3D Attachable 升级 `1.16.0` 骨骼绑定**：将 `resource_pack/models/entity/` 下全部 20 个手持模型（厨锅、铁铲、蒸笼盖、3 种竹筷、14 道盘菜）的 `format_version` 从 `1.12.0` 升级至 `1.16.0`，使 `"binding": "q.item_slot_to_bone_name(c.item_slot)"` 真正生效并跟随 `rightItem`/`leftItem` 手部骨骼；同步将 `chinesedelight_hand_items.animation.json` 升级至 `1.10.0` 并按原版 `spyglass` 坐标系重新校准 1P/3P 握持姿态；`tests/validate.mjs` 新增 `binding => format_version >= 1.16.0` 硬门禁。
+- **整理 `behavior_pack/recipes/` 分类目录并修正月饼礼盒朝向（Closes #13, #16）**：将 48 个配方文件整理至 `cookware/`、`tools/`、`hotpot/`、`ingredients/`、`raw/`、`foods/`、`furnace/` 7 个语义子目录（清空根目录与旧 `chinesedelight/` 目录）；`chinesedelight_mooncake_box.geo.json` 全部 6 个骨骼绕 Y 轴旋转 180°，放置后盒口朝向玩家视野。
+- **修复火锅半熟误耗、空锅幽灵肥牛卷与原版生食缺失（Closes #14）**：
+  - 持空竹筷捞食仅在锅内存在已熟食材时才消耗，全锅半熟时提示剩余煮熟秒数且不再扣除食材（保留云南菌汤未熟菌子彩蛋提示且不消耗）。
+  - 移除空锅隐式扫描背包的 `takeQuickShabuSlice` 兜底逻辑，彻底消除空锅凭空无限产出“涮肥牛片”及触发火熄灭音效（`random.fizz`）的问题。
+  - `HOTPOT_SHABU_ITEMS` 补齐原版生食（生兔肉、热带鱼、河豚、胡萝卜、甜菜根、鸡蛋、绯红菌、诡异菌），并新增腐肉涮煮（`minecraft:rotten_flesh` → **涮辣条**）。
+- **清理全包 18 个 `.geo.json` 共面纹理交叉闪烁（Closes #17）**：消除月饼礼盒十字隔板、铜/铁火锅（单锅及 2×2/3×3 拼锅共 8 模型）隔板/汤底/锅壁、东坡肉（方块与手持）十字绑绳、佛跳墙、剁椒鱼头、烤全羊、松鼠桂鱼、夹食竹筷（生/熟）及铁铲中的同面共面重叠（Z-fighting）。
+
 ## [0.7.8] - 2026-12-24
 
 ### GitHub Issue #7–#12 批量修复、5 种野生作物地物与静态/BDS 实机验收加固
