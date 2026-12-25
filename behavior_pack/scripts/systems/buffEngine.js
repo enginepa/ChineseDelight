@@ -10,7 +10,7 @@ export function applyFoodBuffs(player, config) {
         try { player.addEffect("saturation", satTicks, { amplifier: 0, showParticles: false }); } catch (err) { console.warn(`[ChineseDelight] effect 'saturation' failed: ${err}`); }
     }
 
-    // 特色菜系主题增益（抗火、水下呼吸、力量、速度、急迫、夜视、伤害吸收等）
+    // 特色菜系主题增益（生命恢复、抗性提升、生命提升、缓降、抗火、水下呼吸、力量、速度、急迫、夜视、伤害吸收等）
     if (Array.isArray(config.extraEffects) && config.extraEffects.length > 0) {
         for (const eff of config.extraEffects) {
             if (!eff || typeof eff.id !== "string" || typeof eff.sec !== "number" || eff.sec <= 0) continue;

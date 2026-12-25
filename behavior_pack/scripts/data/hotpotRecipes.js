@@ -8,7 +8,7 @@ export const HOTPOT_BROTHS = {
         label: "清汤锅底",
         returnItem: "minecraft:bowl",
         clearEffects: ["nausea"],
-        extraEffects: [{ id: "speed", sec: 30 }]
+        extraEffects: [{ id: "regeneration", sec: 12 }, { id: "speed", sec: 30 }]
     },
     "chinesedelight:broth_spicy_butter": {
         id: "spicy_butter",
@@ -28,27 +28,27 @@ export const HOTPOT_BROTHS = {
         label: "顺德毋米粥底",
         returnItem: "minecraft:bowl",
         instantHeal: 1,
-        extraEffects: [{ id: "absorption", sec: 45 }]
+        extraEffects: [{ id: "regeneration", sec: 15 }, { id: "absorption", sec: 45 }]
     },
     "chinesedelight:white_porridge": {
         id: "shunde_porridge",
         label: "顺德毋米粥底",
         returnItem: "minecraft:bowl",
         instantHeal: 1,
-        extraEffects: [{ id: "absorption", sec: 45 }]
+        extraEffects: [{ id: "regeneration", sec: 15 }, { id: "absorption", sec: 45 }]
     },
     "chinesedelight:broth_yunnan_mushroom": {
         id: "yunnan_mushroom",
         label: "云南野生菌汤底",
         returnItem: "minecraft:bowl",
         instantHeal: 2,
-        extraEffects: [{ id: "night_vision", sec: 60 }, { id: "haste", sec: 30 }]
+        extraEffects: [{ id: "night_vision", sec: 60 }, { id: "regeneration", sec: 12 }, { id: "haste", sec: 30 }]
     },
     "chinesedelight:broth_sauerkraut_pork": {
         id: "sauerkraut_pork",
         label: "东北酸菜白肉锅底",
         returnItem: "minecraft:bowl",
-        extraEffects: [{ id: "strength", sec: 45 }, { id: "haste", sec: 30 }]
+        extraEffects: [{ id: "resistance", sec: 60 }, { id: "strength", sec: 45 }]
     }
 };
 
