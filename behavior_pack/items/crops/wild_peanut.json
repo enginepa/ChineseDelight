@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:wild_peanut",
+      "menu_category": {
+        "category": "nature",
+        "group": "farmersdelight:itemGroup.name.wildcrop"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:wild_peanut",
+        "replace_block_item": true
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:wild_peanut"
+        }
+      },
+      "minecraft:wearable": {
+        "slot": "slot.weapon.offhand"
+      },
+      "farmersdelight:cuttable": {
+        "loot": [
+          [
+            "chinesedelight:peanut",
+            1
+          ],
+          [
+            "minecraft:brown_dye",
+            1,
+            0.5
+          ],
+          [
+            "minecraft:brown_dye",
+            1,
+            0.5
+          ]
+        ],
+        "tool": {
+          "type": "tag",
+          "name": "farmersdelight:is_knife"
+        }
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

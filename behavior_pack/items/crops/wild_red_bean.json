@@ -1,0 +1,51 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "chinesedelight:wild_red_bean",
+      "menu_category": {
+        "category": "nature",
+        "group": "farmersdelight:itemGroup.name.wildcrop"
+      }
+    },
+    "components": {
+      "minecraft:block_placer": {
+        "block": "chinesedelight:wild_red_bean",
+        "replace_block_item": true
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "chinesedelight:wild_red_bean"
+        }
+      },
+      "minecraft:wearable": {
+        "slot": "slot.weapon.offhand"
+      },
+      "farmersdelight:cuttable": {
+        "loot": [
+          [
+            "chinesedelight:red_bean",
+            1
+          ],
+          [
+            "minecraft:red_dye",
+            1,
+            0.5
+          ],
+          [
+            "minecraft:red_dye",
+            1,
+            0.5
+          ]
+        ],
+        "tool": {
+          "type": "tag",
+          "name": "farmersdelight:is_knife"
+        }
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

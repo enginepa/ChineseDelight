@@ -343,6 +343,21 @@
     },
     "chinesedelight:raw_steamed_pork_rice_flour": {
       "textures": "textures/items/chinesedelight/raw_steamed_pork_rice_flour"
+    },
+    "chinesedelight:wild_chili": {
+      "textures": "textures/blocks/chinesedelight/wild_chili"
+    },
+    "chinesedelight:wild_peanut": {
+      "textures": "textures/blocks/chinesedelight/wild_peanut"
+    },
+    "chinesedelight:wild_red_bean": {
+      "textures": "textures/blocks/chinesedelight/wild_red_bean"
+    },
+    "chinesedelight:wild_scallion": {
+      "textures": "textures/blocks/chinesedelight/wild_scallion"
+    },
+    "chinesedelight:wild_soybean": {
+      "textures": "textures/blocks/chinesedelight/wild_soybean"
     }
   }
 }

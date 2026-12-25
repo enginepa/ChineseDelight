@@ -2,11 +2,7 @@
   "format_version": "1.26.0",
   "minecraft:block": {
     "description": {
-      "identifier": "chinesedelight:wild_soybean",
-      "menu_category": {
-        "category": "nature",
-        "group": "farmersdelight:itemGroup.name.wildcrop"
-      }
+      "identifier": "chinesedelight:wild_soybean"
     },
     "components": {
       "tag:farmersdelight:wild_crop": {},
